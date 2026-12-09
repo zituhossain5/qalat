@@ -2,7 +2,7 @@
 deployment:
   tasks:
     - >-
-      live="/home/wequehpx/public_html" &&
+      live="/home/wequehpx/bilaighor" &&
       test -f "$live/artisan" &&
       test -f "$live/.env" &&
       command -v rsync &&
