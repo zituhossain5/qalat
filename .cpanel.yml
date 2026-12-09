@@ -1,0 +1,16 @@
+---
+deployment:
+  tasks:
+    - >-
+      live="/home/wequehpx/public_html" &&
+      test -f "$live/artisan" &&
+      test -f "$live/.env" &&
+      command -v rsync &&
+      rsync -rt
+      --exclude='.git/' --exclude='/.cpanel.yml'
+      --exclude='/.env*' --exclude='.htaccess' --exclude='.user.ini'
+      --exclude='/.well-known/' --exclude='/storage/' --exclude='/vendor/'
+      --exclude='/bootstrap/cache/' --exclude='/node_modules/' --exclude='error_log'
+      ./ "$live/" &&
+      cd "$live" &&
+      php artisan view:clear
