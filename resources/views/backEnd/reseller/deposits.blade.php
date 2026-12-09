@@ -4,7 +4,7 @@
 @section('css')
 @include('backEnd.partials.admin_layout_gap_fix')
 <style>
-    html, body { background: #eef1f8; }
+    html, body { background: var(--spice-section); }
 </style>
 @endsection
 

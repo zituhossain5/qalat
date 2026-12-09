@@ -6,9 +6,9 @@
 <style>
     /* শুধু এই পেজ — গ্লোবাল কার্ড/টেবিল ওভাররাইড নয় */
     .pm-manage {
-        --pm-border: #e5e7eb;
-        --pm-bg: #f8fafc;
-        --pm-text: #111827;
+        --pm-border: var(--spice-border);
+        --pm-bg: var(--spice-page);
+        --pm-text: var(--spice-text);
         --pm-muted: #6b7280;
         --pm-accent: #2563eb;
         font-size: 14px;
@@ -60,14 +60,14 @@
         gap: 0.35rem;
     }
     .pm-manage .btn-pm-outline {
-        background: #fff;
+        background: var(--spice-surface);
         border-color: var(--pm-border);
         color: #374151;
     }
     .pm-manage .btn-pm-outline:hover {
         border-color: #d1d5db;
         background: #fafafa;
-        color: #111827;
+        color: var(--spice-text);
     }
     .pm-manage .btn-pm-primary {
         background: var(--pm-accent);
@@ -80,7 +80,7 @@
         color: #fff;
     }
     .pm-manage .btn-pm-warn {
-        background: #fff;
+        background: var(--spice-surface);
         border-color: #fcd34d;
         color: #92400e;
     }
@@ -89,7 +89,7 @@
     }
 
     .pm-manage .pm-card {
-        background: #fff;
+        background: var(--spice-surface);
         border: 1px solid var(--pm-border);
         border-radius: 12px;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -130,7 +130,7 @@
     .pm-manage .pm-search .btn {
         border-radius: 0 8px 8px 0;
         border-color: var(--pm-border);
-        background: #fff;
+        background: var(--spice-surface);
         color: var(--pm-muted);
     }
     .pm-manage .pm-search .btn:hover {
@@ -152,7 +152,7 @@
         letter-spacing: 0.04em;
         color: var(--pm-muted);
         border-bottom: 1px solid var(--pm-border);
-        background: #fff;
+        background: var(--spice-surface);
         padding: 12px 10px;
         white-space: nowrap;
         vertical-align: middle;
@@ -181,7 +181,7 @@
         border-radius: 8px;
         transition: background 0.15s, color 0.15s;
         border: 1px solid var(--pm-border);
-        background: #fff;
+        background: var(--spice-surface);
         color: #4b5563;
     }
     .pm-manage .btn-edit {
@@ -206,7 +206,7 @@
     }
     .pm-manage .btn-status-toggle {
         border-color: var(--pm-border);
-        background: #fff;
+        background: var(--spice-surface);
     }
     .pm-manage .btn-status-toggle:hover {
         background: #f3f4f6;

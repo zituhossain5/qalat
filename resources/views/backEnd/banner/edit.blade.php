@@ -5,19 +5,19 @@
 <style>
     /* 1. PROFESSIONAL CARD CONTAINER */
     .studio-card {
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 12px;
         box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         overflow: hidden;
     }
 
     /* 2. REAL VIEW IMAGE CANVAS (FIXED) */
     .image-canvas-wrapper {
-        background-color: #f1f5f9;
+        background-color: var(--spice-section);
         /* Checkerboard pattern for transparency */
         background-image:
-            linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+            linear-gradient(45deg, var(--spice-border) 25%, transparent 25%),
             linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
             linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
             linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
@@ -29,7 +29,7 @@
         
         position: relative;
         text-align: center;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid var(--spice-border);
         /* Changed from min-height to allow content to dictate height, 
            but keeping a flexible display */
         display: flex;
@@ -53,7 +53,7 @@
         bottom: 20px;
         right: 20px;
         background: rgba(255, 255, 255, 0.95);
-        color: #0f172a;
+        color: var(--spice-text);
         padding: 10px 24px;
         border-radius: 50px; /* Pill shape for modern look */
         box-shadow: 0 4px 12px rgba(0,0,0,0.15);
@@ -61,14 +61,14 @@
         font-weight: 600;
         font-size: 13px;
         transition: all 0.2s;
-        border: 1px solid #cbd5e1;
+        border: 1px solid var(--spice-border);
         z-index: 10;
         display: flex;
         align-items: center;
         gap: 8px;
     }
     .upload-overlay-btn:hover {
-        background: #fff;
+        background: var(--spice-surface);
         transform: translateY(-2px);
         box-shadow: 0 6px 15px rgba(0,0,0,0.2);
     }
@@ -77,7 +77,7 @@
     .category-label {
         font-size: 11px;
         text-transform: uppercase;
-        color: #64748b;
+        color: var(--spice-muted);
         letter-spacing: 0.8px;
         font-weight: 700;
         margin-bottom: 12px;
@@ -97,18 +97,18 @@
         align-items: center;
         justify-content: center;
         padding: 10px 20px;
-        background-color: #fff;
-        border: 1px solid #e2e8f0;
+        background-color: var(--spice-surface);
+        border: 1px solid var(--spice-border);
         border-radius: 6px;
         cursor: pointer;
         transition: all 0.2s ease;
-        color: #475569;
+        color: var(--spice-muted);
         font-weight: 600;
         font-size: 13px;
     }
     .radio-tile:hover {
-        border-color: #94a3b8;
-        background-color: #f8fafc;
+        border-color: var(--spice-muted);
+        background-color: var(--spice-page);
     }
     /* Active State */
     .radio-input:checked + .radio-tile {
@@ -123,16 +123,16 @@
         padding: 30px;
     }
     .input-clean {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: var(--spice-page);
+        border: 1px solid var(--spice-border);
         padding: 12px 15px;
         border-radius: 8px;
         font-size: 14px;
-        color: #334155;
+        color: var(--spice-text);
         transition: all 0.2s;
     }
     .input-clean:focus {
-        background: #fff;
+        background: var(--spice-surface);
         border-color: #2563eb;
         box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
     }

@@ -17,7 +17,7 @@
         text-transform: uppercase;
         font-size: 12px;
         letter-spacing: 0.5px;
-        border-bottom: 2px solid #eef2f7;
+        border-bottom: 2px solid var(--spice-section);
     }
     .table tbody td {
         vertical-align: middle;
@@ -54,7 +54,7 @@
         background: transparent;
     }
     .action-btn:hover {
-        background-color: #eef2f7;
+        background-color: var(--spice-section);
         transform: translateY(-2px);
     }
     .card-custom {

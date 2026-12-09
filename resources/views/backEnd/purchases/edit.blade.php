@@ -11,8 +11,8 @@
         transition: all 0.3s ease;
     }
     .card-header-modern {
-        background-color: #fff;
-        border-bottom: 1px solid #f1f5f9;
+        background-color: var(--spice-surface);
+        border-bottom: 1px solid var(--spice-section);
         padding: 1.25rem 1.5rem;
         border-radius: 12px 12px 0 0 !important;
     }
@@ -23,26 +23,26 @@
         font-size: 0.875rem;
     }
     .form-control {
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         border-radius: 8px;
         padding: 0.6rem 1rem;
         font-size: 0.9rem;
     }
     .form-control:focus {
-        border-color: var(--bilai-admin-orange, #e8861a);
+        border-color: var(--bilai-admin-orange, var(--spice-primary));
         box-shadow: 0 0 0 3px rgba(232, 134, 26, 0.14);
     }
     .form-control[readonly] {
-        background-color: #f8f9fc;
+        background-color: var(--spice-page);
         border-color: #eaecf4;
         color: #6e707e;
     }
     
     /* --- Info Cards on Right --- */
     .info-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #858796; font-weight: 700; }
-    .info-value { font-size: 1.1rem; font-weight: 600; color: var(--bilai-admin-orange, #e8861a); }
+    .info-value { font-size: 1.1rem; font-weight: 600; color: var(--bilai-admin-orange, var(--spice-primary)); }
     .grand-total-box {
-        background: var(--bilai-admin-stat-primary, linear-gradient(135deg, #e8861a 0%, #c96f00 100%));
+        background: var(--bilai-admin-stat-primary, linear-gradient(135deg, var(--spice-primary) 0%, var(--spice-hover) 100%));
         color: white;
         border-radius: 10px;
         padding: 1.5rem;

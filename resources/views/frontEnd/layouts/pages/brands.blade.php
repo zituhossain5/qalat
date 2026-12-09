@@ -39,10 +39,10 @@
         .bilai-brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; margin: 8px 0 40px; }
         .bilai-brand-card {
             display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 12px;
-            background: #fff; border: 1px solid #ecdcc5; border-radius: 14px; text-align: center;
-            color: #3c2a1e; text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s;
+            background: var(--spice-surface); border: 1px solid #ecdcc5; border-radius: 14px; text-align: center;
+            color: var(--spice-text); text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s;
         }
-        .bilai-brand-card:hover, .bilai-brand-card:focus-visible { border-color: #e8861a; box-shadow: 0 6px 18px rgba(58, 31, 15, .08); transform: translateY(-2px); color: #3c2a1e; }
+        .bilai-brand-card:hover, .bilai-brand-card:focus-visible { border-color: var(--spice-primary); box-shadow: 0 6px 18px rgba(58, 31, 15, .08); transform: translateY(-2px); color: var(--spice-text); }
         .bilai-brand-logo { width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; }
         .bilai-brand-logo img, .bilai-brand-logo picture { max-width: 100%; max-height: 100%; object-fit: contain; }
         .bilai-brand-name { font-weight: 600; font-size: 15px; line-height: 1.3; }

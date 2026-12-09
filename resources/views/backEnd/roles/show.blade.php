@@ -8,12 +8,12 @@
         border: none;
         box-shadow: 0 0 20px rgba(18, 38, 63, 0.03);
         border-radius: 12px;
-        background: #fff;
+        background: var(--spice-surface);
         margin-bottom: 24px;
     }
     .card-header {
-        background: #fff;
-        border-bottom: 1px solid #f1f5f7;
+        background: var(--spice-surface);
+        border-bottom: 1px solid var(--spice-section);
         padding: 20px 25px;
         display: flex;
         align-items: center;
@@ -24,13 +24,13 @@
     .role-title {
         font-size: 24px;
         font-weight: 700;
-        color: #2d3436;
+        color: var(--spice-text);
         margin-bottom: 5px;
         text-transform: capitalize;
     }
     .role-label {
         font-size: 13px;
-        color: #98a6ad;
+        color: var(--spice-muted);
         text-transform: uppercase;
         letter-spacing: 1px;
         font-weight: 600;
@@ -45,14 +45,14 @@
         padding: 8px 15px;
         border-radius: 50rem;
         background-color: rgba(114, 124, 245, 0.1);
-        color: #727cf5;
+        color: var(--spice-primary);
         border: 1px solid rgba(114, 124, 245, 0.15);
         display: inline-block;
         margin: 4px;
         transition: all 0.2s;
     }
     .permission-badge:hover {
-        background-color: #727cf5;
+        background-color: var(--spice-primary);
         color: #fff;
         transform: translateY(-2px);
     }

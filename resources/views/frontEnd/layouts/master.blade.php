@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" class="spice-theme spice-storefront">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,7 +73,7 @@
 		<style>
 /* ========== Footer V2 — 100% Responsive (colors from General Setting) ========== */
 .footer-v2 {
-    background-color: {{ optional($generalsetting)->footer_color ?? '#222222' }};
+    background-color: var(--spice-custom-footer, var(--spice-footer));
     color: #e8e8e8;
     font-family: 'Poppins', sans-serif;
     position: relative;
@@ -88,7 +88,7 @@
 .footer-v2__wave {
     height: 4px;
     width: 100%;
-    background: linear-gradient(90deg, transparent 0%, {{ optional($generalsetting)->primary_color ?? '#667eea' }} 20%, {{ optional($generalsetting)->primary_color ?? '#667eea' }} 80%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, var(--spice-custom-primary, var(--spice-primary)) 20%, var(--spice-custom-primary, var(--spice-primary)) 80%, transparent 100%);
     opacity: 0.9;
 }
 
@@ -195,7 +195,7 @@
     bottom: 0;
     width: 28px;
     height: 2px;
-    background-color: {{ optional($generalsetting)->primary_color ?? '#667eea' }};
+    background-color: var(--spice-custom-primary, var(--spice-primary));
     border-radius: 2px;
 }
 .footer-v2__links {
@@ -215,7 +215,7 @@
 }
 .footer-v2__links a:hover {
     opacity: 1;
-    color: {{ optional($generalsetting)->primary_color ?? '#667eea' }} !important;
+    color: var(--spice-custom-primary, var(--spice-primary)) !important;
     padding-left: 4px;
 }
 
@@ -289,7 +289,7 @@
     padding: 0.65rem 1.25rem;
     border-radius: 10px;
     border: none;
-    background-color: {{ optional($generalsetting)->primary_color ?? '#667eea' }};
+    background-color: var(--spice-custom-primary, var(--spice-primary));
     color: #fff !important;
     font-weight: 600;
     font-size: 0.9375rem;
@@ -327,14 +327,14 @@
     transition: background 0.2s, transform 0.2s;
 }
 .footer-v2__social-list a:hover {
-    background-color: {{ optional($generalsetting)->primary_color ?? '#667eea' }};
+    background-color: var(--spice-custom-primary, var(--spice-primary));
     transform: translateY(-2px);
 }
 .footer-v2__social-list i { font-size: 1.1rem; }
 
 /* Bottom bar — Copyright Color from setting */
 .footer-v2__bottom {
-    background-color: {{ optional($generalsetting)->copyright_color ?? '#000000' }};
+    background-color: var(--spice-custom-copyright, var(--spice-footer-deep));
     padding: 1.25rem 1rem;
     border-top: 1px solid rgba(255,255,255,0.08);
 }
@@ -388,7 +388,7 @@
     transition: background 0.2s, color 0.2s;
 }
 .footer-v2__designer-link:hover {
-    background: #fff;
+    background: var(--spice-surface);
     color: #1a1a2e !important;
 }
 .footer-v2__designer-link img {
@@ -575,6 +575,8 @@
             <script>
             fbq('track', 'PageView');
         </script>
+        @include('theme.storefront-colors')
+        @include('theme.stylesheet')
     </head>
     <body class="gotop {{ Route::is('home') ? 'bilai-home' : '' }}">
         @foreach($gtm_code ?? [] as $gtm)
@@ -1067,7 +1069,7 @@
     bottom: 0;
     left: 0;
     width: 100%;
-    background: #ffffff;
+    background: var(--spice-surface);
     box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
     z-index: 9999;
     padding: 10px 0;
@@ -1152,7 +1154,7 @@ button.nav_item {
 .home_fab {
     width: 52px;
     height: 52px;
-    background: {{$generalsetting->primary_color}}; /* ব্র্যান্ড কালার */
+    background: var(--spice-custom-primary, var(--spice-primary)); /* ব্র্যান্ড কালার */
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -1366,7 +1368,7 @@ button.nav_item {
     transform: translateY(-50%);
     width: 52px;
     height: 70px;
-    background: {{ optional($generalsetting)->primary_color ?? '#007bff' }};
+    background: var(--spice-custom-primary, var(--spice-primary));
     color: #fff;
     display: flex;
     align-items: center;
@@ -1386,12 +1388,12 @@ button.nav_item {
     transform: translateX(-50%);
     min-width: 22px;
     height: 22px;
-    background: #fff;
-    color: {{ optional($generalsetting)->primary_color ?? '#007bff' }};
+    background: var(--spice-surface);
+    color: var(--spice-custom-primary, var(--spice-primary));
     font-size: 11px;
     font-weight: bold;
     border-radius: 50%;
-    border: 2px solid {{ optional($generalsetting)->primary_color ?? '#007bff' }};
+    border: 2px solid var(--spice-custom-primary, var(--spice-primary));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1424,7 +1426,7 @@ button.nav_item {
     max-width: 95vw;
     height: 100%;
     height: 100dvh;
-    background: #fff;
+    background: var(--spice-surface);
     z-index: 10011;
     transform: translateX(100%);
     transition: transform 0.35s ease;
@@ -1436,7 +1438,7 @@ button.nav_item {
 .sidebar-cart-drawer.active { transform: translateX(0); }
 #sidebarCartContent { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
 .sidebar-cart-header {
-    background: {{ optional($generalsetting)->primary_color ?? '#007bff' }};
+    background: var(--spice-custom-primary, var(--spice-primary));
     color: #fff;
     padding: 16px 20px;
     display: flex;
@@ -1447,28 +1449,28 @@ button.nav_item {
 .sidebar-cart-close { background: transparent; border: none; color: #fff; font-size: 22px; cursor: pointer; padding: 4px; line-height: 1; }
 .sidebar-cart-title { font-size: 20px; font-weight: 700; margin: 0; flex: 1; }
 .sidebar-cart-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: 16px; background: #f8f9fa; }
-.sidebar-cart-item { display: flex; gap: 12px; padding: 12px; background: #fff; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.sidebar-cart-item { display: flex; gap: 12px; padding: 12px; background: var(--spice-surface); border-radius: 8px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
 .sidebar-cart-item-img { width: 70px; height: 85px; flex-shrink: 0; border-radius: 6px; overflow: hidden; }
 .sidebar-cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
 .sidebar-cart-item-details { flex: 1; min-width: 0; position: relative; }
 .sidebar-cart-item-title { font-weight: 600; color: #222; text-decoration: none; display: block; margin-bottom: 4px; font-size: 14px; line-height: 1.3; }
-.sidebar-cart-item-title:hover { color: {{ optional($generalsetting)->primary_color ?? '#007bff' }}; }
+.sidebar-cart-item-title:hover { color: var(--spice-custom-primary, var(--spice-primary)); }
 .sidebar-cart-item-price { font-size: 13px; color: #444; margin: 0 0 4px 0; }
 .sidebar-cart-item-savings { font-size: 12px; color: #28a745; font-weight: 500; margin: 0 0 8px 0; }
-.sidebar-cart-item-remove { position: absolute; bottom: 0; right: 0; background: none; border: none; color: {{ optional($generalsetting)->primary_color ?? '#007bff' }}; cursor: pointer; padding: 4px; font-size: 14px; }
+.sidebar-cart-item-remove { position: absolute; bottom: 0; right: 0; background: none; border: none; color: var(--spice-custom-primary, var(--spice-primary)); cursor: pointer; padding: 4px; font-size: 14px; }
 .sidebar-cart-qty { display: flex; align-items: center; margin: 8px 0 6px 0; width: fit-content; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; }
 .sidebar-qty-btn { width: 28px; height: 28px; border: none; background: #f0f0f0; color: #333; font-size: 18px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
-.sidebar-qty-btn:hover { background: {{ optional($generalsetting)->primary_color ?? '#007bff' }}; color: #fff; }
-.sidebar-qty-num { min-width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; background: #fff; }
+.sidebar-qty-btn:hover { background: var(--spice-custom-primary, var(--spice-primary)); color: #fff; }
+.sidebar-qty-num { min-width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; background: var(--spice-surface); }
 .sidebar-cart-empty { text-align: center; padding: 40px 20px; color: #888; }
 .sidebar-cart-empty i { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
-.sidebar-cart-footer { padding: 16px 20px; border-top: 1px solid #eee; background: #fff; flex-shrink: 0; }
+.sidebar-cart-footer { padding: 16px 20px; border-top: 1px solid #eee; background: var(--spice-surface); flex-shrink: 0; }
 .sidebar-cart-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
 .sidebar-cart-total-label { font-size: 14px; color: #666; }
 .sidebar-cart-total-amount { font-size: 20px; font-weight: 700; color: #222; }
 .sidebar-cart-checkout-btn {
     display: block; width: 100%; padding: 14px 24px;
-    background: {{ optional($generalsetting)->primary_color ?? '#007bff' }};
+    background: var(--spice-custom-primary, var(--spice-primary));
     color: #fff !important; text-align: center; font-weight: 600; font-size: 16px;
     border-radius: 6px; text-decoration: none; transition: opacity 0.2s;
 }
@@ -2349,7 +2351,7 @@ window.addEventListener('pageshow', function (e) {
         border: none !important;
         border-radius: 12px;
         overflow: hidden;
-        background-color: #fff;
+        background-color: var(--spice-surface);
         max-width: 100%;
         margin: 0 auto;
     }
@@ -2484,7 +2486,7 @@ window.addEventListener('pageshow', function (e) {
         position: absolute;
         top: 12px;
         right: 12px;
-        background: #fff;
+        background: var(--spice-surface);
         border: none !important;
         border-radius: 50%;
         width: 30px;
@@ -2750,7 +2752,7 @@ window.addEventListener('pageshow', function (e) {
         /* BilaiGhor Wishlist Toggle Start */
         .bilai-wishlist-btn.active i,
         .bilai-na-wishlist.active i,
-        .bpd-wishlist.active i { color: var(--bilai-primary, #F28C00); }
+        .bpd-wishlist.active i { color: var(--bilai-primary, var(--spice-primary)); }
         /* BilaiGhor Wishlist Toggle End */
         </style>
         @php

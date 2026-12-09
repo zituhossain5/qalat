@@ -88,20 +88,20 @@ if ($trackingId) {
 /* BilaiGhor Customer Order Details Start */
 
 :root {
-    --bilai-od-primary: var(--bilai-primary, #F28C00);
-    --bilai-od-primary-dark: var(--bilai-primary-dark, #c96f00);
+    --bilai-od-primary: var(--bilai-primary, var(--spice-primary));
+    --bilai-od-primary-dark: var(--bilai-primary-dark, var(--spice-hover));
     --bilai-od-brown:   var(--bilai-brown,   #3A1F0F);
-    --bilai-od-cream:   var(--bilai-cream,   #FFF8EC);
-    --bilai-od-card:    #FFFDF8;
-    --bilai-od-border:  var(--bilai-border,  #E8CDA5);
-    --bilai-od-text:    var(--bilai-text,    #2B1A10);
-    --bilai-od-muted:   var(--bilai-muted,   #77706A);
+    --bilai-od-cream:   var(--bilai-cream,   var(--spice-section));
+    --bilai-od-card:    var(--spice-surface);
+    --bilai-od-border:  var(--bilai-border,  var(--spice-border));
+    --bilai-od-text:    var(--bilai-text,    var(--spice-text));
+    --bilai-od-muted:   var(--bilai-muted,   var(--spice-muted));
     --bilai-od-radius:  14px;
     --bilai-od-radius-sm: 8px;
 }
 
 /* ── Page ── */
-.bilai-od-page { background: #f5f5f0; min-height: 72vh; padding: 20px 0 52px; }
+.bilai-od-page { background: var(--spice-section); min-height: 72vh; padding: 20px 0 52px; }
 
 /* ── Breadcrumb ── */
 .bilai-od-bc { display: flex; align-items: center; gap: 5px; font-size: 12.5px; margin-bottom: 18px; flex-wrap: wrap; }
@@ -114,7 +114,7 @@ if ($trackingId) {
 .bilai-od-layout { display: grid; grid-template-columns: 248px 1fr; gap: 20px; align-items: start; }
 .bilai-od-sidebar { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 14px; }
 .bilai-od-content { display: flex; flex-direction: column; gap: 18px; }
-.bilai-card { background: #fff; border: 1px solid var(--bilai-od-border); border-radius: var(--bilai-od-radius); overflow: hidden; }
+.bilai-card { background: var(--spice-surface); border: 1px solid var(--bilai-od-border); border-radius: var(--bilai-od-radius); overflow: hidden; }
 
 /* ── Sidebar (shared style with orders/dashboard) ── */
 .bilai-od-profile-box { padding: 18px 16px 16px; }
@@ -146,7 +146,7 @@ if ($trackingId) {
 .bilai-od-selector-wrap { position: relative; display: inline-block; margin-bottom: 2px; }
 .bilai-od-selector {
     appearance: none; -webkit-appearance: none;
-    background: #fff; border: 1px solid var(--bilai-od-border);
+    background: var(--spice-surface); border: 1px solid var(--bilai-od-border);
     border-radius: 100px; padding: 8px 34px 8px 16px;
     font-size: 13px; font-weight: 600; color: var(--bilai-od-text);
     cursor: pointer; min-width: 160px;
@@ -173,9 +173,9 @@ if ($trackingId) {
 .bilai-od-step { flex: 1; text-align: center; position: relative; min-width: 0; }
 .bilai-od-step-dot { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; position: relative; z-index: 2; background: #eee; color: #fff; border: 2px solid #eee; }
 .bilai-od-step-dot--done { background: #2e9e4f; border-color: #2e9e4f; }
-.bilai-od-step-dot--todo { background: #fff; border-color: #ddd; color: #cfcfcf; }
-.bilai-od-step-dot--cancel { background: #fff; border-color: #ddd; color: #cfcfcf; }
-.bilai-od-step-dot--cancel-active { background: #fff; border-color: #e05252; color: #e05252; }
+.bilai-od-step-dot--todo { background: var(--spice-surface); border-color: #ddd; color: #cfcfcf; }
+.bilai-od-step-dot--cancel { background: var(--spice-surface); border-color: #ddd; color: #cfcfcf; }
+.bilai-od-step-dot--cancel-active { background: var(--spice-surface); border-color: #e05252; color: #e05252; }
 /* connector line */
 .bilai-od-step:not(:first-child)::before { content: ''; position: absolute; top: 16px; left: -50%; width: 100%; height: 2px; background: #ddd; z-index: 1; }
 .bilai-od-step--done:not(:first-child)::before { background: #2e9e4f; }
@@ -185,8 +185,8 @@ if ($trackingId) {
 
 /* ── Ordered product row ── */
 .bilai-od-product { display: flex; gap: 14px; padding: 4px 0; }
-.bilai-od-product + .bilai-od-product { border-top: 1px solid #f0e8d8; padding-top: 16px; margin-top: 12px; }
-.bilai-od-product-img { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; border: 1px solid var(--bilai-od-border); background: #fff; flex-shrink: 0; }
+.bilai-od-product + .bilai-od-product { border-top: 1px solid var(--spice-section); padding-top: 16px; margin-top: 12px; }
+.bilai-od-product-img { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; border: 1px solid var(--bilai-od-border); background: var(--spice-surface); flex-shrink: 0; }
 .bilai-od-product-info { flex: 1; min-width: 0; }
 .bilai-od-product-name { font-size: 14px; font-weight: 600; color: var(--bilai-od-text); margin: 0 0 4px; line-height: 1.4; }
 .bilai-od-product-cat { font-size: 12px; color: var(--bilai-od-muted); margin: 0 0 6px; }

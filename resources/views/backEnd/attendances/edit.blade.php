@@ -8,29 +8,29 @@
         border: none;
         border-radius: 16px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        background: #fff;
+        background: var(--spice-surface);
     }
     .card-header-modern {
-        background: #fff;
-        border-bottom: 1px solid #f1f5f9;
+        background: var(--spice-surface);
+        border-bottom: 1px solid var(--spice-section);
         padding: 1.5rem;
         border-radius: 16px 16px 0 0 !important;
         display: flex; justify-content: space-between; align-items: center;
     }
     
     .form-label-custom {
-        font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 0.5rem;
+        font-size: 0.85rem; font-weight: 600; color: var(--spice-muted); margin-bottom: 0.5rem;
     }
     .form-control-custom, .form-select-custom {
-        border: 1px solid #e2e8f0; border-radius: 10px;
+        border: 1px solid var(--spice-border); border-radius: 10px;
         padding: 0.75rem 1rem; font-size: 0.95rem;
         transition: all 0.2s;
     }
     .form-control-custom:focus, .form-select-custom:focus {
-        border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        border-color: var(--spice-primary); box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
     }
     .form-control-custom:disabled {
-        background-color: #f8fafc; color: #64748b; border-color: #e2e8f0; opacity: 1;
+        background-color: var(--spice-page); color: var(--spice-muted); border-color: var(--spice-border); opacity: 1;
     }
 
     /* --- Status Radio Group --- */
@@ -39,9 +39,9 @@
     }
     .status-radio-input { display: none; }
     .status-radio-label {
-        padding: 8px 16px; border-radius: 8px; border: 1px solid #e2e8f0;
-        cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #64748b;
-        transition: all 0.2s; background: #fff; flex: 1; text-align: center;
+        padding: 8px 16px; border-radius: 8px; border: 1px solid var(--spice-border);
+        cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--spice-muted);
+        transition: all 0.2s; background: var(--spice-surface); flex: 1; text-align: center;
     }
     .status-radio-input:checked + .status-radio-label {
         border-color: transparent; color: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
@@ -52,7 +52,7 @@
     #status_absent:checked + .status-radio-label { background-color: #ef4444; }
     #status_late:checked + .status-radio-label { background-color: #f59e0b; }
     #status_half_day:checked + .status-radio-label { background-color: #3b82f6; }
-    #status_holiday:checked + .status-radio-label { background-color: #6366f1; }
+    #status_holiday:checked + .status-radio-label { background-color: var(--spice-primary); }
 </style>
 @endsection
 

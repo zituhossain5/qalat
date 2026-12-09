@@ -19,18 +19,18 @@ $defaultAddressId    = optional($addresses->firstWhere('is_default', true))->id;
 <style>
 /* BilaiGhor Customer Addresses Start */
 :root {
-    --bilai-adr-primary:      var(--bilai-primary, #F28C00);
-    --bilai-adr-primary-dark: var(--bilai-primary-dark, #c96f00);
+    --bilai-adr-primary:      var(--bilai-primary, var(--spice-primary));
+    --bilai-adr-primary-dark: var(--bilai-primary-dark, var(--spice-hover));
     --bilai-adr-brown:        var(--bilai-brown, #3A1F0F);
-    --bilai-adr-cream:        var(--bilai-cream, #FFF8EC);
-    --bilai-adr-card:         #FFFDF8;
-    --bilai-adr-border:       var(--bilai-border, #E8CDA5);
-    --bilai-adr-text:         var(--bilai-text, #2B1A10);
-    --bilai-adr-muted:        var(--bilai-muted, #77706A);
+    --bilai-adr-cream:        var(--bilai-cream, var(--spice-section));
+    --bilai-adr-card:         var(--spice-surface);
+    --bilai-adr-border:       var(--bilai-border, var(--spice-border));
+    --bilai-adr-text:         var(--bilai-text, var(--spice-text));
+    --bilai-adr-muted:        var(--bilai-muted, var(--spice-muted));
     --bilai-adr-radius:       14px;
 }
 
-.bilai-adr-page { background: #f5f5f0; min-height: 72vh; padding: 20px 0 52px; }
+.bilai-adr-page { background: var(--spice-section); min-height: 72vh; padding: 20px 0 52px; }
 
 /* Breadcrumb */
 .bilai-adr-bc { display: flex; align-items: center; gap: 5px; font-size: 12.5px; margin-bottom: 18px; flex-wrap: wrap; }
@@ -44,7 +44,7 @@ $defaultAddressId    = optional($addresses->firstWhere('is_default', true))->id;
 
 /* â”€â”€ Shared sidebar (same look as other account pages) â”€â”€ */
 .bilai-adr-sidebar { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 14px; }
-.bilai-card { background: #fff; border: 1px solid var(--bilai-adr-border); border-radius: var(--bilai-adr-radius); overflow: hidden; }
+.bilai-card { background: var(--spice-surface); border: 1px solid var(--bilai-adr-border); border-radius: var(--bilai-adr-radius); overflow: hidden; }
 .bilai-dash-profile-box { padding: 18px 16px 16px; }
 .bilai-dash-profile-row { display: flex; align-items: center; gap: 12px; }
 .bilai-dash-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--bilai-adr-border); flex-shrink: 0; }
@@ -90,7 +90,7 @@ $defaultAddressId    = optional($addresses->firstWhere('is_default', true))->id;
 }
 .bilai-adr-btn-delete { background: var(--bilai-adr-primary); color: #fff; }
 .bilai-adr-btn-delete:hover { background: var(--bilai-adr-primary-dark); }
-.bilai-adr-btn-edit { background: #241307; color: #fff; }
+.bilai-adr-btn-edit { background: var(--spice-footer); color: #fff; }
 .bilai-adr-btn-edit:hover { background: var(--bilai-adr-brown); }
 .bilai-adr-card-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
 .bilai-adr-line { font-size: 13px; color: var(--bilai-adr-text); margin: 0 0 9px; line-height: 1.55; }
@@ -138,7 +138,7 @@ $defaultAddressId    = optional($addresses->firstWhere('is_default', true))->id;
 .bilai-adr-field label .req { color: #e04b4b; }
 .bilai-adr-field input, .bilai-adr-field select, .bilai-adr-field textarea {
     width: 100%; border: 1px solid var(--bilai-adr-border); border-radius: 8px;
-    padding: 10px 13px; font-size: 13.5px; color: var(--bilai-adr-text); background: #fff;
+    padding: 10px 13px; font-size: 13.5px; color: var(--bilai-adr-text); background: var(--spice-surface);
 }
 .bilai-adr-field input:focus, .bilai-adr-field select:focus, .bilai-adr-field textarea:focus { outline: none; border-color: var(--bilai-adr-primary); box-shadow: 0 0 0 3px rgba(242,140,0,0.10); }
 .bilai-adr-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

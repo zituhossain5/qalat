@@ -5,9 +5,9 @@
 <style>
     /* --- Modern Variables --- */
     :root {
-        --primary-color: #4f46e5;
-        --secondary-text: #64748b;
-        --border-color: #e2e8f0;
+        --primary-color: var(--spice-hover);
+        --secondary-text: var(--spice-muted);
+        --border-color: var(--spice-border);
     }
 
     /* --- Card Styles --- */
@@ -15,20 +15,20 @@
         border: none;
         border-radius: 16px;
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
-        background: #fff;
+        background: var(--spice-surface);
     }
     
     /* --- Filter Section --- */
     .filter-container {
-        background: #f8fafc;
+        background: var(--spice-page);
         border: 1px solid var(--border-color);
         border-radius: 12px;
         padding: 1.25rem;
         margin-bottom: 1.5rem;
     }
     .form-control-clean, .form-select-clean {
-        background: #fff;
-        border: 1px solid #cbd5e1;
+        background: var(--spice-surface);
+        border: 1px solid var(--spice-border);
         border-radius: 8px;
         font-size: 0.875rem;
         padding: 0.6rem 1rem;
@@ -39,7 +39,7 @@
     .table-responsive { overflow-x: auto; }
     .employee-table { width: 100%; border-collapse: separate; border-spacing: 0; }
     .employee-table th {
-        background: #f1f5f9;
+        background: var(--spice-section);
         color: var(--secondary-text);
         font-size: 0.75rem;
         font-weight: 700;
@@ -52,7 +52,7 @@
         padding: 1rem 1.5rem;
         vertical-align: middle;
         border-bottom: 1px solid var(--border-color);
-        background: #fff;
+        background: var(--spice-surface);
     }
     .employee-table tr:hover td { background: #fafafa; }
     .employee-table tr:last-child td { border-bottom: none; }
@@ -62,17 +62,17 @@
     .user-avatar {
         width: 40px; height: 40px;
         border-radius: 50%;
-        background: #e0e7ff;
-        color: #4338ca;
+        background: var(--spice-selected);
+        color: var(--spice-hover);
         display: flex; align-items: center; justify-content: center;
         font-weight: 700; font-size: 14px;
         border: 2px solid #fff;
         box-shadow: 0 2px 5px rgba(0,0,0,0.05);
     }
-    .user-info h6 { margin: 0; font-size: 0.9rem; font-weight: 600; color: #1e293b; }
-    .user-info span { font-size: 0.75rem; color: #64748b; }
+    .user-info h6 { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--spice-text); }
+    .user-info span { font-size: 0.75rem; color: var(--spice-muted); }
     .emp-id-badge {
-        font-size: 0.7rem; background: #f1f5f9; color: #475569;
+        font-size: 0.7rem; background: var(--spice-section); color: var(--spice-muted);
         padding: 2px 6px; border-radius: 4px; font-weight: 600; margin-left: 6px;
     }
 
@@ -98,7 +98,7 @@
     }
     .btn-icon:hover { transform: translateY(-2px); border-color: var(--border-color); }
     .btn-view { color: #0ea5e9; background: #e0f2fe; }
-    .btn-edit { color: #6366f1; background: #e0e7ff; }
+    .btn-edit { color: var(--spice-primary); background: var(--spice-selected); }
     .btn-delete { color: #ef4444; background: #fee2e2; }
 </style>
 @endsection

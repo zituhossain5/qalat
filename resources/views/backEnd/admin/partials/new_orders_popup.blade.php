@@ -27,10 +27,10 @@
     #newOrdersModal .modal-title,
     #newOrdersModal .modal-title span,
     #newOrdersModal .modal-title i {
-        color: var(--bilai-admin-heading, #2a1505) !important;
+        color: var(--bilai-admin-heading, var(--spice-text)) !important;
     }
     #newOrdersModal .modal-title .nop-bell {
-        color: var(--bilai-admin-orange-dark, #c96f00) !important;
+        color: var(--bilai-admin-orange-dark, var(--spice-hover)) !important;
     }
     #newOrdersModal .modal-title {
         font-weight: 700;
@@ -42,8 +42,8 @@
         margin: 0;
     }
     #newOrdersModal .modal-title .nop-badge {
-        background: var(--bilai-admin-orange, #e8861a);
-        color: var(--bilai-admin-heading, #2a1505) !important;
+        background: var(--bilai-admin-orange, var(--spice-primary));
+        color: var(--bilai-admin-heading, var(--spice-text)) !important;
         font-size: 11px;
         font-weight: 700;
         padding: 2px 8px;
@@ -64,7 +64,7 @@
     }
     #newOrdersModal .modal-body::-webkit-scrollbar { width: 4px; }
     #newOrdersModal .modal-body::-webkit-scrollbar-thumb {
-        background: #cbd5e1;
+        background: var(--spice-border);
         border-radius: 4px;
     }
     .nop-list { list-style: none; margin: 0; padding: 4px 8px; }
@@ -75,7 +75,7 @@
         align-items: center;
         padding: 8px 10px;
         margin-bottom: 4px;
-        background: #fff;
+        background: var(--spice-surface);
         border: 1px solid #e8ecf1;
         border-radius: 10px;
         transition: border-color 0.15s, box-shadow 0.15s;
@@ -94,7 +94,7 @@
     }
     .nop-inv {
         font-weight: 700;
-        color: #4f46e5;
+        color: var(--spice-hover);
         font-size: 12px;
     }
     .nop-status {
@@ -102,14 +102,14 @@
         font-weight: 700;
         padding: 2px 6px;
         border-radius: 999px;
-        background: #eef2ff;
-        color: #4338ca;
+        background: var(--spice-selected);
+        color: var(--spice-hover);
         text-transform: uppercase;
         letter-spacing: 0.02em;
     }
     .nop-name {
         font-weight: 600;
-        color: #0f172a;
+        color: var(--spice-text);
         font-size: 12px;
         white-space: nowrap;
         overflow: hidden;
@@ -118,7 +118,7 @@
     }
     .nop-meta {
         font-size: 10px;
-        color: var(--bilai-admin-muted, #7a6a5e);
+        color: var(--bilai-admin-muted, var(--spice-muted));
         margin-top: 1px;
         white-space: nowrap;
         overflow: hidden;
@@ -143,7 +143,7 @@
         text-decoration: none;
         padding: 4px 10px;
         border-radius: 999px;
-        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        background: linear-gradient(135deg, var(--spice-hover), var(--spice-primary));
         border: none;
         line-height: 1.2;
     }
@@ -155,17 +155,17 @@
     #newOrdersModal .modal-footer {
         border-top: 1px solid #e8ecf1;
         padding: 8px 12px;
-        background: #fff;
+        background: var(--spice-surface);
         gap: 8px;
     }
     .nop-sound-hint {
         font-size: 10px;
-        color: var(--bilai-admin-muted, #7a6a5e);
+        color: var(--bilai-admin-muted, var(--spice-muted));
         margin: 0;
         line-height: 1.3;
     }
     .nop-btn-dismiss {
-        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        background: linear-gradient(135deg, var(--spice-hover), var(--spice-primary));
         border: none;
         color: #fff !important;
         font-weight: 600;

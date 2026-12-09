@@ -7,20 +7,20 @@
 <style>
     /* 1. PROFESSIONAL CARD DESIGN */
     .settings-card {
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 16px;
         box-shadow: 0 5px 25px rgba(0,0,0,0.05);
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         margin-bottom: 30px;
     }
     
     .section-title-pro {
         font-size: 16px;
         font-weight: 700;
-        color: #1e293b;
+        color: var(--spice-text);
         padding: 15px 25px;
-        background: #f8fafc;
-        border-bottom: 1px solid #e2e8f0;
+        background: var(--spice-page);
+        border-bottom: 1px solid var(--spice-border);
         display: flex;
         align-items: center;
         gap: 10px;
@@ -28,11 +28,11 @@
 
     /* 2. LOGO PREVIEW STYLING */
     .logo-preview-box {
-        background: #f1f5f9;
+        background: var(--spice-section);
         border-radius: 12px;
         padding: 15px;
         text-align: center;
-        border: 1px dashed #cbd5e1;
+        border: 1px dashed var(--spice-border);
         margin-top: 10px;
     }
     .edit-image-pro {
@@ -47,26 +47,26 @@
         font-size: 12px;
         font-weight: 700;
         text-transform: uppercase;
-        color: #64748b;
+        color: var(--spice-muted);
         letter-spacing: 0.5px;
     }
     .custom-input {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: var(--spice-page);
+        border: 1px solid var(--spice-border);
         border-radius: 8px;
         padding: 10px 15px;
         transition: all 0.2s;
     }
     .custom-input:focus {
-        background: #fff;
+        background: var(--spice-surface);
         border-color: #3b82f6;
         box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
     }
 
     /* 4. COLOR PICKER WRAPPER */
     .color-box-pro {
-        background: #fff;
-        border: 1px solid #e2e8f0;
+        background: var(--spice-surface);
+        border: 1px solid var(--spice-border);
         border-radius: 10px;
         padding: 10px;
         display: flex;
@@ -76,7 +76,7 @@
 
     /* 5. ACTION BUTTON */
     .btn-save-pro {
-        background: #0f172a;
+        background: var(--spice-footer);
         color: #fff;
         padding: 12px 35px;
         border-radius: 10px;
@@ -87,7 +87,7 @@
         transition: 0.3s;
     }
     .btn-save-pro:hover {
-        background: #334155;
+        background: var(--spice-footer);
         transform: translateY(-2px);
         box-shadow: 0 10px 15px rgba(0,0,0,0.1);
         color: #fff;
@@ -154,10 +154,10 @@
                         <div class="row g-3">
                             @php
                                 $colors = [
-                                    'primary_color' => ['label' => 'Primary Color', 'default' => '#0d6efd'],
-                                    'secodery_color' => ['label' => 'Secondary Color', 'default' => '#198754'],
-                                    'footer_color' => ['label' => 'Footer Color', 'default' => '#222222'],
-                                    'copyright_color' => ['label' => 'Copyright Color', 'default' => '#111111']
+                                    'primary_color' => ['label' => 'Primary Color', 'default' => '#8f3023'],
+                                    'secodery_color' => ['label' => 'Secondary Color', 'default' => '#56643b'],
+                                    'footer_color' => ['label' => 'Footer Color', 'default' => '#32221e'],
+                                    'copyright_color' => ['label' => 'Copyright Color', 'default' => '#281a17']
                                 ];
                             @endphp
                             @foreach($colors as $key => $color)

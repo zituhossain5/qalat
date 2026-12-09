@@ -47,7 +47,7 @@
             display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
             border: 1px solid transparent; border-radius: 12px; font-size: 12px; font-weight: 600; line-height: 18px;
         }
-        .bilai-refunds-status--pending { color: #8a4b00; background: #fcf0ba; border-color: #edd9a6; }
+        .bilai-refunds-status--pending { color: #8a4b00; background: #fcf0ba; border-color: var(--spice-border); }
         .bilai-refunds-status--approved { color: #27654a; background: #e8f5ed; border-color: #b8ddc7; }
         .bilai-refunds-status--rejected { color: #9e3526; background: #fbf0eb; border-color: #e8b5a6; }
         .bilai-refunds-status--processed { color: #27654a; background: #e8f5ed; border-color: #b8ddc7; }

@@ -8,25 +8,25 @@
         border: none;
         border-radius: 12px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        background: #fff;
+        background: var(--spice-surface);
         margin-bottom: 24px;
         transition: transform 0.2s;
     }
     
     /* --- Filter Section --- */
     .filter-card {
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 12px;
         padding: 20px;
         box-shadow: 0 2px 10px rgba(0,0,0,0.02);
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         margin-bottom: 24px;
     }
     .form-label-custom {
-        font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: #64748b; margin-bottom: 5px;
+        font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--spice-muted); margin-bottom: 5px;
     }
     .form-control-custom, .form-select-custom {
-        border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 15px; font-size: 0.9rem;
+        border: 1px solid var(--spice-border); border-radius: 8px; padding: 10px 15px; font-size: 0.9rem;
     }
     .form-control-custom:focus, .form-select-custom:focus {
         border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
@@ -49,12 +49,12 @@
 
     /* --- Table Styles --- */
     .table-modern th {
-        background-color: #f8fafc; color: #475569; font-size: 0.75rem;
-        font-weight: 700; text-transform: uppercase; padding: 1rem; border-bottom: 1px solid #e2e8f0;
+        background-color: var(--spice-page); color: var(--spice-muted); font-size: 0.75rem;
+        font-weight: 700; text-transform: uppercase; padding: 1rem; border-bottom: 1px solid var(--spice-border);
     }
     .table-modern td {
-        padding: 1rem; vertical-align: middle; font-size: 0.875rem; color: #334155;
-        border-bottom: 1px solid #f1f5f9;
+        padding: 1rem; vertical-align: middle; font-size: 0.875rem; color: var(--spice-text);
+        border-bottom: 1px solid var(--spice-section);
     }
     .table-modern tr:hover td { background-color: #fff1f2; }
 

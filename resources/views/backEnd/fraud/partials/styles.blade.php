@@ -1,29 +1,29 @@
 <style>
     .fc-page {
-        --fc-brown: var(--bilai-admin-dark, #2a1505);
-        --fc-orange: var(--bilai-admin-orange, #e8861a);
-        --fc-cream: var(--bilai-admin-surface, #fdf9f4);
-        --fc-cream-2: var(--bilai-admin-muted-bg, #f0e6d8);
-        --fc-border: var(--bilai-admin-border, #dccab2);
-        --fc-muted: var(--bilai-admin-muted, #7a6a5e);
+        --fc-brown: var(--bilai-admin-dark, var(--spice-text));
+        --fc-orange: var(--bilai-admin-orange, var(--spice-primary));
+        --fc-cream: var(--bilai-admin-surface, var(--spice-surface));
+        --fc-cream-2: var(--bilai-admin-muted-bg, var(--spice-section));
+        --fc-border: var(--bilai-admin-border, var(--spice-border));
+        --fc-muted: var(--bilai-admin-muted, var(--spice-muted));
         --fc-good: #16884d;
         --fc-mid: #c9780a;
         --fc-bad: #b42318;
         --fc-none: #9b8f84;
         padding-bottom: 24px;
     }
-    .fc-card { background: #fff; border: 1px solid var(--fc-border); border-radius: 14px; box-shadow: 0 2px 10px rgba(42, 21, 5, .05); margin-bottom: 18px; }
+    .fc-card { background: var(--spice-surface); border: 1px solid var(--fc-border); border-radius: 14px; box-shadow: 0 2px 10px rgba(42, 21, 5, .05); margin-bottom: 18px; }
     .fc-card-body { padding: 18px 20px; }
     .fc-card-title { font-size: 15px; font-weight: 700; color: var(--fc-brown); margin: 0 0 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     /* Search */
-    .fc-search { background: linear-gradient(135deg, #3a1f0f 0%, #2a1505 100%); color: #f0e6d8; border: 0; }
+    .fc-search { background: linear-gradient(135deg, #3a1f0f 0%, var(--spice-footer) 100%); color: var(--spice-on-footer); border: 0; }
     .fc-search h5 { color: #fff; font-weight: 700; margin: 0 0 12px; font-size: 17px; }
     .fc-search-form { display: flex; gap: 8px; max-width: 520px; }
-    .fc-search-form input { flex: 1; min-width: 0; font-size: 17px; letter-spacing: .5px; padding: 10px 14px; border-radius: 10px; border: 2px solid transparent; background: #fffdf8; }
+    .fc-search-form input { flex: 1; min-width: 0; font-size: 17px; letter-spacing: .5px; padding: 10px 14px; border-radius: 10px; border: 2px solid transparent; background: var(--spice-surface); }
     .fc-search-form input:focus { border-color: var(--fc-orange); outline: 0; box-shadow: 0 0 0 3px rgba(232, 134, 26, .3); }
     .fc-btn { background: var(--fc-orange); border: 0; color: #fff; font-weight: 700; border-radius: 10px; padding: 10px 18px; white-space: nowrap; }
-    .fc-btn:hover, .fc-btn:focus { background: var(--bilai-admin-orange-dark, #c96f00); color: #fff; }
+    .fc-btn:hover, .fc-btn:focus { background: var(--bilai-admin-orange-dark, var(--spice-hover)); color: #fff; }
     .fc-btn:disabled { opacity: .7; }
     .fc-hint { font-size: 12.5px; color: #d9c6ad; margin-top: 8px; }
     .fc-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; font-size: 12.5px; }
@@ -40,7 +40,7 @@
     .fc-source { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--fc-muted); margin-bottom: 12px; }
     .fc-source strong { color: var(--fc-brown); }
     .fc-source form { margin: 0; }
-    .fc-btn-outline { border: 1px solid var(--fc-orange); color: var(--bilai-admin-orange-dark, #c96f00); background: #fff; border-radius: 999px; padding: 4px 14px; font-weight: 600; font-size: 13px; }
+    .fc-btn-outline { border: 1px solid var(--fc-orange); color: var(--bilai-admin-orange-dark, var(--spice-hover)); background: var(--spice-surface); border-radius: 999px; padding: 4px 14px; font-weight: 600; font-size: 13px; }
     .fc-btn-outline:hover { background: var(--fc-orange); color: #fff; }
 
     /* Summary */
@@ -95,7 +95,7 @@
     .fc-table td { padding: 10px 8px; border-bottom: 1px solid var(--fc-cream-2); text-align: center; vertical-align: middle; }
     .fc-table td:first-child { text-align: left; }
     .fc-courier { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--fc-brown); }
-    .fc-courier img { width: 46px; height: 30px; object-fit: contain; border-radius: 4px; background: #fff; }
+    .fc-courier img { width: 46px; height: 30px; object-fit: contain; border-radius: 4px; background: var(--spice-surface); }
     .fc-num { font-weight: 700; }
     .fc-num-good { color: var(--fc-good); }
     .fc-num-bad { color: var(--fc-bad); }
@@ -113,7 +113,7 @@
     .fc-snap { display: inline-block; margin-top: 3px; background: #fff3dc; color: #7a4b00; border: 1px solid #f1d38f; border-radius: 8px; padding: 1px 8px; font-size: 11.5px; line-height: 1.35; max-width: 120px; cursor: help; }
     .fc-total-row td { background: var(--fc-cream); font-weight: 800; color: var(--fc-brown); border-bottom: 0; }
     .fc-nodata { margin-top: 10px; background: #f6f3f0; color: #6f655c; border-radius: 10px; padding: 8px 12px; font-size: 13px; }
-    .fc-tip { border: 0; background: none; color: var(--bilai-admin-orange-dark, #c96f00); font-size: 14px; line-height: 1; padding: 0 2px; cursor: help; vertical-align: middle; }
+    .fc-tip { border: 0; background: none; color: var(--bilai-admin-orange-dark, var(--spice-hover)); font-size: 14px; line-height: 1; padding: 0 2px; cursor: help; vertical-align: middle; }
 
     /* How it's calculated */
     .fc-how summary { cursor: pointer; font-weight: 700; color: var(--fc-brown); list-style: none; display: flex; align-items: center; gap: 8px; }
@@ -135,7 +135,7 @@
     .fc-skeleton { display: none; }
     .fc-loading .fc-skeleton { display: block; }
     .fc-loading #fc-results { display: none; }
-    .fc-sk { background: linear-gradient(90deg, #f0e6d8 25%, #f9f3ea 50%, #f0e6d8 75%); background-size: 200% 100%; animation: fc-shimmer 1.2s infinite; border-radius: 10px; }
+    .fc-sk { background: linear-gradient(90deg, var(--spice-section) 25%, #f9f3ea 50%, var(--spice-section) 75%); background-size: 200% 100%; animation: fc-shimmer 1.2s infinite; border-radius: 10px; }
     @keyframes fc-shimmer { to { background-position: -200% 0; } }
 
     /* Settings */

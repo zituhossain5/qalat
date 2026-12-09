@@ -13,7 +13,7 @@
     .sms-card {
         border: none;
         border-radius: 16px;
-        background: #ffffff;
+        background: var(--spice-surface);
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
         overflow: hidden;
     }
@@ -45,7 +45,7 @@
         padding: 12px 16px;
         font-size: 15px;
         transition: all 0.2s ease;
-        background: #fff;
+        background: var(--spice-surface);
     }
 
     .form-control-minimal:focus {

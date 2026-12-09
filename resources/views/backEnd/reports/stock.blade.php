@@ -8,7 +8,7 @@
         border: none;
         border-radius: 12px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        background: #fff;
+        background: var(--spice-surface);
         margin-bottom: 24px;
         transition: transform 0.2s;
     }
@@ -16,7 +16,7 @@
     /* --- Stat Cards --- */
     .stat-card {
         padding: 20px;
-        background: #fff; border-radius: 12px; border: 1px solid #f1f5f9;
+        background: var(--spice-surface); border-radius: 12px; border: 1px solid var(--spice-section);
         box-shadow: 0 2px 6px rgba(0,0,0,0.02);
         display: flex; align-items: center; justify-content: space-between;
     }
@@ -25,27 +25,27 @@
         display: flex; align-items: center; justify-content: center; font-size: 24px;
     }
     
-    .bg-light-primary { background: #e0e7ff; color: #4338ca; }
+    .bg-light-primary { background: var(--spice-selected); color: var(--spice-hover); }
     .bg-light-info { background: #e0f2fe; color: #0369a1; }
     .bg-light-success { background: #dcfce7; color: #166534; }
 
-    .stat-title { font-size: 0.85rem; color: #64748b; font-weight: 600; text-transform: uppercase; margin-bottom: 5px; }
-    .stat-value { font-size: 1.5rem; font-weight: 700; color: #1e293b; margin: 0; }
+    .stat-title { font-size: 0.85rem; color: var(--spice-muted); font-weight: 600; text-transform: uppercase; margin-bottom: 5px; }
+    .stat-value { font-size: 1.5rem; font-weight: 700; color: var(--spice-text); margin: 0; }
 
     /* --- Table Styles --- */
     .table-modern th {
-        background-color: #f8fafc; color: #475569; font-size: 0.75rem;
-        font-weight: 700; text-transform: uppercase; padding: 1rem; border-bottom: 1px solid #e2e8f0;
+        background-color: var(--spice-page); color: var(--spice-muted); font-size: 0.75rem;
+        font-weight: 700; text-transform: uppercase; padding: 1rem; border-bottom: 1px solid var(--spice-border);
     }
     .table-modern td {
-        padding: 1rem; vertical-align: middle; font-size: 0.875rem; color: #334155;
-        border-bottom: 1px solid #f1f5f9;
+        padding: 1rem; vertical-align: middle; font-size: 0.875rem; color: var(--spice-text);
+        border-bottom: 1px solid var(--spice-section);
     }
-    .table-modern tr:hover td { background-color: #f8fafc; }
+    .table-modern tr:hover td { background-color: var(--spice-page); }
 
     /* --- Utilities --- */
     .btn-custom-outline { 
-        background: #fff; border: 1px solid #10b981; color: #10b981; 
+        background: var(--spice-surface); border: 1px solid #10b981; color: #10b981;
         padding: 8px 20px; border-radius: 8px; font-weight: 600; transition: all 0.2s;
     }
     .btn-custom-outline:hover { background: #10b981; color: #fff; transform: translateY(-2px); }

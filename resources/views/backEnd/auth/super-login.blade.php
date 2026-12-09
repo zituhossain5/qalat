@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" class="spice-theme spice-auth spice-auth-dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,23 +17,21 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0c0f14;
-            --panel: #151922;
-            --border: #2a3344;
-            --text: #e8ecf4;
-            --muted: #8b96ab;
-            --accent: #f59e0b;
-            --accent-dim: #b45309;
-            --danger: #f87171;
+            --bg: var(--spice-page);
+            --panel: var(--spice-surface);
+            --border: var(--spice-control-border);
+            --text: var(--spice-text);
+            --muted: var(--spice-muted);
+            --accent: var(--spice-primary);
+            --accent-dim: var(--spice-pressed);
+            --danger: var(--spice-danger);
         }
         * { box-sizing: border-box; }
         body {
             margin: 0;
             min-height: 100vh;
             font-family: 'DM Sans', system-ui, sans-serif;
-            background: radial-gradient(1200px 800px at 80% -20%, rgba(245,158,11,0.08), transparent 50%),
-                        radial-gradient(900px 600px at -10% 110%, rgba(56,189,248,0.06), transparent 45%),
-                        var(--bg);
+            background: var(--bg);
             color: var(--text);
             display: flex;
             align-items: center;
@@ -131,8 +129,8 @@
             padding: 14px;
             border: none;
             border-radius: 10px;
-            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%);
-            color: #0c0f14;
+            background: var(--accent);
+            color: var(--spice-on-primary);
             font-weight: 700;
             font-size: 0.95rem;
             cursor: pointer;
@@ -156,6 +154,7 @@
         }
         .error-text { margin-top: 6px; font-size: 0.8rem; color: var(--danger); }
     </style>
+    @include('theme.stylesheet')
 </head>
 <body>
     <div class="shell">

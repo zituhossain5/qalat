@@ -11,8 +11,8 @@
         overflow: hidden;
     }
     .card-header {
-        background: #fff;
-        border-bottom: 1px solid #f1f5f7;
+        background: var(--spice-surface);
+        border-bottom: 1px solid var(--spice-section);
         padding: 15px 20px;
         font-weight: 700;
         color: #495057;
@@ -22,8 +22,8 @@
     .pro-img-details {
         border-radius: 10px;
         overflow: hidden;
-        border: 1px solid #f1f5f7;
-        background: #fff;
+        border: 1px solid var(--spice-section);
+        background: var(--spice-surface);
         text-align: center;
         padding: 20px;
         margin-bottom: 15px;
@@ -42,18 +42,18 @@
         width: 70px;
         height: 70px;
         border-radius: 8px;
-        border: 1px solid #dee2e6;
+        border: 1px solid var(--spice-border);
         padding: 3px;
         cursor: pointer;
         object-fit: cover;
     }
     .pro-thumb-img:hover {
-        border-color: #727cf5;
+        border-color: var(--spice-primary);
     }
 
     /* Typography & Badges */
     .pro-title {
-        color: #343a40;
+        color: var(--spice-text);
         font-weight: 700;
         font-size: 22px;
         margin-bottom: 10px;
@@ -61,17 +61,17 @@
     .price-tag {
         font-size: 24px;
         font-weight: 700;
-        color: #727cf5;
+        color: var(--spice-primary);
     }
     .old-price {
         text-decoration: line-through;
-        color: #98a6ad;
+        color: var(--spice-muted);
         font-size: 16px;
         margin-left: 10px;
     }
     
     /* Soft Badges */
-    .badge-soft-primary { background-color: rgba(114, 124, 245, 0.1); color: #727cf5; }
+    .badge-soft-primary { background-color: rgba(114, 124, 245, 0.1); color: var(--spice-primary); }
     .badge-soft-success { background-color: rgba(10, 207, 151, 0.1); color: #0acf97; }
     .badge-soft-danger { background-color: rgba(250, 92, 124, 0.1); color: #fa5c7c; }
     .badge-soft-warning { background-color: rgba(255, 188, 0, 0.1); color: #ffbc00; }
@@ -83,10 +83,10 @@
         padding: 12px 15px;
     }
     .table-nowrap th {
-        color: #6c757d;
+        color: var(--spice-muted);
         font-weight: 600;
         width: 30%;
-        background-color: #f9fbfd;
+        background-color: var(--spice-page);
     }
     
     /* Stock Progress */

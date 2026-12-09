@@ -8,17 +8,17 @@
 <style>
     .card { border: none; box-shadow: 0 0 20px rgba(18,38,63,0.03); border-radius: 12px; overflow: hidden; }
     .card-body { padding: 25px; }
-    .table thead th { background-color: #f9fbfd; font-weight: 600; text-transform: uppercase; font-size: 11px; color: #8391a2; letter-spacing: 0.5px; border-bottom: 1px solid #eef2f7; padding: 12px 15px; }
-    .table tbody td { vertical-align: middle; padding: 15px; border-bottom: 1px solid #f1f5f7; color: #313b5e; font-size: 14px; }
-    .pixel-code { font-family: 'Courier New', monospace; background: #f1f5f7; padding: 4px 8px; border-radius: 4px; color: #d63384; font-weight: 600; }
+    .table thead th { background-color: var(--spice-page); font-weight: 600; text-transform: uppercase; font-size: 11px; color: var(--spice-muted); letter-spacing: 0.5px; border-bottom: 1px solid var(--spice-section); padding: 12px 15px; }
+    .table tbody td { vertical-align: middle; padding: 15px; border-bottom: 1px solid var(--spice-section); color: var(--spice-text); font-size: 14px; }
+    .pixel-code { font-family: 'Courier New', monospace; background: var(--spice-section); padding: 4px 8px; border-radius: 4px; color: #d63384; font-weight: 600; }
     .badge-soft-success { background-color: rgba(10,207,151,0.18); color: #0acf97; }
     .badge-soft-danger { background-color: rgba(250,92,124,0.18); color: #fa5c7c; }
     .badge-pill { padding: 5px 10px; border-radius: 50rem; font-weight: 500; font-size: 11px; }
-    .action-btn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #6c757d; transition: all 0.2s; border: 1px solid transparent; background: #f9fbfd; cursor: pointer; }
-    .action-btn:hover { background-color: #eef2f7; color: #343a40; }
+    .action-btn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--spice-muted); transition: all 0.2s; border: 1px solid transparent; background: var(--spice-page); cursor: pointer; }
+    .action-btn:hover { background-color: var(--spice-section); color: var(--spice-text); }
     .btn-status-active:hover { background-color: rgba(10,207,151,0.1); color: #0acf97; }
     .btn-status-inactive:hover { background-color: rgba(255,188,0,0.1); color: #ffbc00; }
-    .btn-edit:hover { background-color: rgba(114,124,245,0.1); color: #727cf5; }
+    .btn-edit:hover { background-color: rgba(114,124,245,0.1); color: var(--spice-primary); }
     .btn-delete:hover { background-color: rgba(250,92,124,0.1); color: #fa5c7c; }
     .tiktok-badge { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #010101 0%, #1a1a2e 100%); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
 </style>

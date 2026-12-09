@@ -9,35 +9,35 @@
         border: none;
         border-radius: 12px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        background: #fff;
+        background: var(--spice-surface);
         margin-bottom: 20px;
     }
     .card-header-modern {
-        background: #fff;
-        border-bottom: 1px solid #f1f5f9;
+        background: var(--spice-surface);
+        border-bottom: 1px solid var(--spice-section);
         padding: 1.25rem 1.5rem;
         border-radius: 12px 12px 0 0 !important;
     }
     .section-title {
-        font-size: 0.95rem; font-weight: 700; color: #334155;
+        font-size: 0.95rem; font-weight: 700; color: var(--spice-text);
         display: flex; align-items: center; gap: 8px; margin: 0;
     }
 
     /* --- Form Elements --- */
     .form-label-custom {
-        font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 0.5rem;
+        font-size: 0.85rem; font-weight: 600; color: var(--spice-muted); margin-bottom: 0.5rem;
     }
     .form-control-custom {
-        border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.65rem 1rem;
+        border: 1px solid var(--spice-border); border-radius: 8px; padding: 0.65rem 1rem;
     }
     .form-control-custom:focus {
-        border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        border-color: var(--spice-primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
     }
 
     /* --- Image Previews --- */
     .img-preview-box {
-        border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px;
-        text-align: center; position: relative; background: #f8fafc;
+        border: 1px dashed var(--spice-border); border-radius: 8px; padding: 10px;
+        text-align: center; position: relative; background: var(--spice-page);
     }
     .img-preview-box img {
         max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
@@ -47,10 +47,10 @@
     
     /* --- Verification Badge --- */
     .verification-card {
-        border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden;
+        border: 1px solid var(--spice-border); border-radius: 10px; overflow: hidden;
     }
     .verification-header {
-        background: #f1f5f9; padding: 1rem; display: flex; justify-content: space-between; align-items: center;
+        background: var(--spice-section); padding: 1rem; display: flex; justify-content: space-between; align-items: center;
     }
 </style>
 @endsection

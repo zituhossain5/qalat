@@ -155,7 +155,7 @@
         width: 20px;
         left: 3px;
         bottom: 3px;
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 50%;
         transition: .25s;
         box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
@@ -247,13 +247,13 @@
     .run-badge.success { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
     .run-badge.failed { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
     .run-badge.running { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
-    .run-badge.none { background: #f8fafc; color: #64748b; border: 1px solid var(--cron-border); }
+    .run-badge.none { background: var(--spice-page); color: var(--spice-muted); border: 1px solid var(--cron-border); }
 
     .cron-result {
         font-size: 0.8125rem;
         line-height: 1.5;
         color: var(--cron-muted);
-        background: #f8fafc;
+        background: var(--spice-page);
         border: 1px solid var(--cron-border);
         border-radius: 10px;
         padding: 10px 12px;
@@ -285,7 +285,7 @@
         border-radius: 10px;
         padding: 9px 12px;
         font-size: 0.8125rem;
-        background: #fff;
+        background: var(--spice-surface);
         color: var(--cron-text);
         transition: border-color .15s, box-shadow .15s;
     }
@@ -297,7 +297,7 @@
 
     .btn-cron-save {
         border: 1px solid var(--cron-border);
-        background: #fff;
+        background: var(--spice-surface);
         color: var(--cron-text);
         font-size: 0.8125rem;
         font-weight: 600;
@@ -307,7 +307,7 @@
         transition: background .15s, border-color .15s;
     }
     .btn-cron-save:hover {
-        background: #f8fafc;
+        background: var(--spice-page);
         border-color: #cbd1dc;
     }
     .btn-cron-save:disabled { opacity: 0.65; cursor: not-allowed; }
@@ -329,7 +329,7 @@
         align-items: center;
         gap: 8px;
     }
-    .cron-foot-note i { color: #94a3b8; }
+    .cron-foot-note i { color: var(--spice-muted); }
 
     .btn-run-now {
         background: linear-gradient(145deg, #14b8a6, #0d9488);
@@ -361,32 +361,32 @@
     .cron-docs {
         position: sticky;
         top: 88px;
-        background: linear-gradient(165deg, #0f172a 0%, #1e293b 55%, #0f172a 100%);
+        background: linear-gradient(165deg, var(--spice-footer) 0%, var(--spice-footer) 55%, var(--spice-footer) 100%);
         border-radius: var(--cron-radius);
         border: 1px solid #243047;
         box-shadow: var(--cron-shadow);
         padding: 22px;
-        color: #e2e8f0;
+        color: var(--spice-on-footer);
     }
     .cron-docs h3 {
         font-size: 0.8125rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: #94a3b8;
+        color: var(--spice-muted);
         margin: 0 0 12px;
     }
     .cron-docs h3:first-of-type { margin-top: 0; }
     .cron-docs .lead {
         font-size: 0.875rem;
-        color: #cbd5e1;
+        color: var(--spice-on-footer);
         line-height: 1.55;
         margin: 0 0 12px;
     }
     .cron-code-block {
         position: relative;
         background: #020617;
-        border: 1px solid #334155;
+        border: 1px solid var(--spice-text);
         border-radius: 10px;
         padding: 12px 14px;
         margin: 10px 0;
@@ -407,23 +407,23 @@
         font-weight: 600;
         padding: 5px 10px;
         border-radius: 6px;
-        border: 1px solid #475569;
-        background: #1e293b;
-        color: #e2e8f0;
+        border: 1px solid var(--spice-muted);
+        background: var(--spice-footer);
+        color: var(--spice-on-footer);
         cursor: pointer;
     }
-    .btn-cron-copy:hover { background: #334155; }
+    .btn-cron-copy:hover { background: var(--spice-footer); }
     .cron-docs ul {
         margin: 0;
         padding-left: 18px;
         font-size: 0.8125rem;
-        color: #94a3b8;
+        color: var(--spice-muted);
         line-height: 1.75;
     }
     .cron-docs ul strong { color: #5eead4; font-weight: 600; }
     .cron-docs hr {
         border: 0;
-        border-top: 1px solid #334155;
+        border-top: 1px solid var(--spice-text);
         margin: 18px 0;
     }
 

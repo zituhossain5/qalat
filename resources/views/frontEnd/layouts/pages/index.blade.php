@@ -920,13 +920,13 @@
 <style>
 /* ===== CLEAR BRAND LOGO SECTION ===== */
 .brand-section {
-    background: #ffffff;
+    background: var(--spice-surface);
 }
 
 /* brand card */
 .brand-section .brand-item {
     display: block;
-    background: #ffffff;
+    background: var(--spice-surface);
     border-radius: 10px;
     padding: 20px 15px;
     text-decoration: none;
@@ -945,7 +945,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #ffffff; /* white bg for clarity */
+    background: var(--spice-surface); /* white bg for clarity */
 }
 
 /* LOGO IMAGE – FULL CLEAR */
@@ -1001,7 +1001,7 @@
 
 <style>
 .blog-home-card {
-    background: #fff;
+    background: var(--spice-surface);
     border-radius: 10px;
     overflow: hidden;
     border: 1px solid #eee;
@@ -1056,13 +1056,13 @@
 
 /* ===== VENDOR SHOPS SECTION ===== */
 .vendor-shops-section {
-    background: #ffffff;
+    background: var(--spice-surface);
 }
 
 .vendor-shop-item {
     display: block;
     position: relative;
-    background: #ffffff;
+    background: var(--spice-surface);
     border-radius: 10px;
     overflow: hidden;
     text-decoration: none;
@@ -1108,7 +1108,7 @@
     width: 80px;
     height: 80px;
     border-radius: 50%;
-    background: #ffffff;
+    background: var(--spice-surface);
     border: 4px solid #ffffff;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     display: flex;
@@ -1224,7 +1224,7 @@
 .visit-btn-icon {
     width: 24px;
     height: 24px;
-    background: #ffffff;
+    background: var(--spice-surface);
     border-radius: 50%;
     display: flex;
     align-items: center;

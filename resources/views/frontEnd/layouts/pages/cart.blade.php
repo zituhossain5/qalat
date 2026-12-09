@@ -19,14 +19,14 @@
 <style>
 /* BilaiGhor Cart Page Start */
 :root {
-    --bcart-primary: var(--bilai-primary, #F28C00);
-    --bcart-primary-dark: var(--bilai-primary-dark, #c96f00);
+    --bcart-primary: var(--bilai-primary, var(--spice-primary));
+    --bcart-primary-dark: var(--bilai-primary-dark, var(--spice-hover));
     --bcart-brown:   var(--bilai-brown,  #3A1F0F);
-    --bcart-cream:   var(--bilai-cream,  #FFF8EC);
-    --bcart-card:    #FFFDF8;
-    --bcart-border:  var(--bilai-border, #E8CDA5);
-    --bcart-text:    var(--bilai-text,   #2B1A10);
-    --bcart-muted:   var(--bilai-muted,  #77706A);
+    --bcart-cream:   var(--bilai-cream,  var(--spice-section));
+    --bcart-card:    var(--spice-surface);
+    --bcart-border:  var(--bilai-border, var(--spice-border));
+    --bcart-text:    var(--bilai-text,   var(--spice-text));
+    --bcart-muted:   var(--bilai-muted,  var(--spice-muted));
     --bcart-radius:  var(--bilai-radius-md, 12px);
 }
 
@@ -37,13 +37,13 @@
 .bilai-cart-bc a { color: var(--bcart-muted); text-decoration: none; }
 .bilai-cart-bc a:hover { color: var(--bcart-primary); }
 .bilai-cart-bc-sep { color: #c0b0a0; font-size: 11px; }
-.bilai-cart-bc-active { color: #a86011; /* AA: orange text */ font-weight: 600; }
+.bilai-cart-bc-active { color: var(--spice-hover); /* AA: orange text */ font-weight: 600; }
 
 /* Layout */
 .bilai-cart-layout { display: grid; grid-template-columns: 1fr 340px; gap: 22px; align-items: start; }
 
 /* Items table */
-.bilai-cart-table-card { background: #fff; border: 1px solid var(--bcart-border); border-radius: var(--bcart-radius); overflow: hidden; }
+.bilai-cart-table-card { background: var(--spice-surface); border: 1px solid var(--bcart-border); border-radius: var(--bcart-radius); overflow: hidden; }
 .bilai-cart-table-wrap { overflow-x: auto; }
 .bilai-cart-table { width: 100%; border-collapse: collapse; min-width: 640px; }
 .bilai-cart-table thead { background: var(--bcart-brown); }
@@ -52,7 +52,7 @@
     padding: 14px 18px; text-align: left; white-space: nowrap;
 }
 .bilai-cart-table th:last-child, .bilai-cart-table td:last-child { text-align: center; }
-.bilai-cart-table td { padding: 16px 18px; border-bottom: 1px solid #f0e8d8; vertical-align: middle; font-size: 13.5px; color: var(--bcart-text); }
+.bilai-cart-table td { padding: 16px 18px; border-bottom: 1px solid var(--spice-section); vertical-align: middle; font-size: 13.5px; color: var(--bcart-text); }
 .bilai-cart-table tbody tr:last-child td { border-bottom: none; }
 
 .bilai-cart-prod { display: flex; align-items: center; gap: 13px; }
@@ -69,7 +69,7 @@
 .bilai-cart-price-old { display: block; font-size: 12px; color: #b6ab9c; text-decoration: line-through; white-space: nowrap; }
 
 /* Qty control — beige side buttons, white center (Figma) */
-.bilai-cart-qty { display: inline-flex; align-items: stretch; border-radius: 10px; overflow: hidden; background: #fff; }
+.bilai-cart-qty { display: inline-flex; align-items: stretch; border-radius: 10px; overflow: hidden; background: var(--spice-surface); }
 .bilai-cart-qty button {
     width: 42px; height: 44px; border: none; background: #efe5d2;
     color: var(--bcart-text); font-weight: 700; cursor: pointer;
@@ -78,7 +78,7 @@
 .bilai-cart-qty button:hover { background: var(--bcart-primary); color: #fff; }
 .bilai-cart-qty .bilai-cart-qty-val {
     width: 48px; display: flex; align-items: center; justify-content: center;
-    background: #fff; font-size: 15px; font-weight: 600; color: var(--bcart-text);
+    background: var(--spice-surface); font-size: 15px; font-weight: 600; color: var(--bcart-text);
 }
 
 .bilai-cart-line-total { font-weight: 700; white-space: nowrap; }
@@ -90,7 +90,7 @@
 .bilai-cart-remove:hover { color: #c0392b; }
 
 /* Empty state */
-.bilai-cart-empty { background: #fff; border: 1px solid var(--bcart-border); border-radius: var(--bcart-radius); text-align: center; padding: 48px 20px; }
+.bilai-cart-empty { background: var(--spice-surface); border: 1px solid var(--bcart-border); border-radius: var(--bcart-radius); text-align: center; padding: 48px 20px; }
 .bilai-cart-empty-icon {
     width: 60px; height: 60px; border-radius: 50%; background: var(--bcart-cream);
     border: 1px solid var(--bcart-border); display: inline-flex; align-items: center;
@@ -109,7 +109,7 @@
 .bilai-cart-sum-sep { border: none; border-top: 1.5px dashed #d8c9b2; margin: 2px 0 18px; }
 .bilai-cart-sum-row.total { font-size: 20px; font-weight: 800; }
 .bilai-cart-sum-row.total span:first-child { color: var(--bcart-text); font-weight: 800; }
-.bilai-cart-sum-row.total span:last-child { color: #a86011; /* AA: orange text */ }
+.bilai-cart-sum-row.total span:last-child { color: var(--spice-hover); /* AA: orange text */ }
 
 .bilai-cart-checkout-btn {
     display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -123,7 +123,7 @@
 
 .bilai-cart-continue-btn {
     display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px;
-    background: var(--bcart-primary); color: #3c2a1e !important; /* AA: dark text on orange */ border-radius: 100px;
+    background: var(--bcart-primary); color: var(--spice-text) !important; /* AA: dark text on orange */ border-radius: 100px;
     font-size: 13.5px; font-weight: 600; text-decoration: none; transition: 0.2s;
 }
 .bilai-cart-continue-btn:hover { background: var(--bcart-primary-dark); text-decoration: none; }
@@ -133,7 +133,7 @@
 .bilai-cart-rec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
 .bilai-cart-rec-title { font-size: 24px; font-weight: 800; color: var(--bcart-brown); margin: 0; }
 .bilai-cart-rec-alldeals {
-    padding: 8px 18px; background: #fff; border: 1px solid var(--bcart-border);
+    padding: 8px 18px; background: var(--spice-surface); border: 1px solid var(--bcart-border);
     border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--bcart-text);
     text-decoration: none; transition: 0.15s;
 }

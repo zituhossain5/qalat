@@ -34,7 +34,7 @@
 
     /* Search & Filter */
     .sorting-section {
-        background: #fff;
+        background: var(--spice-surface);
         padding: 20px;
         border-radius: 12px;
         box-shadow: 0 5px 20px rgba(0,0,0,0.03);
@@ -97,7 +97,7 @@
         height: 90px;
         border-radius: 50%;
         border: 4px solid #fff;
-        background: #fff;
+        background: var(--spice-surface);
         box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         display: inline-flex;
         align-items: center;
@@ -213,7 +213,7 @@
     .empty-state {
         text-align: center;
         padding: 60px 20px;
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 12px;
         border: 1px dashed #ddd;
     }

@@ -19,7 +19,7 @@
 
     /* ২. মেইন কার্ড (Glass Effect & Shadow) */
     .track-box {
-        background: #ffffff;
+        background: var(--spice-surface);
         border-radius: 25px;
         box-shadow: 0 20px 60px rgba(0,0,0,0.08); /* সফট শ্যাডো */
         overflow: hidden;
@@ -82,7 +82,7 @@
     .track-right {
         width: 55%;
         padding: 60px 50px;
-        background: #fff;
+        background: var(--spice-surface);
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -128,7 +128,7 @@
     }
 
     .modern-input:focus {
-        background: #fff;
+        background: var(--spice-surface);
         border-color: #764ba2;
         outline: none;
         box-shadow: 0 4px 15px rgba(118, 75, 162, 0.1);

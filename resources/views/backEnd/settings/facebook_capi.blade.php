@@ -10,8 +10,8 @@
         overflow: hidden;
     }
     .card-header {
-        background: #fff;
-        border-bottom: 1px solid #f1f5f7;
+        background: var(--spice-surface);
+        border-bottom: 1px solid var(--spice-section);
         padding: 20px 25px;
         display: flex;
         align-items: center;
@@ -20,7 +20,7 @@
     .card-title {
         font-size: 16px;
         font-weight: 700;
-        color: #2d3436;
+        color: var(--spice-text);
         margin: 0;
     }
     .header-icon {
@@ -37,18 +37,18 @@
     .form-label {
         font-weight: 600;
         font-size: 13px;
-        color: #636e72;
+        color: var(--spice-muted);
         margin-bottom: 6px;
     }
     .form-control {
-        background-color: #fbfcff;
-        border: 1px solid #eef2f7;
+        background-color: var(--spice-page);
+        border: 1px solid var(--spice-section);
         padding: 11px 14px;
         border-radius: 8px;
         font-size: 14px;
     }
     .form-control:focus {
-        background-color: #fff;
+        background-color: var(--spice-surface);
         border-color: #0acf97;
         box-shadow: 0 0 0 3px rgba(10, 207, 151, 0.15);
     }

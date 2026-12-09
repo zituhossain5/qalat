@@ -3,7 +3,7 @@
 
 @section('css')
 <style>
-.ads-card { background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 12px rgba(0,0,0,.06); margin-bottom:20px; }
+.ads-card { background:var(--spice-surface); border-radius:12px; padding:20px; box-shadow:0 2px 12px rgba(0,0,0,.06); margin-bottom:20px; }
 .ads-card.facebook { border-left:4px solid #1877f2; }
 .ads-card.google { border-left:4px solid #ea4335; }
 .ads-card.tiktok { border-left:4px solid #000; }
@@ -12,9 +12,9 @@
 .live-badge { animation: pulse 2s infinite; }
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.6} }
 .metric-row { display:flex; flex-wrap:wrap; gap:15px; margin-top:12px; }
-.metric-item { flex:1; min-width:90px; padding:8px 12px; background:#f8fafc; border-radius:8px; text-align:center; }
-.metric-value { font-size:18px; font-weight:700; color:#1e293b; }
-.metric-label { font-size:11px; color:#64748b; text-transform:uppercase; }
+.metric-item { flex:1; min-width:90px; padding:8px 12px; background:var(--spice-page); border-radius:8px; text-align:center; }
+.metric-value { font-size:18px; font-weight:700; color:var(--spice-text); }
+.metric-label { font-size:11px; color:var(--spice-muted); text-transform:uppercase; }
 .refresh-btn { position:absolute; top:15px; right:15px; }
 </style>
 @endsection

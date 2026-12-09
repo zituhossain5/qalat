@@ -3,15 +3,15 @@
 
 @section('css')
 <style>
-    .sfs-card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; margin-bottom:20px; }
-    .sfs-card-head { padding:14px 18px; border-bottom:1px solid #f1f5f9; }
+    .sfs-card { background:var(--spice-surface); border:1px solid var(--spice-border); border-radius:12px; margin-bottom:20px; }
+    .sfs-card-head { padding:14px 18px; border-bottom:1px solid var(--spice-section); }
     .sfs-card-head h5 { margin:0; font-size:15px; font-weight:700; }
     .sfs-card-body { padding:16px 18px; }
-    .sfs-switch { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed #eef2f7; }
+    .sfs-switch { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed var(--spice-section); }
     .sfs-switch:last-child { border-bottom:0; }
     .sfs-switch input[type=checkbox] { width:18px; height:18px; margin-top:2px; flex-shrink:0; }
     .sfs-switch label { font-weight:600; margin:0; cursor:pointer; }
-    .sfs-help { font-size:12.5px; color:#64748b; margin-top:2px; }
+    .sfs-help { font-size:12.5px; color:var(--spice-muted); margin-top:2px; }
     .sfs-note { background:#fffbeb; border:1px solid #fde68a; color:#78350f; border-radius:8px; padding:10px 12px; font-size:13px; }
     @media (max-width:575.98px) { .sfs-card-body { padding:12px; } }
 </style>

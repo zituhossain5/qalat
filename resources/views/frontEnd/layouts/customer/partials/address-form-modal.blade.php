@@ -28,12 +28,12 @@
 <style>
 /* BilaiGhor Address Form Modal Start */
 :root {
-    --bilai-afm-primary:      var(--bilai-primary, #F28C00);
-    --bilai-afm-primary-dark: var(--bilai-primary-dark, #c96f00);
-    --bilai-afm-cream:        var(--bilai-cream, #FFF8EC);
-    --bilai-afm-border:       var(--bilai-border, #E8CDA5);
-    --bilai-afm-text:         var(--bilai-text, #2B1A10);
-    --bilai-afm-muted:        var(--bilai-muted, #77706A);
+    --bilai-afm-primary:      var(--bilai-primary, var(--spice-primary));
+    --bilai-afm-primary-dark: var(--bilai-primary-dark, var(--spice-hover));
+    --bilai-afm-cream:        var(--bilai-cream, var(--spice-section));
+    --bilai-afm-border:       var(--bilai-border, var(--spice-border));
+    --bilai-afm-text:         var(--bilai-text, var(--spice-text));
+    --bilai-afm-muted:        var(--bilai-muted, var(--spice-muted));
 }
 .bilai-afm-overlay {
     display: none; position: fixed; inset: 0; z-index: 1700;
@@ -62,7 +62,7 @@
 .bilai-afm-field label .req { color: #e04b4b; }
 .bilai-afm-field input, .bilai-afm-field select, .bilai-afm-field textarea {
     width: 100%; border: 1px solid var(--bilai-afm-border); border-radius: 8px;
-    padding: 10px 13px; font-size: 13.5px; color: var(--bilai-afm-text); background: #fff;
+    padding: 10px 13px; font-size: 13.5px; color: var(--bilai-afm-text); background: var(--spice-surface);
 }
 .bilai-afm-field input::placeholder, .bilai-afm-field textarea::placeholder { color: #b6ab9c; }
 .bilai-afm-field input:focus, .bilai-afm-field select:focus, .bilai-afm-field textarea:focus {
@@ -80,7 +80,7 @@
 .bilai-afm-submit:hover { background: var(--bilai-afm-primary-dark); }
 /* Select2 skin to match the cream theme */
 .bilai-afm-dialog .select2-container .select2-selection--single {
-    height: 41px; border: 1px solid var(--bilai-afm-border); border-radius: 8px; background: #fff;
+    height: 41px; border: 1px solid var(--bilai-afm-border); border-radius: 8px; background: var(--spice-surface);
 }
 .bilai-afm-dialog .select2-container .select2-selection--single .select2-selection__rendered { line-height: 39px; padding-left: 13px; font-size: 13.5px; color: var(--bilai-afm-text); }
 .bilai-afm-dialog .select2-container .select2-selection--single .select2-selection__arrow { height: 39px; }

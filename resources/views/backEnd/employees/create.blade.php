@@ -8,19 +8,19 @@
         border: none;
         border-radius: 12px;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-        background: #fff;
+        background: var(--spice-surface);
         margin-bottom: 20px;
     }
     .card-header-form {
-        background: #fff;
-        border-bottom: 1px solid #f1f5f9;
+        background: var(--spice-surface);
+        border-bottom: 1px solid var(--spice-section);
         padding: 1.5rem;
         border-radius: 12px 12px 0 0 !important;
     }
     .section-title {
         font-size: 1rem;
         font-weight: 700;
-        color: #1e293b;
+        color: var(--spice-text);
         margin-bottom: 0;
         display: flex; align-items: center; gap: 8px;
     }
@@ -28,25 +28,25 @@
     .form-label-custom {
         font-size: 0.85rem;
         font-weight: 600;
-        color: #475569;
+        color: var(--spice-muted);
         margin-bottom: 0.5rem;
     }
     .form-control-custom, .form-select-custom {
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         border-radius: 8px;
         padding: 0.7rem 1rem;
         font-size: 0.9rem;
         transition: all 0.2s;
     }
     .form-control-custom:focus, .form-select-custom:focus {
-        border-color: #6366f1;
+        border-color: var(--spice-primary);
         box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
     }
 
     /* --- Account Linking Section --- */
     .account-setup-box {
-        background: #f8fafc;
-        border: 1px dashed #cbd5e1;
+        background: var(--spice-page);
+        border: 1px dashed var(--spice-border);
         border-radius: 10px;
         padding: 1.5rem;
     }

@@ -10,33 +10,33 @@
     }
     .card-body { padding: 25px; }
     .table thead th {
-        background-color: #f9fbfd;
+        background-color: var(--spice-page);
         font-weight: 600;
         text-transform: uppercase;
         font-size: 11px;
-        color: #8391a2;
+        color: var(--spice-muted);
         letter-spacing: 0.5px;
-        border-bottom: 1px solid #eef2f7;
+        border-bottom: 1px solid var(--spice-section);
         padding: 12px 15px;
     }
     .table tbody td {
         vertical-align: top;
         padding: 15px;
-        border-bottom: 1px solid #f1f5f7;
-        color: #313b5e;
+        border-bottom: 1px solid var(--spice-section);
+        color: var(--spice-text);
         font-size: 14px;
     }
     .badge-pill { padding: 5px 10px; border-radius: 50rem; font-weight: 500; font-size: 11px; }
     .bc-tabs .nav-link { font-weight: 600; }
     .bc-tabs .badge { font-size: 11px; }
-    .bc-author { font-weight: 600; color: #343a40; }
-    .bc-email, .bc-meta { font-size: 12px; color: #7a6a5e; }
+    .bc-author { font-weight: 600; color: var(--spice-text); }
+    .bc-email, .bc-meta { font-size: 12px; color: var(--spice-muted); }
     .bc-body { white-space: pre-line; overflow-wrap: anywhere; max-width: 520px; }
     .bc-post { font-size: 13px; max-width: 220px; display: inline-block; }
     .bc-reply {
         margin-top: 10px;
         padding: 10px 12px;
-        border-left: 3px solid var(--bilai-admin-orange, #e8861a);
+        border-left: 3px solid var(--bilai-admin-orange, var(--spice-primary));
         background: #fff8f0;
         border-radius: 0 8px 8px 0;
         font-size: 13px;

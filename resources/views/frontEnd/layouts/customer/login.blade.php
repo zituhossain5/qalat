@@ -8,13 +8,13 @@
 <style>
 /* BilaiGhor Customer Auth Figma Fix Start */
 :root {
-    --bilai-auth-primary: #F28C00;
+    --bilai-auth-primary: var(--spice-primary);
     --bilai-auth-brown:   #3A1F0F;
-    --bilai-auth-cream:   #FFF8EC;
+    --bilai-auth-cream:   var(--spice-section);
     --bilai-auth-tab:     #F5E3AD;
-    --bilai-auth-border:  #E8CDA5;
-    --bilai-auth-text:    #2B1A10;
-    --bilai-auth-muted:   #77706A;
+    --bilai-auth-border:  var(--spice-border);
+    --bilai-auth-text:    var(--spice-text);
+    --bilai-auth-muted:   var(--spice-muted);
 }
 .ba-section {
     min-height: 80vh;
@@ -89,7 +89,7 @@
     border-radius: 8px;
     font-size: 14px;
     color: var(--bilai-auth-text);
-    background: #fff;
+    background: var(--spice-surface);
     outline: none;
     box-shadow: none;
     transition: border-color 0.15s;
@@ -149,7 +149,7 @@
     width: 100%;
     height: 48px;
     background: var(--bilai-auth-primary);
-    color: #3c2a1e; /* AA: dark text on orange */
+    color: var(--spice-text); /* AA: dark text on orange */
     border: none;
     border-radius: 10px;
     font-size: 15px;
@@ -179,7 +179,7 @@
     gap: 10px;
     width: 100%;
     height: 44px;
-    background: #fff;
+    background: var(--spice-surface);
     border: 1.5px solid var(--bilai-auth-border);
     border-radius: 8px;
     font-size: 14px;

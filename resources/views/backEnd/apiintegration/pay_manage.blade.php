@@ -11,9 +11,9 @@
         box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
         height: 100%; /* Equal height */
         transition: transform 0.3s ease, box-shadow 0.3s ease;
-        background: #fff;
+        background: var(--spice-surface);
         overflow: hidden;
-        border: 1px solid #f1f5f9;
+        border: 1px solid var(--spice-section);
     }
     
     .gateway-card:hover {
@@ -27,7 +27,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid var(--spice-section);
     }
 
     .gateway-icon-box {
@@ -37,7 +37,7 @@
         align-items: center;
         justify-content: center;
         border-radius: 12px;
-        background: #fff;
+        background: var(--spice-surface);
         box-shadow: 0 4px 15px rgba(0,0,0,0.08);
     }
     .gateway-icon-box img {
@@ -54,7 +54,7 @@
     .card-title {
         font-size: 18px;
         font-weight: 700;
-        color: #1e293b;
+        color: var(--spice-text);
         margin: 0;
     }
 
@@ -63,31 +63,31 @@
         font-size: 12px;
         font-weight: 700;
         text-transform: uppercase;
-        color: #64748b;
+        color: var(--spice-muted);
         margin-bottom: 8px;
         letter-spacing: 0.6px;
     }
 
     .form-control {
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         padding: 12px 15px;
         border-radius: 8px;
         font-size: 14px;
-        background-color: #f8fafc;
+        background-color: var(--spice-page);
         transition: all 0.2s;
     }
     .form-control:focus {
-        border-color: #6366f1;
-        background-color: #fff;
+        border-color: var(--spice-primary);
+        background-color: var(--spice-surface);
         box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
     }
 
     /* Status Switch Box */
     .status-wrapper {
-        background: #fff;
+        background: var(--spice-surface);
         padding: 15px;
         border-radius: 10px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         display: flex;
         justify-content: space-between;
         align-items: center;

@@ -6,16 +6,16 @@
 
 <style>
     :root {
-        --primary-gradient: var(--bilai-admin-stat-primary, linear-gradient(135deg, #e8861a 0%, #c96f00 100%));
+        --primary-gradient: var(--bilai-admin-stat-primary, linear-gradient(135deg, var(--spice-primary) 0%, var(--spice-hover) 100%));
         --glass-white: rgba(255, 255, 255, 0.95);
         --text-dark: #2d3748;
         --text-muted: #718096;
-        --border-color: #e2e8f0;
+        --border-color: var(--spice-border);
     }
 
     .fraud-page-wrapper {
         padding-top: 30px;
-        background-color: var(--bilai-admin-page, #fbf5e6);
+        background-color: var(--bilai-admin-page, var(--spice-page));
         min-height: 100vh;
         font-family: 'Inter', sans-serif;
     }
@@ -98,7 +98,7 @@
         top: 0;
         width: 2px;
         height: 100%;
-        background: #e2e8f0;
+        background: var(--spice-border);
     }
     .timeline-item:last-child::before {
         display: none;

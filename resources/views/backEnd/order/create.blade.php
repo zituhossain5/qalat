@@ -4,21 +4,21 @@
 @section('css')
 <style>
     body{
-        background:#eef1f8;
+        background:var(--spice-section);
     }
     .pos-shell{
-        background:#eef1f8;
+        background:var(--spice-section);
         padding:10px 0 25px;
     }
     .pos-card{
-        background:#ffffff;
+        background:var(--spice-surface);
         border-radius:14px;
         box-shadow:0 15px 30px rgba(15,23,42,0.08);
         padding:14px 14px 10px;
         border:1px solid rgba(148,163,184,0.25);
     }
     .pos-header-bar{
-        background:linear-gradient(135deg,#4f46e5,#6366f1);
+        background:linear-gradient(135deg,var(--spice-hover),var(--spice-primary));
         color:#fff;
         border-radius:12px;
         padding:10px 14px;
@@ -48,8 +48,8 @@
         font-size:12px;
         text-transform:uppercase;
         letter-spacing:.03em;
-        color:#64748b;
-        border-bottom:1px solid #e2e8f0;
+        color:var(--spice-muted);
+        border-bottom:1px solid var(--spice-border);
     }
     .pos-cart-table td{
         vertical-align:middle;
@@ -74,7 +74,7 @@
         text-align:center;
         padding:0;
         font-weight:600;
-        color:#4f46e5;
+        color:var(--spice-hover);
     }
     .qty-cart .quantity input{
         width:40px;
@@ -89,7 +89,7 @@
         font-size:13px;
         text-transform:uppercase;
         letter-spacing:.12em;
-        color:#94a3b8;
+        color:var(--spice-muted);
         font-weight:600;
         margin-bottom:6px;
     }
@@ -98,7 +98,7 @@
         font-size:14px;
     }
     .pos-summary-table tr:last-child td{
-        border-top:1px dashed #e2e8f0;
+        border-top:1px dashed var(--spice-border);
         font-size:15px;
         font-weight:700;
     }
@@ -108,7 +108,7 @@
     }
 
     .btn-pos-primary{
-        background:linear-gradient(135deg,#4f46e5,#6366f1);
+        background:linear-gradient(135deg,var(--spice-hover),var(--spice-primary));
         border:none;
         padding:9px 22px;
         border-radius:999px;
@@ -152,7 +152,7 @@
         font-size:13px;
         font-weight:600;
         min-height:34px;
-        color:#111827;
+        color:var(--spice-text);
     }
     .pos-product-price{
         font-size:14px;
@@ -181,7 +181,7 @@
         top:50%;
         left:10px;
         transform:translateY(-50%);
-        color:#94a3b8;
+        color:var(--spice-muted);
         font-size:13px;
     }
 </style>

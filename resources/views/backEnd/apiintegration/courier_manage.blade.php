@@ -9,8 +9,8 @@
     .courier-hub {
         --ch-surface: #ffffff;
         --ch-border: #e8ecf1;
-        --ch-muted: #64748b;
-        --ch-text: #0f172a;
+        --ch-muted: var(--spice-muted);
+        --ch-text: var(--spice-text);
         --ch-radius: 14px;
         --ch-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.06);
         font-family: 'DM Sans', system-ui, sans-serif;
@@ -40,7 +40,7 @@
         top: 0;
         bottom: 0;
         width: 4px;
-        background: linear-gradient(180deg, #6366f1, #8b5cf6);
+        background: linear-gradient(180deg, var(--spice-primary), #8b5cf6);
         border-radius: 4px 0 0 4px;
     }
     .courier-hub-hero h1 {
@@ -68,12 +68,12 @@
         letter-spacing: 0.06em;
         padding: 0.45rem 0.75rem;
         border-radius: 999px;
-        background: #eef2ff;
-        color: #4338ca;
+        background: var(--spice-selected);
+        color: var(--spice-hover);
         border: 1px solid #c7d2fe;
     }
     .courier-hub-pill.soft {
-        background: #f8fafc;
+        background: var(--spice-page);
         color: var(--ch-muted);
         border-color: var(--ch-border);
     }
@@ -131,7 +131,7 @@
         width: 56px;
         height: 56px;
         border-radius: 12px;
-        background: #fff;
+        background: var(--spice-surface);
         border: 1px solid var(--ch-border);
         display: flex;
         align-items: center;
@@ -168,8 +168,8 @@
         transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
     }
     .courier-hub .form-control:focus {
-        border-color: #6366f1;
-        background: #fff;
+        border-color: var(--spice-primary);
+        background: var(--spice-surface);
         box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
     }
 
@@ -243,8 +243,8 @@
         font-size: 0.72rem;
         padding: 0.15rem 0.35rem;
         border-radius: 4px;
-        background: #f1f5f9;
-        color: #0f172a;
+        background: var(--spice-section);
+        color: var(--spice-text);
     }
 
     .courier-hub-security-note {

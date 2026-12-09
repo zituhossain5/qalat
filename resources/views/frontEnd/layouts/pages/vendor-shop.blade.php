@@ -253,7 +253,7 @@
                     font-weight: 600;
                     border: 1px solid #e1e1e1;
                     transition: all 0.3s ease;
-                    background: #fff;
+                    background: var(--spice-surface);
                     font-size: 14px;
                 }
                 /* হোভার ইফেক্ট */

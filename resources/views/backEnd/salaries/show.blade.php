@@ -8,12 +8,12 @@
         border: none;
         border-radius: 12px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        background: #fff;
+        background: var(--spice-surface);
         max-width: 900px;
         margin: 0 auto;
     }
     .payslip-header {
-        background: linear-gradient(135deg, #1e293b, #334155);
+        background: linear-gradient(135deg, var(--spice-footer), var(--spice-footer));
         color: #fff;
         padding: 2rem;
         border-radius: 12px 12px 0 0;
@@ -25,33 +25,33 @@
     /* --- Info Section --- */
     .emp-info-box {
         padding: 1.5rem 2rem;
-        border-bottom: 1px dashed #e2e8f0;
+        border-bottom: 1px dashed var(--spice-border);
     }
-    .info-label { font-size: 0.8rem; text-transform: uppercase; color: #64748b; font-weight: 600; letter-spacing: 0.5px; }
-    .info-value { font-size: 1rem; color: #1e293b; font-weight: 500; }
+    .info-label { font-size: 0.8rem; text-transform: uppercase; color: var(--spice-muted); font-weight: 600; letter-spacing: 0.5px; }
+    .info-value { font-size: 1rem; color: var(--spice-text); font-weight: 500; }
 
     /* --- Breakdown Table --- */
     .breakdown-section { padding: 2rem; }
     .breakdown-title {
         font-size: 0.9rem; font-weight: 700; text-transform: uppercase; 
-        color: #334155; margin-bottom: 1rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.5rem;
+        color: var(--spice-text); margin-bottom: 1rem; border-bottom: 2px solid var(--spice-section); padding-bottom: 0.5rem;
     }
     .breakdown-row {
         display: flex; justify-content: space-between; margin-bottom: 0.8rem;
-        font-size: 0.95rem; color: #475569;
+        font-size: 0.95rem; color: var(--spice-muted);
     }
-    .amount { font-weight: 600; color: #1e293b; }
+    .amount { font-weight: 600; color: var(--spice-text); }
     .amount-deduct { color: #ef4444; }
 
     /* --- Net Salary Box --- */
     .net-salary-box {
-        background: #f8fafc;
-        border-top: 1px solid #e2e8f0;
+        background: var(--spice-page);
+        border-top: 1px solid var(--spice-border);
         padding: 1.5rem 2rem;
         border-radius: 0 0 12px 12px;
         display: flex; justify-content: space-between; align-items: center;
     }
-    .net-label { font-size: 1.1rem; font-weight: 700; color: #334155; }
+    .net-label { font-size: 1.1rem; font-weight: 700; color: var(--spice-text); }
     .net-amount { font-size: 1.8rem; font-weight: 800; color: #16a34a; }
 
     /* --- Badges --- */

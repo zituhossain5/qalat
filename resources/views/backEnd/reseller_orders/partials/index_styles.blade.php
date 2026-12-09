@@ -1,5 +1,5 @@
 <style>
-    body { background: #eef1f8; }
+    body { background: var(--spice-section); }
     .reseller-orders-shell {
         padding: 8px 0 28px;
         padding-left: max(12px, env(safe-area-inset-left));
@@ -13,8 +13,8 @@
         gap: 12px;
         margin-bottom: 16px;
     }
-    .ro-page-header h4 { margin: 0; font-weight: 700; color: #0f172a; font-size: 1.35rem; }
-    .ro-page-header .ro-sub { font-size: 13px; color: #64748b; margin-top: 4px; max-width: 520px; }
+    .ro-page-header h4 { margin: 0; font-weight: 700; color: var(--spice-text); font-size: 1.35rem; }
+    .ro-page-header .ro-sub { font-size: 13px; color: var(--spice-muted); margin-top: 4px; max-width: 520px; }
     .ro-badge-count {
         background: linear-gradient(135deg, #059669, #0d9488);
         color: #fff;
@@ -38,7 +38,7 @@
         margin-top: 8px;
     }
     .ro-card {
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 14px;
         border: 1px solid rgba(148, 163, 184, 0.28);
         box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
@@ -47,10 +47,10 @@
     }
     .ro-card-head {
         padding: 14px 18px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid var(--spice-border);
         background: linear-gradient(180deg, #f0fdfa 0%, #fff 100%);
     }
-    .ro-card-head h6 { margin: 0; font-size: 14px; font-weight: 700; color: #1e293b; }
+    .ro-card-head h6 { margin: 0; font-size: 14px; font-weight: 700; color: var(--spice-text); }
     .ro-card-head h6 i { color: #0d9488; margin-right: 6px; }
     .ro-card-body { padding: 16px 18px; }
     .ro-filter-grid {
@@ -69,13 +69,13 @@
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        color: #64748b;
+        color: var(--spice-muted);
         margin-bottom: 6px;
         display: block;
     }
     .ro-input, .ro-select {
         border-radius: 10px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         font-size: 13px;
         padding: 9px 12px;
         width: 100%;
@@ -104,9 +104,9 @@
     }
     .ro-btn-primary:hover { opacity: .95; color: #fff; }
     .ro-btn-ghost {
-        background: #f8fafc;
-        color: #475569;
-        border: 1px solid #e2e8f0;
+        background: var(--spice-page);
+        color: var(--spice-muted);
+        border: 1px solid var(--spice-border);
         font-weight: 600;
         padding: 9px 16px;
         border-radius: 999px;
@@ -114,21 +114,21 @@
         text-decoration: none;
         white-space: nowrap;
     }
-    .ro-btn-ghost:hover { background: #f1f5f9; color: #334155; }
+    .ro-btn-ghost:hover { background: var(--spice-section); color: var(--spice-text); }
     .ro-bulk-bar {
         display: flex;
         flex-wrap: wrap;
         align-items: flex-end;
         gap: 12px;
         padding: 14px 16px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: var(--spice-page);
+        border: 1px solid var(--spice-border);
         border-radius: 12px;
         margin-bottom: 16px;
     }
     .ro-bulk-bar .ro-select { max-width: 220px; }
     .ro-btn-bulk {
-        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        background: linear-gradient(135deg, var(--spice-hover), var(--spice-primary));
         border: none;
         color: #fff;
         font-weight: 600;
@@ -144,37 +144,37 @@
         margin-left: auto;
         font-size: 13px;
         font-weight: 600;
-        color: #64748b;
+        color: var(--spice-muted);
     }
     .ro-table-rail {
         width: 100%;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         border-radius: 10px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
     }
     .ro-table {
         margin-bottom: 0;
         width: 100%;
         table-layout: auto;
     }
-    .ro-table thead { background: #f8fafc; }
+    .ro-table thead { background: var(--spice-page); }
     .ro-table th {
         font-size: 11px;
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        color: #64748b;
+        color: var(--spice-muted);
         font-weight: 600;
         padding: 10px 12px;
         white-space: nowrap;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid var(--spice-border);
     }
     .ro-table td {
         padding: 10px 12px;
         font-size: 13px;
-        color: #334155;
+        color: var(--spice-text);
         vertical-align: middle;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid var(--spice-section);
     }
     .ro-table tbody tr:hover { background: #f0fdfa; }
     .ro-invoice-link {
@@ -183,29 +183,29 @@
         text-decoration: none;
     }
     .ro-invoice-link:hover { color: #0f766e; text-decoration: underline; }
-    .ro-meta-name { font-weight: 600; color: #0f172a; }
-    .ro-meta-sub { font-size: 12px; color: #64748b; }
+    .ro-meta-name { font-weight: 600; color: var(--spice-text); }
+    .ro-meta-sub { font-size: 12px; color: var(--spice-muted); }
     .ro-product-thumbs { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
     .ro-product-thumb {
         width: 36px;
         height: 36px;
         object-fit: cover;
         border-radius: 8px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
     }
     .ro-product-more {
         width: 36px;
         height: 36px;
-        background: #e2e8f0;
+        background: var(--spice-border);
         border-radius: 8px;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 11px;
         font-weight: 700;
-        color: #64748b;
+        color: var(--spice-muted);
     }
-    .ro-amount { font-weight: 700; color: #0f172a; }
+    .ro-amount { font-weight: 700; color: var(--spice-text); }
     .ro-profit-badge {
         display: inline-block;
         background: linear-gradient(135deg, #ecfdf5, #d1fae5);
@@ -222,9 +222,9 @@
         font-size: 12px;
         font-weight: 600;
         border-radius: 999px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid var(--spice-border);
         padding: 6px 10px;
-        background: #fff;
+        background: var(--spice-surface);
     }
     .ro-row-actions {
         display: inline-flex;
@@ -246,11 +246,11 @@
         transition: all 0.2s ease;
     }
     .ro-act-view {
-        background: #eef2ff;
-        color: #4338ca;
+        background: var(--spice-selected);
+        color: var(--spice-hover);
         border-color: #c7d2fe;
     }
-    .ro-act-view:hover { background: #4f46e5; color: #fff; }
+    .ro-act-view:hover { background: var(--spice-hover); color: #fff; }
     .ro-act-process {
         background: #ecfdf5;
         color: #047857;
@@ -260,7 +260,7 @@
     .ro-empty {
         text-align: center;
         padding: 48px 20px;
-        color: #94a3b8;
+        color: var(--spice-muted);
     }
     .ro-empty i { font-size: 3rem; opacity: 0.35; display: block; margin-bottom: 12px; }
     .ro-paginate { margin-top: 16px; }
@@ -273,7 +273,7 @@
     .ro-paginate .page-link { border-radius: 8px; min-width: 38px; text-align: center; }
     .ro-scroll-hint {
         font-size: 12px;
-        color: #94a3b8;
+        color: var(--spice-muted);
         margin-bottom: 10px;
     }
 </style>

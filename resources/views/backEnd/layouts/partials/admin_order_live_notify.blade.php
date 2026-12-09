@@ -14,7 +14,7 @@
     .aot-toast {
         pointer-events: auto;
         position: relative;
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 14px;
         overflow: hidden;
         box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(148, 163, 184, 0.12);
@@ -44,14 +44,14 @@
         left: 0;
         right: 0;
         height: 3px;
-        background: linear-gradient(90deg, #4f46e5, #06b6d4, #10b981);
+        background: linear-gradient(90deg, var(--spice-hover), #06b6d4, #10b981);
     }
     .aot-progress {
         position: absolute;
         bottom: 0;
         left: 0;
         height: 2px;
-        background: linear-gradient(90deg, #4f46e5, #818cf8);
+        background: linear-gradient(90deg, var(--spice-hover), #818cf8);
         width: 100%;
         transform-origin: left;
         animation: aot-progress-shrink linear forwards;
@@ -88,7 +88,7 @@
         overflow: hidden;
         border: 2px solid #fff;
         box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        background: #f1f5f9;
+        background: var(--spice-section);
     }
     .aot-thumb-grid.aot-single .aot-thumb-wrap {
         width: 48px;
@@ -141,15 +141,15 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: #64748b;
+        color: var(--spice-muted);
     }
     .aot-close {
-        background: #f1f5f9;
+        background: var(--spice-section);
         border: none;
         width: 24px;
         height: 24px;
         border-radius: 8px;
-        color: #64748b;
+        color: var(--spice-muted);
         font-size: 14px;
         line-height: 1;
         cursor: pointer;
@@ -166,15 +166,15 @@
     .aot-inv {
         font-size: 15px;
         font-weight: 800;
-        color: #0f172a;
+        color: var(--spice-text);
         letter-spacing: -0.02em;
         line-height: 1.2;
     }
-    .aot-inv span { color: #4f46e5; }
+    .aot-inv span { color: var(--spice-hover); }
     .aot-name {
         font-size: 13px;
         font-weight: 600;
-        color: #334155;
+        color: var(--spice-text);
         margin-top: 2px;
         white-space: nowrap;
         overflow: hidden;
@@ -182,7 +182,7 @@
     }
     .aot-meta {
         font-size: 11px;
-        color: #94a3b8;
+        color: var(--spice-muted);
         margin-top: 1px;
     }
     .aot-footer {
@@ -192,15 +192,15 @@
         gap: 8px;
         margin-top: 8px;
         padding-top: 8px;
-        border-top: 1px dashed #e2e8f0;
+        border-top: 1px dashed var(--spice-border);
     }
     .aot-status {
         font-size: 10px;
         font-weight: 700;
         padding: 3px 8px;
         border-radius: 999px;
-        background: #eef2ff;
-        color: #4338ca;
+        background: var(--spice-selected);
+        color: var(--spice-hover);
         max-width: 120px;
         white-space: nowrap;
         overflow: hidden;
@@ -215,7 +215,7 @@
     .aot-cta {
         font-size: 10px;
         font-weight: 600;
-        color: #4f46e5;
+        color: var(--spice-hover);
         display: flex;
         align-items: center;
         gap: 4px;

@@ -4,53 +4,53 @@
 @section('css')
 @include('backEnd.partials.admin_layout_gap_fix')
 <style>
-    html, body { background: #eef1f8; }
+    html, body { background: var(--spice-section); }
     /* --- Modern Card --- */
     .card-modern {
         border: none;
         border-radius: 12px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        background: #fff;
+        background: var(--spice-surface);
     }
 
     /* --- Filter Section --- */
     .filter-box {
-        background: #f8fafc;
-        border-bottom: 1px solid #e2e8f0;
+        background: var(--spice-page);
+        border-bottom: 1px solid var(--spice-border);
         padding: 1.25rem;
         border-radius: 12px 12px 0 0;
     }
     .form-control-modern, .form-select-modern {
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         border-radius: 8px;
         padding: 0.6rem 1rem;
         font-size: 0.875rem;
-        background-color: #fff;
+        background-color: var(--spice-surface);
     }
     .form-control-modern:focus, .form-select-modern:focus {
-        border-color: #6366f1;
+        border-color: var(--spice-primary);
         box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
     }
 
     /* --- Table Styling --- */
     .table-modern th {
-        background-color: #fff;
-        color: #64748b;
+        background-color: var(--spice-surface);
+        color: var(--spice-muted);
         font-size: 0.75rem;
         font-weight: 700;
         text-transform: uppercase;
         padding: 1rem;
-        border-bottom: 2px solid #f1f5f9;
+        border-bottom: 2px solid var(--spice-section);
         white-space: nowrap;
     }
     .table-modern td {
         vertical-align: middle;
         padding: 1rem;
         font-size: 0.875rem;
-        color: #334155;
-        border-bottom: 1px solid #f1f5f9;
+        color: var(--spice-text);
+        border-bottom: 1px solid var(--spice-section);
     }
-    .table-modern tr:hover td { background-color: #f8fafc; }
+    .table-modern tr:hover td { background-color: var(--spice-page); }
 
     /* --- Status Badges --- */
     .badge-soft {
@@ -66,9 +66,9 @@
     .btn-icon {
         width: 32px; height: 32px;
         display: inline-flex; align-items: center; justify-content: center;
-        border-radius: 8px; transition: all 0.2s; border: none; background: #e0e7ff; color: #4338ca;
+        border-radius: 8px; transition: all 0.2s; border: none; background: var(--spice-selected); color: var(--spice-hover);
     }
-    .btn-icon:hover { transform: translateY(-2px); background: #4338ca; color: #fff; }
+    .btn-icon:hover { transform: translateY(-2px); background: var(--spice-hover); color: #fff; }
 </style>
 @endsection
 

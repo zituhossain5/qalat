@@ -8,9 +8,9 @@
 
 <style>
     .sm-manage {
-        --sm-border: #e5e7eb;
-        --sm-bg: #f8fafc;
-        --sm-text: #111827;
+        --sm-border: var(--spice-border);
+        --sm-bg: var(--spice-page);
+        --sm-text: var(--spice-text);
         --sm-muted: #6b7280;
         --sm-accent: #2563eb;
         font-size: 14px;
@@ -63,7 +63,7 @@
     }
 
     .sm-manage .sm-card {
-        background: #fff;
+        background: var(--spice-surface);
         border: 1px solid var(--sm-border);
         border-radius: 12px;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -96,7 +96,7 @@
         color: var(--sm-muted);
         border-bottom: 1px solid var(--sm-border);
         padding: 12px 10px;
-        background: #fff;
+        background: var(--spice-surface);
         white-space: nowrap;
         vertical-align: middle;
     }
@@ -141,7 +141,7 @@
         justify-content: center;
         border-radius: 8px;
         border: 1px solid var(--sm-border);
-        background: #fff;
+        background: var(--spice-surface);
         color: #4b5563;
         transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
@@ -188,7 +188,7 @@
         font-size: 13px;
     }
     .sm-manage .dataTables_wrapper .dt-buttons .btn-light {
-        background: #fff;
+        background: var(--spice-surface);
         border: 1px solid var(--sm-border);
         color: #374151;
         font-size: 12px;

@@ -25,7 +25,7 @@ $totalOrderAmount = \App\Models\Order::where('customer_id', $customerId)->sum('a
 @endphp
 
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" class="spice-theme spice-storefront">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,13 +35,14 @@ $totalOrderAmount = \App\Models\Order::where('customer_id', $customerId)->sum('a
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
-        body { font-family: 'Hind Siliguri', sans-serif; background-color: #F0F2F5; }
-        .sidebar-item:hover { background-color: #f3f4f6; color: #4f46e5; }
-        .active-menu { background-color: #EEF2FF; color: #4f46e5; border-right: 3px solid #4f46e5; }
+        body { font-family: 'Hind Siliguri', sans-serif; background-color: var(--spice-page); }
+        .sidebar-item:hover { background-color: var(--spice-section); color: var(--spice-primary); }
+        .active-menu { background-color: var(--spice-selected); color: var(--spice-primary); border-right: 3px solid var(--spice-primary); }
         
         /* Mobile Menu Transition */
         #sidebar { transition: transform 0.3s ease-in-out; }
     </style>
+    @include('theme.stylesheet')
 </head>
 <body class="flex min-h-screen relative">
 

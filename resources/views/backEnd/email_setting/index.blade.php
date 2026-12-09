@@ -5,19 +5,19 @@
 <style>
     /* 1. PROFESSIONAL CARD CONTAINER */
     .studio-card {
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 12px;
         box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         overflow: hidden;
         margin-top: 20px;
     }
 
     /* 2. HEADER SECTION */
     .card-header-custom {
-        background: #fff;
+        background: var(--spice-surface);
         padding: 25px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid var(--spice-section);
         display: flex;
         align-items: center;
         gap: 15px;
@@ -39,11 +39,11 @@
     .header-title h5 {
         font-size: 18px;
         font-weight: 700;
-        color: #1e293b;
+        color: var(--spice-text);
         margin: 0 0 4px 0;
     }
     .header-title small {
-        color: #64748b;
+        color: var(--spice-muted);
         font-size: 13px;
     }
 
@@ -56,30 +56,30 @@
         font-size: 12px;
         font-weight: 700;
         text-transform: uppercase;
-        color: #64748b;
+        color: var(--spice-muted);
         margin-bottom: 8px;
         letter-spacing: 0.6px;
     }
 
     .form-control, .form-select {
-        background-color: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background-color: var(--spice-page);
+        border: 1px solid var(--spice-border);
         border-radius: 8px;
         padding: 12px 15px;
         font-size: 14px;
-        color: #334155;
+        color: var(--spice-text);
         transition: all 0.2s;
     }
 
     .form-control:focus, .form-select:focus {
-        background-color: #fff;
+        background-color: var(--spice-surface);
         border-color: #3b82f6;
         box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
     }
 
     /* 4. BUTTONS */
     .btn-save {
-        background: #0f172a;
+        background: var(--spice-footer);
         color: #fff;
         padding: 12px 30px;
         border-radius: 8px;
@@ -91,7 +91,7 @@
         transition: all 0.3s;
     }
     .btn-save:hover {
-        background: #1e293b;
+        background: var(--spice-footer);
         transform: translateY(-2px);
         box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
         color: #fff;

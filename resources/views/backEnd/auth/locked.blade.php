@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="spice-theme spice-auth">
 <head>
         <meta charset="utf-8" />
         <title>Locked | MasterEcommerce</title>
@@ -19,7 +19,8 @@
         <!-- Head js -->
         <script src="{{asset('public/backEnd/')}}/assets/js/head.js"></script>
 
-    </head>
+        @include('theme.stylesheet')
+</head>
 
     <body class="authentication-bg authentication-bg-pattern">
 

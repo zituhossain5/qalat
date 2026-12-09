@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="spice-theme spice-admin">
   <head>
     <meta charset="utf-8" />
     <meta name="csrf-token" content="{{ csrf_token() }}" />
@@ -29,6 +29,7 @@
     <link href="{{ asset_v('public/backEnd/assets/css/admin-brand.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{asset('public/backEnd/')}}/assets/css/admin-sidebar.css" rel="stylesheet" type="text/css" />
     <script src="{{asset('public/backEnd/')}}/assets/js/head.js"></script>
+    @include('theme.stylesheet')
   </head>
 
   <!-- body start -->

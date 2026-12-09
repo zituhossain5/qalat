@@ -30,7 +30,7 @@
 
 @section('css')
 <style>
-    body { background: #eef1f8; }
+    body { background: var(--spice-section); }
     .order-edit-shell { padding: 8px 0 28px; }
 
     .oe-page-header {
@@ -44,18 +44,18 @@
     .oe-page-header h4 {
         margin: 0;
         font-weight: 700;
-        color: #0f172a;
+        color: var(--spice-text);
         font-size: 1.35rem;
     }
     .oe-page-header .oe-sub {
         font-size: 13px;
-        color: #64748b;
+        color: var(--spice-muted);
         margin-top: 2px;
     }
     .oe-header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .oe-card {
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 14px;
         border: 1px solid rgba(148, 163, 184, 0.28);
         box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
@@ -64,28 +64,28 @@
     }
     .oe-card-head {
         padding: 14px 18px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid var(--spice-border);
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        background: linear-gradient(180deg, #fafbff 0%, #fff 100%);
+        background: linear-gradient(180deg, var(--spice-page) 0%, #fff 100%);
     }
     .oe-card-head h6 {
         margin: 0;
         font-size: 14px;
         font-weight: 700;
-        color: #1e293b;
+        color: var(--spice-text);
         letter-spacing: 0.02em;
     }
     .oe-card-head h6 i {
-        color: #6366f1;
+        color: var(--spice-primary);
         margin-right: 6px;
     }
     .oe-card-body { padding: 16px 18px; }
 
     .oe-badge-invoice {
-        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        background: linear-gradient(135deg, var(--spice-hover), var(--spice-primary));
         color: #fff;
         font-size: 12px;
         font-weight: 600;
@@ -105,19 +105,19 @@
         font-size: 11px;
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        color: #94a3b8;
+        color: var(--spice-muted);
         font-weight: 700;
         margin-bottom: 10px;
     }
 
-    .oe-cart-table thead { background: #f8fafc; }
+    .oe-cart-table thead { background: var(--spice-page); }
     .oe-cart-table th {
         font-size: 11px;
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        color: #64748b;
+        color: var(--spice-muted);
         font-weight: 600;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid var(--spice-border);
         white-space: nowrap;
         padding: 10px 12px;
     }
@@ -125,19 +125,19 @@
         vertical-align: middle;
         padding: 10px 12px;
         font-size: 13px;
-        color: #334155;
+        color: var(--spice-text);
     }
     .oe-cart-table .oe-product-img {
         width: 44px;
         height: 44px;
         object-fit: cover;
         border-radius: 8px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
     }
     .oe-cart-table .product_discount {
         width: 72px;
         border-radius: 6px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid var(--spice-border);
         padding: 4px 8px;
         font-size: 13px;
     }
@@ -165,9 +165,9 @@
     .oe-qty-btn {
         width: 30px;
         height: 30px;
-        border: 1px solid #cbd5e1;
-        background: #eef2ff;
-        color: #4f46e5;
+        border: 1px solid var(--spice-border);
+        background: var(--spice-selected);
+        color: var(--spice-hover);
         border-radius: 8px;
         font-weight: 700;
         line-height: 1;
@@ -175,39 +175,39 @@
         cursor: pointer;
     }
     .oe-qty-btn:hover {
-        background: #e0e7ff;
+        background: var(--spice-selected);
         border-color: #a5b4fc;
     }
     .oe-qty-input {
         width: 38px;
         text-align: center;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         border-radius: 6px;
         font-weight: 600;
         font-size: 13px;
-        background: #fff;
+        background: var(--spice-surface);
     }
 
     .oe-form-label {
         font-size: 12px;
         font-weight: 600;
-        color: #475569;
+        color: var(--spice-muted);
         margin-bottom: 5px;
     }
     .oe-form-label i {
-        color: #94a3b8;
+        color: var(--spice-muted);
         width: 16px;
         margin-right: 4px;
     }
     .oe-input-group .form-control,
     .oe-input-group .form-select {
         border-radius: 8px;
-        border-color: #cbd5e1;
+        border-color: var(--spice-border);
         font-size: 13px;
     }
     .oe-input-group .form-control:focus,
     .oe-input-group .form-select:focus {
-        border-color: #6366f1;
+        border-color: var(--spice-primary);
         box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
     }
 
@@ -215,28 +215,28 @@
     .oe-summary-table td {
         padding: 8px 0;
         font-size: 14px;
-        color: #475569;
+        color: var(--spice-muted);
         border: none;
     }
     .oe-summary-table tr.oe-summary-total td {
-        border-top: 2px dashed #e2e8f0;
+        border-top: 2px dashed var(--spice-border);
         padding-top: 12px;
         font-size: 16px;
         font-weight: 700;
-        color: #0f172a;
+        color: var(--spice-text);
     }
     .oe-summary-table tr.oe-summary-total td:last-child { color: #16a34a; }
     .oe-summary-table tr.oe-summary-due td:last-child { color: #dc2626; }
 
     .oe-payment-box {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: var(--spice-page);
+        border: 1px solid var(--spice-border);
         border-radius: 10px;
         padding: 16px;
     }
 
     .btn-oe-primary {
-        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        background: linear-gradient(135deg, var(--spice-hover), var(--spice-primary));
         border: none;
         color: #fff;
         font-weight: 600;
@@ -260,7 +260,7 @@
     .oe-product-add .select2-container .select2-selection--single {
         height: 42px;
         border-radius: 10px;
-        border-color: #cbd5e1;
+        border-color: var(--spice-border);
         padding-top: 6px;
     }
 

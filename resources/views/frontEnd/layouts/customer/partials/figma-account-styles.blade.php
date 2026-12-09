@@ -1,15 +1,15 @@
 <style>
 .bilai-account-page {
-    --account-primary: #e8861a;
-    --account-secondary: #2a1505;
-    --account-page: #f5f5f0;
+    --account-primary: var(--spice-primary);
+    --account-secondary: var(--spice-text);
+    --account-page: var(--spice-section);
     --account-warm: #fff;
-    --account-cream: #fff8ec;
-    --account-neutral: #f0e6d8;
-    --account-border: #e8cda5;
-    --account-border-default: #e8cda5;
-    --account-text: #2b1a10;
-    --account-muted: #77706a;
+    --account-cream: var(--spice-section);
+    --account-neutral: var(--spice-section);
+    --account-border: var(--spice-border);
+    --account-border-default: var(--spice-border);
+    --account-text: var(--spice-text);
+    --account-muted: var(--spice-muted);
     min-height: 72vh;
     padding: 20px 0 52px;
     color: var(--account-text);
@@ -52,7 +52,7 @@
 
 .bilai-account-sidebar-card {
     overflow: hidden;
-    background: #fff;
+    background: var(--spice-surface);
     border: 1px solid var(--account-border);
     border-radius: 12px;
 }
@@ -108,7 +108,7 @@
     white-space: nowrap;
 }
 
-.bilai-account-menu { background: #fff; }
+.bilai-account-menu { background: var(--spice-surface); }
 .bilai-account-menu-list { margin: 0; padding: 4px 0; }
 .bilai-account-menu-link {
     display: flex;
@@ -160,7 +160,7 @@
 .bilai-account-main {
     min-width: 0;
     padding: 22px;
-    background: #fff;
+    background: var(--spice-surface);
     border: 1px solid var(--account-border);
     border-radius: 12px;
 }

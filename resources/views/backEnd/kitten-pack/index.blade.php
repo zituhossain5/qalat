@@ -4,22 +4,22 @@
 @section('css')
 <style>
     .card { border: none; box-shadow: 0 0 20px rgba(18,38,63,0.03); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
-    .card-header { background: #fff; border-bottom: 1px solid #f1f5f7; padding: 20px 25px; display: flex; align-items: center; gap: 10px; }
-    .card-title { font-size: 16px; font-weight: 700; color: #2d3436; margin: 0; }
-    .header-icon { width: 35px; height: 35px; background: rgba(114,124,245,0.1); color: #727cf5; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .card-header { background: var(--spice-surface); border-bottom: 1px solid var(--spice-section); padding: 20px 25px; display: flex; align-items: center; gap: 10px; }
+    .card-title { font-size: 16px; font-weight: 700; color: var(--spice-text); margin: 0; }
+    .header-icon { width: 35px; height: 35px; background: rgba(114,124,245,0.1); color: var(--spice-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
     .card-body { padding: 25px; }
-    .table thead th { background-color: #f9fbfd; font-weight: 600; text-transform: uppercase; font-size: 11px; color: #8391a2; letter-spacing: 0.5px; border-bottom: 1px solid #eef2f7; padding: 12px 15px; }
-    .table tbody td { vertical-align: middle; padding: 12px 15px; border-bottom: 1px solid #f1f5f7; color: #313b5e; font-size: 14px; }
-    .pack-thumb { width: 64px; height: 64px; object-fit: contain; border-radius: 8px; background: #f9fbfd; border: 1px solid #eef2f7; }
+    .table thead th { background-color: var(--spice-page); font-weight: 600; text-transform: uppercase; font-size: 11px; color: var(--spice-muted); letter-spacing: 0.5px; border-bottom: 1px solid var(--spice-section); padding: 12px 15px; }
+    .table tbody td { vertical-align: middle; padding: 12px 15px; border-bottom: 1px solid var(--spice-section); color: var(--spice-text); font-size: 14px; }
+    .pack-thumb { width: 64px; height: 64px; object-fit: contain; border-radius: 8px; background: var(--spice-page); border: 1px solid var(--spice-section); }
     .badge-soft-success { background-color: rgba(10,207,151,0.18); color: #0acf97; }
     .badge-soft-danger { background-color: rgba(250,92,124,0.18); color: #fa5c7c; }
     .badge-soft-warning { background-color: rgba(255,188,0,0.18); color: #d9a300; }
-    .badge-soft-secondary { background-color: rgba(131,145,162,0.18); color: #8391a2; }
+    .badge-soft-secondary { background-color: rgba(131,145,162,0.18); color: var(--spice-muted); }
     .badge-pill { padding: 5px 10px; border-radius: 50rem; font-weight: 500; font-size: 11px; }
-    .action-btn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #6c757d; border: 1px solid transparent; background: #f9fbfd; transition: all 0.2s; }
-    .btn-edit:hover { background-color: rgba(114,124,245,0.1); color: #727cf5; }
+    .action-btn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--spice-muted); border: 1px solid transparent; background: var(--spice-page); transition: all 0.2s; }
+    .btn-edit:hover { background-color: rgba(114,124,245,0.1); color: var(--spice-primary); }
     .btn-delete:hover { background-color: rgba(250,92,124,0.1); color: #fa5c7c; }
-    .form-select, .form-control { background-color: #fbfcff; border: 1px solid #eef2f7; padding: 10px 15px; border-radius: 8px; font-size: 14px; }
+    .form-select, .form-control { background-color: var(--spice-page); border: 1px solid var(--spice-section); padding: 10px 15px; border-radius: 8px; font-size: 14px; }
     .btn-submit { background: linear-gradient(45deg,#0acf97,#06b6d4); border: none; color: white; padding: 10px 24px; font-weight: 600; box-shadow: 0 4px 15px rgba(10,207,151,0.3); }
     .btn-submit:hover { color: #fff; }
 </style>

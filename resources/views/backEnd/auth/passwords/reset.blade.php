@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="spice-theme spice-auth">
 <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
 <head>
 	<meta name="csrf-token" content="{{ csrf_token() }}">
@@ -26,6 +26,7 @@
 		.strength-fill { height: 100%; width: 0; border-radius: 2px; transition: width .3s, background .3s; }
 		.strength-text { font-size: 11px; color: #aaa; margin-top: 3px; }
 	</style>
+    @include('theme.stylesheet')
 </head>
 <body class="">
 

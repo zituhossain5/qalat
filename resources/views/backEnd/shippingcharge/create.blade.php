@@ -5,25 +5,25 @@
 <style>
     /* 1. PROFESSIONAL CARD CONTAINER */
     .studio-card {
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 12px;
         box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         overflow: hidden;
     }
 
     /* 2. FORM ELEMENTS Styling */
     .input-clean {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: var(--spice-page);
+        border: 1px solid var(--spice-border);
         padding: 12px 15px;
         border-radius: 8px;
         font-size: 14px;
-        color: #334155;
+        color: var(--spice-text);
         transition: all 0.2s;
     }
     .input-clean:focus {
-        background: #fff;
+        background: var(--spice-surface);
         border-color: #2563eb;
         box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
     }
@@ -31,7 +31,7 @@
     .form-label-custom {
         font-size: 11px;
         text-transform: uppercase;
-        color: #64748b;
+        color: var(--spice-muted);
         letter-spacing: 0.8px;
         font-weight: 700;
         margin-bottom: 8px;
@@ -40,8 +40,8 @@
 
     /* 3. STATUS TOGGLE AREA */
     .status-toggle-box {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: var(--spice-page);
+        border: 1px solid var(--spice-border);
         border-radius: 8px;
         padding: 15px;
         display: flex;
@@ -51,12 +51,12 @@
     .status-text h6 {
         font-size: 14px;
         font-weight: 700;
-        color: #334155;
+        color: var(--spice-text);
         margin: 0;
     }
     .status-text small {
         font-size: 12px;
-        color: #94a3b8;
+        color: var(--spice-muted);
     }
 </style>
 @endsection

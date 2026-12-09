@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="spice-theme spice-auth">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -10,6 +10,7 @@
 
 	<link rel="stylesheet" href="{{asset('public/backEnd/')}}/assets_login/css/vendors.css">
 	<link rel="stylesheet" href="{{asset('public/backEnd/')}}/assets_login/css/aiz-core.css">
+    @include('theme.stylesheet')
 </head>
 <body>
 

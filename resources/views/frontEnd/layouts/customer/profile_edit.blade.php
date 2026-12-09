@@ -20,18 +20,18 @@ $selectedThana    = old('thana_id', $profile_edit->thana_id);
 <style>
 /* BilaiGhor Customer Profile Edit Start */
 :root {
-    --bilai-prof-primary:      var(--bilai-primary, #F28C00);
-    --bilai-prof-primary-dark: var(--bilai-primary-dark, #c96f00);
+    --bilai-prof-primary:      var(--bilai-primary, var(--spice-primary));
+    --bilai-prof-primary-dark: var(--bilai-primary-dark, var(--spice-hover));
     --bilai-prof-brown:        var(--bilai-brown, #3A1F0F);
-    --bilai-prof-cream:        var(--bilai-cream, #FFF8EC);
-    --bilai-prof-card:         #FFFDF8;
-    --bilai-prof-border:       var(--bilai-border, #E8CDA5);
-    --bilai-prof-text:         var(--bilai-text, #2B1A10);
-    --bilai-prof-muted:        var(--bilai-muted, #77706A);
+    --bilai-prof-cream:        var(--bilai-cream, var(--spice-section));
+    --bilai-prof-card:         var(--spice-surface);
+    --bilai-prof-border:       var(--bilai-border, var(--spice-border));
+    --bilai-prof-text:         var(--bilai-text, var(--spice-text));
+    --bilai-prof-muted:        var(--bilai-muted, var(--spice-muted));
     --bilai-prof-radius:       14px;
 }
 
-.bilai-prof-page { background: #f5f5f0; min-height: 72vh; padding: 20px 0 52px; }
+.bilai-prof-page { background: var(--spice-section); min-height: 72vh; padding: 20px 0 52px; }
 
 /* Breadcrumb */
 .bilai-prof-bc { display: flex; align-items: center; gap: 5px; font-size: 12.5px; margin-bottom: 18px; flex-wrap: wrap; }
@@ -45,7 +45,7 @@ $selectedThana    = old('thana_id', $profile_edit->thana_id);
 
 /* â”€â”€ Shared sidebar (same look as other account pages) â”€â”€ */
 .bilai-prof-sidebar { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 14px; }
-.bilai-card { background: #fff; border: 1px solid var(--bilai-prof-border); border-radius: var(--bilai-prof-radius); overflow: hidden; }
+.bilai-card { background: var(--spice-surface); border: 1px solid var(--bilai-prof-border); border-radius: var(--bilai-prof-radius); overflow: hidden; }
 .bilai-dash-profile-box { padding: 18px 16px 16px; }
 .bilai-dash-profile-row { display: flex; align-items: center; gap: 12px; }
 .bilai-dash-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--bilai-prof-border); flex-shrink: 0; }
@@ -114,7 +114,7 @@ $selectedThana    = old('thana_id', $profile_edit->thana_id);
 .bilai-prof-field textarea {
     width: 100%; height: 44px;
     border: 1px solid var(--bilai-prof-border); border-radius: 8px;
-    padding: 10px 14px; font-size: 13.5px; color: var(--bilai-prof-text); background: #fff;
+    padding: 10px 14px; font-size: 13.5px; color: var(--bilai-prof-text); background: var(--spice-surface);
 }
 .bilai-prof-field input::placeholder { color: #b6ab9c; }
 .bilai-prof-field input:focus,
@@ -134,7 +134,7 @@ $selectedThana    = old('thana_id', $profile_edit->thana_id);
 .bilai-prof-submit:hover { background: var(--bilai-prof-primary-dark); }
 
 /* Select2 skin â€” match the input height/colors above */
-.bilai-prof-card .select2-container .select2-selection--single { height: 44px; border: 1px solid var(--bilai-prof-border); border-radius: 8px; background: #fff; }
+.bilai-prof-card .select2-container .select2-selection--single { height: 44px; border: 1px solid var(--bilai-prof-border); border-radius: 8px; background: var(--spice-surface); }
 .bilai-prof-card .select2-container .select2-selection--single .select2-selection__rendered { line-height: 42px; padding-left: 14px; font-size: 13.5px; color: var(--bilai-prof-text); }
 .bilai-prof-card .select2-container .select2-selection--single .select2-selection__placeholder { color: #b6ab9c; }
 .bilai-prof-card .select2-container .select2-selection--single .select2-selection__arrow { height: 42px; }

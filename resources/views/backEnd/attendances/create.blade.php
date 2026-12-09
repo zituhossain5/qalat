@@ -8,26 +8,26 @@
         border: none;
         border-radius: 16px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        background: #fff;
+        background: var(--spice-surface);
     }
     .card-header-modern {
-        background: #fff;
-        border-bottom: 1px solid #f1f5f9;
+        background: var(--spice-surface);
+        border-bottom: 1px solid var(--spice-section);
         padding: 1.5rem;
         border-radius: 16px 16px 0 0 !important;
         display: flex; justify-content: space-between; align-items: center;
     }
     
     .form-label-custom {
-        font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 0.5rem;
+        font-size: 0.85rem; font-weight: 600; color: var(--spice-muted); margin-bottom: 0.5rem;
     }
     .form-control-custom, .form-select-custom {
-        border: 1px solid #e2e8f0; border-radius: 10px;
+        border: 1px solid var(--spice-border); border-radius: 10px;
         padding: 0.75rem 1rem; font-size: 0.95rem;
         transition: all 0.2s;
     }
     .form-control-custom:focus, .form-select-custom:focus {
-        border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        border-color: var(--spice-primary); box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
     }
 
     /* --- Visual Status Radio Buttons --- */
@@ -37,11 +37,11 @@
     .status-input { display: none; }
     .status-label {
         flex: 1; text-align: center;
-        padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;
-        cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #64748b;
-        transition: all 0.2s; background: #fff; min-width: 80px;
+        padding: 10px; border-radius: 8px; border: 1px solid var(--spice-border);
+        cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--spice-muted);
+        transition: all 0.2s; background: var(--spice-surface); min-width: 80px;
     }
-    .status-label:hover { background: #f8fafc; }
+    .status-label:hover { background: var(--spice-page); }
     
     /* Checked States */
     .status-input:checked + .status-label {
@@ -51,7 +51,7 @@
     #st_absent:checked + .status-label { background-color: #ef4444; }
     #st_late:checked + .status-label { background-color: #f59e0b; }
     #st_half:checked + .status-label { background-color: #3b82f6; }
-    #st_holiday:checked + .status-label { background-color: #6366f1; }
+    #st_holiday:checked + .status-label { background-color: var(--spice-primary); }
 </style>
 @endsection
 

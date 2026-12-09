@@ -19,32 +19,32 @@
 
     /* Table Styling */
     .table thead th {
-        background-color: #f9fbfd;
+        background-color: var(--spice-page);
         font-weight: 600;
         text-transform: uppercase;
         font-size: 11px;
-        color: #8391a2;
+        color: var(--spice-muted);
         letter-spacing: 0.5px;
-        border-bottom: 1px solid #eef2f7;
+        border-bottom: 1px solid var(--spice-section);
         padding: 12px 15px;
     }
     .table tbody td {
         vertical-align: middle;
         padding: 15px;
-        border-bottom: 1px solid #f1f5f7;
-        color: #313b5e;
+        border-bottom: 1px solid var(--spice-section);
+        color: var(--spice-text);
         font-size: 14px;
     }
 
     /* Customer Info Styling */
     .customer-name {
         font-weight: 600;
-        color: #343a40;
+        color: var(--spice-text);
         font-size: 14px;
     }
     .customer-contact {
         font-size: 12px;
-        color: #98a6ad;
+        color: var(--spice-muted);
         display: block;
         margin-top: 2px;
     }
@@ -64,18 +64,18 @@
         align-items: center;
         justify-content: center;
         border-radius: 50%;
-        color: #6c757d;
+        color: var(--spice-muted);
         transition: all 0.2s;
         border: 1px solid transparent;
-        background: #f9fbfd;
+        background: var(--spice-page);
         cursor: pointer;
     }
-    .action-btn:hover { background-color: #eef2f7; color: #343a40; }
+    .action-btn:hover { background-color: var(--spice-section); color: var(--spice-text); }
     
     .btn-active:hover { background-color: rgba(10, 207, 151, 0.1); color: #0acf97; }
     .btn-inactive:hover { background-color: rgba(255, 188, 0, 0.1); color: #ffbc00; }
     .btn-view:hover { background-color: rgba(57, 175, 209, 0.1); color: #39afd1; }
-    .btn-edit:hover { background-color: rgba(114, 124, 245, 0.1); color: #727cf5; }
+    .btn-edit:hover { background-color: rgba(114, 124, 245, 0.1); color: var(--spice-primary); }
     
     /* Login as User Button */
     .btn-login-as {

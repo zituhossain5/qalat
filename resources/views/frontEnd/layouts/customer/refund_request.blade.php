@@ -74,7 +74,7 @@
             font-size: 16px; font-weight: 600; line-height: 24px; text-decoration: none; cursor: pointer;
         }
         .bilai-refund-button--primary { color: #222; background: var(--account-primary); }
-        .bilai-refund-button--secondary { color: #fbf5e6; background: var(--account-secondary); }
+        .bilai-refund-button--secondary { color: var(--spice-page); background: var(--account-secondary); }
         .bilai-refund-button:hover { color: inherit; filter: brightness(.96); text-decoration: none; }
 
         @media (max-width: 767px) {

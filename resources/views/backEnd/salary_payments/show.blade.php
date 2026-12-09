@@ -8,15 +8,15 @@
         border: none;
         border-radius: 12px;
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        background: #fff;
+        background: var(--spice-surface);
         max-width: 900px;
         margin: 0 auto;
         overflow: hidden;
     }
     .receipt-header {
-        background: #f8fafc;
+        background: var(--spice-page);
         padding: 2rem;
-        border-bottom: 1px dashed #e2e8f0;
+        border-bottom: 1px dashed var(--spice-border);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -32,11 +32,11 @@
     .info-item { margin-bottom: 0.5rem; }
     .label {
         font-size: 0.8rem; text-transform: uppercase;
-        color: #64748b; font-weight: 600; letter-spacing: 0.5px;
+        color: var(--spice-muted); font-weight: 600; letter-spacing: 0.5px;
         margin-bottom: 4px; display: block;
     }
     .value {
-        font-size: 1rem; color: #1e293b; font-weight: 500;
+        font-size: 1rem; color: var(--spice-text); font-weight: 500;
     }
     .value-highlight {
         font-size: 1.5rem; font-weight: 700; color: #16a34a;
@@ -54,7 +54,7 @@
 
     /* --- Related Info Box --- */
     .related-box {
-        background: #f1f5f9;
+        background: var(--spice-section);
         border-radius: 8px;
         padding: 1.5rem;
         margin: 0 2rem 2rem 2rem;

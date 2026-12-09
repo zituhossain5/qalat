@@ -3,11 +3,11 @@
 
 @section('css')
 <style>
-.ads-card { background:#fff; border-radius:12px; padding:25px; box-shadow:0 2px 12px rgba(0,0,0,.06); border-left:6px solid #ea4335; }
+.ads-card { background:var(--spice-surface); border-radius:12px; padding:25px; box-shadow:0 2px 12px rgba(0,0,0,.06); border-left:6px solid #ea4335; }
 .metric-row { display:flex; flex-wrap:wrap; gap:20px; margin-top:20px; }
 .metric-item { flex:1; min-width:120px; padding:20px; background:#fff5f5; border-radius:10px; text-align:center; }
 .metric-value { font-size:24px; font-weight:700; color:#ea4335; }
-.metric-label { font-size:12px; color:#64748b; text-transform:uppercase; margin-top:5px; }
+.metric-label { font-size:12px; color:var(--spice-muted); text-transform:uppercase; margin-top:5px; }
 </style>
 @endsection
 

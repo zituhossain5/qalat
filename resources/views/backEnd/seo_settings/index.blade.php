@@ -6,7 +6,7 @@
 <style>
     /* Professional SEO Studio Styling */
     :root {
-        --seo-bg: #f8f9fc;
+        --seo-bg: var(--spice-page);
         --seo-card: #ffffff;
         --google-blue: #1a0dab;
         --google-green: #006621;
@@ -15,13 +15,13 @@
     
     .seo-container {
         font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        color: #334155;
+        color: var(--spice-text);
     }
 
     /* Left Side: Editor */
     .editor-card {
         background: var(--seo-card);
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         border-radius: 12px;
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
     }
@@ -29,12 +29,12 @@
     .form-label {
         font-weight: 600;
         font-size: 0.9rem;
-        color: #475569;
+        color: var(--spice-muted);
         margin-bottom: 0.5rem;
     }
     
     .form-control {
-        border: 1px solid #cbd5e1;
+        border: 1px solid var(--spice-border);
         padding: 0.75rem 1rem;
         border-radius: 8px;
         font-size: 0.95rem;
@@ -48,8 +48,8 @@
 
     /* Right Side: Google Preview */
     .preview-card {
-        background: #fff;
-        border: 1px solid #e2e8f0;
+        background: var(--spice-surface);
+        border: 1px solid var(--spice-border);
         border-radius: 12px;
         padding: 25px;
         position: sticky;
@@ -60,10 +60,10 @@
         font-size: 12px;
         text-transform: uppercase;
         letter-spacing: 1px;
-        color: #94a3b8;
+        color: var(--spice-muted);
         font-weight: 700;
         margin-bottom: 15px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid var(--spice-section);
         padding-bottom: 10px;
     }
 

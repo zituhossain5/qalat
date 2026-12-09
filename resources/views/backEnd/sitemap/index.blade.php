@@ -7,17 +7,17 @@
 <style>
     .admin-panel-container {
         font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        color: #1e293b;
+        color: var(--spice-text);
     }
     .card-pro {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        background: var(--spice-surface);
+        border: 1px solid var(--spice-border);
         border-radius: 12px;
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
     }
     .header-gradient {
-        background: linear-gradient(to right, #f8fafc, #ffffff);
-        border-bottom: 1px solid #e2e8f0;
+        background: linear-gradient(to right, var(--spice-page), #ffffff);
+        border-bottom: 1px solid var(--spice-border);
     }
     .status-badge {
         display: inline-flex;
@@ -33,19 +33,19 @@
         border: 1px solid #bbf7d0;
     }
     .info-label {
-        color: #64748b;
+        color: var(--spice-muted);
         font-size: 13px;
         font-weight: 500;
         margin-bottom: 4px;
     }
     .info-value {
-        color: #0f172a;
+        color: var(--spice-text);
         font-weight: 600;
         font-size: 15px;
     }
     .url-input-group {
-        background: #f1f5f9;
-        border: 1px solid #cbd5e1;
+        background: var(--spice-section);
+        border: 1px solid var(--spice-border);
         border-radius: 8px;
         display: flex;
         align-items: center;
@@ -53,7 +53,7 @@
     }
     .url-text {
         font-family: 'Monaco', 'Consolas', monospace;
-        color: #475569;
+        color: var(--spice-muted);
         font-size: 13px;
         flex-grow: 1;
         overflow: hidden;
@@ -62,17 +62,17 @@
     }
     .btn-copy {
         background: white;
-        border: 1px solid #cbd5e1;
+        border: 1px solid var(--spice-border);
         border-radius: 6px;
         padding: 4px 10px;
         font-size: 12px;
-        color: #475569;
+        color: var(--spice-muted);
         cursor: pointer;
         transition: all 0.2s;
     }
     .btn-copy:hover {
-        background: #f8fafc;
-        border-color: #94a3b8;
+        background: var(--spice-page);
+        border-color: var(--spice-muted);
     }
     .btn-generate-pro {
         background-color: #2563eb;
@@ -90,7 +90,7 @@
         box-shadow: 0 6px 8px -1px rgba(37, 99, 235, 0.3);
     }
     .btn-generate-pro:disabled {
-        background-color: #94a3b8;
+        background-color: var(--spice-muted);
         cursor: not-allowed;
         transform: none;
     }

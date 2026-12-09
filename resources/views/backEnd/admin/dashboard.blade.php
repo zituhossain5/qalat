@@ -8,7 +8,7 @@
 
 /* ─── Page heading ─── */
 .db-heading { margin-bottom: 24px; }
-.db-heading h1 { font-size: 20px; font-weight: 700; color: #111827; margin: 0 0 2px; letter-spacing: -.3px; }
+.db-heading h1 { font-size: 20px; font-weight: 700; color: var(--spice-text); margin: 0 0 2px; letter-spacing: -.3px; }
 .db-heading p  { font-size: 13px; color: #9ca3af; margin: 0; }
 
 /* Top row: SMS + BD Courier + Steadfast */
@@ -20,8 +20,8 @@
 @media(max-width:540px) { .stat-grid { grid-template-columns: 1fr 1fr; gap:12px; } }
 
 .sc {
-    background: #fff;
-    border: 1px solid #e5e7eb;
+    background: var(--spice-surface);
+    border: 1px solid var(--spice-border);
     border-radius: 12px;
     padding: 20px;
     display: flex; align-items: flex-start; gap: 14px;
@@ -34,7 +34,7 @@
     flex-shrink: 0; font-size: 18px;
 }
 .sc-label { font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: #9ca3af; }
-.sc-val   { font-size: 24px; font-weight: 700; color: #111827; line-height: 1.15; margin: 3px 0 1px; letter-spacing: -.5px; }
+.sc-val   { font-size: 24px; font-weight: 700; color: var(--spice-text); line-height: 1.15; margin: 3px 0 1px; letter-spacing: -.5px; }
 .sc-note  { font-size: 12px; color: #9ca3af; }
 
 /* ─── Section label ─── */
@@ -49,13 +49,13 @@
 @media(max-width:700px){ .snap-grid { grid-template-columns: 1fr; } }
 
 .sn {
-    background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
+    background: var(--spice-surface); border: 1px solid var(--spice-border); border-radius: 12px;
     padding: 16px 18px;
 }
 .sn-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .sn-name { font-size: 12px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: .6px; }
 .sn-badge { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; }
-.sn-val  { font-size: 22px; font-weight: 700; color: #111827; letter-spacing: -.4px; }
+.sn-val  { font-size: 22px; font-weight: 700; color: var(--spice-text); letter-spacing: -.4px; }
 .sn-sub  { font-size: 12px; color: #9ca3af; margin-top: 2px; }
 
 /* ─── Quick actions ─── */
@@ -63,7 +63,7 @@
 @media(max-width:700px){ .qa-grid { grid-template-columns: repeat(2,1fr); } }
 
 .qa {
-    background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+    background: var(--spice-surface); border: 1px solid var(--spice-border); border-radius: 10px;
     padding: 13px 10px; text-align: center; text-decoration: none;
     color: #374151; font-size: 13px; font-weight: 500;
     display: flex; flex-direction: column; align-items: center; gap: 5px;
@@ -78,20 +78,20 @@
 @media(max-width:900px){ .chart-row { grid-template-columns: 1fr; } }
 
 .chart-box {
-    background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px;
+    background: var(--spice-surface); border: 1px solid var(--spice-border); border-radius: 12px; padding: 20px;
 }
 .chart-box-title {
-    font-size: 14px; font-weight: 600; color: #111827; margin-bottom: 4px;
+    font-size: 14px; font-weight: 600; color: var(--spice-text); margin-bottom: 4px;
 }
 .chart-box-sub { font-size: 12px; color: #9ca3af; margin-bottom: 16px; }
 
 /* ─── Table cards ─── */
-.tbl-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; }
+.tbl-card { background: var(--spice-surface); border: 1px solid var(--spice-border); border-radius: 12px; overflow: hidden; }
 .tbl-card-head {
     padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
     border-bottom: 1px solid #f3f4f6;
 }
-.tbl-card-head h4 { font-size: 14px; font-weight: 600; color: #111827; margin: 0; }
+.tbl-card-head h4 { font-size: 14px; font-weight: 600; color: var(--spice-text); margin: 0; }
 .tbl-card-head a  { font-size: 12px; font-weight: 500; color: #243b22; text-decoration: none; }
 .tbl-card-head a:hover { text-decoration: underline; }
 .tbl-card-body { padding: 0; }
@@ -153,11 +153,11 @@ table.clean tbody tr:hover td { background: #fafafa; }
 @media(max-width:540px) { .fin-strip { grid-template-columns: 1fr 1fr; } }
 
 .fin-item {
-    background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+    background: var(--spice-surface); border: 1px solid var(--spice-border); border-radius: 10px;
     padding: 14px 16px;
 }
 .fin-item-label { font-size: 11px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: .6px; }
-.fin-item-val   { font-size: 18px; font-weight: 700; color: #111827; margin-top: 4px; letter-spacing: -.3px; }
+.fin-item-val   { font-size: 18px; font-weight: 700; color: var(--spice-text); margin-top: 4px; letter-spacing: -.3px; }
 
 /* ─── Two col layout ─── */
 .two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 20px; }
@@ -637,6 +637,8 @@ table.clean tbody tr:hover td { background: #fafafa; }
 @section('script')
 <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.44.0"></script>
 <script>
+const dashboardStyles = getComputedStyle(document.documentElement);
+const dashboardColor = token => dashboardStyles.getPropertyValue('--spice-' + token).trim();
 // ── 7-Day Trend ──
 new ApexCharts(document.querySelector("#trendChart"), {
     chart: {
@@ -648,12 +650,12 @@ new ApexCharts(document.querySelector("#trendChart"), {
     series: [{ name: 'Orders', data: @json($trend_data) }],
     xaxis: {
         categories: @json($trend_labels),
-        labels: { style: { fontSize: '11px', colors: '#9ca3af' } },
+        labels: { style: { fontSize: '11px', colors: dashboardColor('muted') } },
         axisBorder: { show: false },
         axisTicks: { show: false }
     },
     yaxis: {
-        labels: { style: { fontSize: '11px', colors: '#9ca3af' } },
+        labels: { style: { fontSize: '11px', colors: dashboardColor('muted') } },
         min: 0
     },
     stroke: { curve: 'smooth', width: 2 },
@@ -661,9 +663,9 @@ new ApexCharts(document.querySelector("#trendChart"), {
         type: 'gradient',
         gradient: { shadeIntensity: 1, opacityFrom: 0.25, opacityTo: 0.02, stops: [0, 100] }
     },
-    colors: ['#243b22'],
+    colors: [dashboardColor('primary')],
     dataLabels: { enabled: false },
-    grid: { borderColor: '#f3f4f6', strokeDashArray: 3, padding: { top: 0, bottom: 0 } },
+    grid: { borderColor: dashboardColor('border'), strokeDashArray: 3, padding: { top: 0, bottom: 0 } },
     tooltip: {
         style: { fontSize: '12px' },
         y: { formatter: v => v + ' orders' }
@@ -678,7 +680,7 @@ new ApexCharts(document.querySelector("#statusChart"), {
     },
     labels: @json($statusLabels),
     series: @json($statusData),
-    colors: ['#f59e0b','#3b82f6','#8b5cf6','#f97316','#06b6d4','#22c55e','#ef4444'],
+    colors: ['gold', 'info', 'chart-neutral', 'cinnamon', 'olive', 'success', 'danger'].map(dashboardColor),
     legend: {
         position: 'bottom', fontSize: '12px',
         markers: { width: 8, height: 8, radius: 8 },
@@ -691,18 +693,18 @@ new ApexCharts(document.querySelector("#statusChart"), {
                 size: '68%',
                 labels: {
                     show: true,
-                    name: { fontSize: '12px', color: '#9ca3af', offsetY: 4 },
-                    value: { fontSize: '20px', fontWeight: 700, color: '#111827', offsetY: -4 },
+                    name: { fontSize: '12px', color: dashboardColor('muted'), offsetY: 4 },
+                    value: { fontSize: '20px', fontWeight: 700, color: dashboardColor('text'), offsetY: -4 },
                     total: {
                         show: true, label: 'Total',
-                        color: '#9ca3af', fontSize: '12px',
+                        color: dashboardColor('muted'), fontSize: '12px',
                         formatter: w => w.globals.seriesTotals.reduce((a,b) => a+b, 0)
                     }
                 }
             }
         }
     },
-    stroke: { width: 2, colors: ['#fff'] },
+    stroke: { width: 2, colors: [dashboardColor('surface')] },
     tooltip: { style: { fontSize: '12px' }, y: { formatter: v => v + ' orders' } },
 }).render();
 

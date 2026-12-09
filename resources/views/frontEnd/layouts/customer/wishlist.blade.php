@@ -17,19 +17,19 @@ $customerInitial     = strtoupper(substr($customer->name ?? 'U', 0, 1));
 <style>
 /* BilaiGhor Wishlist Page Start */
 :root {
-    --bilai-wl-primary:      var(--bilai-primary, #F28C00);
-    --bilai-wl-primary-dark: var(--bilai-primary-dark, #c96f00);
+    --bilai-wl-primary:      var(--bilai-primary, var(--spice-primary));
+    --bilai-wl-primary-dark: var(--bilai-primary-dark, var(--spice-hover));
     --bilai-wl-brown:        var(--bilai-brown, #3A1F0F);
-    --bilai-wl-head:         #241307;
-    --bilai-wl-card:         #FFFDF8;
-    --bilai-wl-cream:        var(--bilai-cream, #FFF8EC);
-    --bilai-wl-border:       var(--bilai-border, #E8CDA5);
-    --bilai-wl-text:         var(--bilai-text, #2B1A10);
-    --bilai-wl-muted:        var(--bilai-muted, #77706A);
+    --bilai-wl-head:         var(--spice-text);
+    --bilai-wl-card:         var(--spice-surface);
+    --bilai-wl-cream:        var(--bilai-cream, var(--spice-section));
+    --bilai-wl-border:       var(--bilai-border, var(--spice-border));
+    --bilai-wl-text:         var(--bilai-text, var(--spice-text));
+    --bilai-wl-muted:        var(--bilai-muted, var(--spice-muted));
     --bilai-wl-radius:       14px;
 }
 
-.bilai-wl-page { background: #f5f5f0; min-height: 72vh; padding: 20px 0 52px; }
+.bilai-wl-page { background: var(--spice-section); min-height: 72vh; padding: 20px 0 52px; }
 
 /* Breadcrumb */
 .bilai-wl-bc { display: flex; align-items: center; gap: 5px; font-size: 12.5px; margin-bottom: 18px; flex-wrap: wrap; }
@@ -43,7 +43,7 @@ $customerInitial     = strtoupper(substr($customer->name ?? 'U', 0, 1));
 
 /* â”€â”€ Shared sidebar (same look as other account pages) â”€â”€ */
 .bilai-wl-sidebar { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 14px; }
-.bilai-card { background: #fff; border: 1px solid var(--bilai-wl-border); border-radius: var(--bilai-wl-radius); overflow: hidden; }
+.bilai-card { background: var(--spice-surface); border: 1px solid var(--bilai-wl-border); border-radius: var(--bilai-wl-radius); overflow: hidden; }
 .bilai-dash-profile-box { padding: 18px 16px 16px; }
 .bilai-dash-profile-row { display: flex; align-items: center; gap: 12px; }
 .bilai-dash-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--bilai-wl-border); flex-shrink: 0; }
@@ -78,7 +78,7 @@ $customerInitial     = strtoupper(substr($customer->name ?? 'U', 0, 1));
 .bilai-wl-table tbody tr:last-child td { border-bottom: none; }
 
 .bilai-wl-product { display: flex; align-items: center; gap: 13px; min-width: 260px; }
-.bilai-wl-img { width: 52px; height: 52px; padding: 5px; border-radius: 8px; border: 1px solid var(--bilai-wl-border); object-fit: contain; background: #fff; flex-shrink: 0; }
+.bilai-wl-img { width: 52px; height: 52px; padding: 5px; border-radius: 8px; border: 1px solid var(--bilai-wl-border); object-fit: contain; background: var(--spice-surface); flex-shrink: 0; }
 .bilai-wl-name { font-size: 13.5px; font-weight: 600; color: var(--bilai-wl-text); margin: 0 0 3px; line-height: 1.45; }
 .bilai-wl-name a { color: inherit; text-decoration: none; }
 .bilai-wl-name a:hover { color: var(--bilai-wl-primary); }

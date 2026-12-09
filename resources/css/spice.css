@@ -1,0 +1,323 @@
+/* Shared palette for the first-party storefront, back office and sign-in. */
+.spice-theme {
+    --spice-primary: #8f3023;
+    --spice-hover: #713022;
+    --spice-pressed: #5a251b;
+    --spice-primary-rgb: 143, 48, 35;
+    --spice-on-primary: #fff;
+    --spice-olive: #56643b;
+    --spice-gold: #d69c2d;
+    --spice-cinnamon: #b75b35;
+    --spice-page: #fff9f0;
+    --spice-section: #f6ebdd;
+    --spice-surface: #fff;
+    --spice-text: #29241e;
+    --spice-muted: #665d50;
+    --spice-border: #e4d5c1;
+    --spice-control-border: #93836e;
+    --spice-selected: #f8e8e2;
+    --spice-olive-subtle: #edf0e5;
+    --spice-disabled: #eee7dd;
+    --spice-focus: #8f3023;
+    --spice-checked: var(--spice-primary);
+    --spice-footer: #32221e;
+    --spice-footer-deep: #281a17;
+    --spice-on-footer: #fff4e8;
+    --spice-success: #236548;
+    --spice-success-bg: #e7f3eb;
+    --spice-warning: #76500d;
+    --spice-warning-bg: #fff0c9;
+    --spice-danger: #a12532;
+    --spice-danger-bg: #fbe9e9;
+    --spice-info: #295c73;
+    --spice-info-bg: #e6f1f5;
+    --spice-chart-neutral: #726579;
+    --spice-radius: .5rem;
+}
+
+.spice-admin:has(body[data-theme="dark"]),
+.spice-admin[data-theme="dark"],
+.spice-auth-dark {
+    color-scheme: dark;
+    --spice-primary: #ffae98;
+    --spice-hover: #ffd1c3;
+    --spice-pressed: #ff9e83;
+    --spice-primary-rgb: 255, 174, 152;
+    --spice-on-primary: #302018;
+    --spice-olive: #c6d3a3;
+    --spice-gold: #eabb61;
+    --spice-cinnamon: #e8956f;
+    --spice-page: #211c18;
+    --spice-section: #332923;
+    --spice-surface: #2b231e;
+    --spice-text: #fff3e6;
+    --spice-muted: #cfc0af;
+    --spice-border: #56483c;
+    --spice-control-border: #a38f7e;
+    --spice-selected: #4b2c25;
+    --spice-olive-subtle: #333b28;
+    --spice-disabled: #40352d;
+    --spice-focus: #ffae98;
+    --spice-checked: #a44634;
+    --spice-success: #a2dec0;
+    --spice-success-bg: #23392e;
+    --spice-warning: #f4cf82;
+    --spice-warning-bg: #46371d;
+    --spice-danger: #ffb0b7;
+    --spice-danger-bg: #482a2c;
+    --spice-info: #a6d8e9;
+    --spice-info-bg: #253a44;
+    --spice-chart-neutral: #c9b1cc;
+}
+
+/* Existing storefront component tokens and Bootstrap aliases. */
+.spice-storefront {
+    --bilai-primary: var(--spice-primary);
+    --bilai-primary-dark: var(--spice-hover);
+    --bilai-brown: var(--spice-footer);
+    --bilai-brown-dark: var(--spice-footer-deep);
+    --bilai-cream: var(--spice-page);
+    --bilai-light: var(--spice-surface);
+    --bilai-border: var(--spice-border);
+    --bilai-text: var(--spice-text);
+    --bilai-muted: var(--spice-muted);
+    --bilai-body-title: var(--spice-text);
+    --blue: var(--spice-primary);
+    --orange: var(--spice-primary);
+    --dark: var(--spice-text);
+    --bg: var(--spice-page);
+    --card: var(--spice-surface);
+    --text: var(--spice-text);
+    --muted: var(--spice-muted);
+    --input-border: var(--spice-control-border);
+    --icon-color: var(--spice-primary);
+    --bl-page: var(--spice-page);
+    --bl-surface: var(--spice-surface);
+    --bl-surface-strong: var(--spice-surface);
+    --bl-border: var(--spice-border);
+    --bl-border-subtle: var(--spice-border);
+    --bl-border-medium: var(--spice-control-border);
+    --bl-border-strong: var(--spice-control-border);
+    --bl-primary: var(--spice-primary);
+    --bl-danger: var(--spice-danger);
+    --bl-brown: var(--spice-text);
+    --bl-brown-soft: var(--spice-muted);
+    --bl-text: var(--spice-text);
+    --bl-caption: var(--spice-muted);
+    --bl-heading: var(--spice-text);
+    --bl-muted-bg: var(--spice-section);
+}
+
+/* Existing admin component tokens, including the template's light/dark controls. */
+.spice-admin {
+    --bilai-admin-orange: var(--spice-primary);
+    --bilai-admin-orange-dark: var(--spice-hover);
+    --bilai-admin-dark: var(--spice-section);
+    --bilai-admin-brown: var(--spice-text);
+    --bilai-admin-brown-soft: var(--spice-muted);
+    --bilai-admin-topbar: var(--spice-surface);
+    --bilai-admin-page: var(--spice-page);
+    --bilai-admin-surface: var(--spice-surface);
+    --bilai-admin-surface-strong: var(--spice-surface);
+    --bilai-admin-muted-bg: var(--spice-section);
+    --bilai-admin-border: var(--spice-border);
+    --bilai-admin-border-strong: var(--spice-control-border);
+    --bilai-admin-border-subtle: var(--spice-border);
+    --bilai-admin-text: var(--spice-text);
+    --bilai-admin-muted: var(--spice-muted);
+    --bilai-admin-heading: var(--spice-text);
+    --bilai-admin-stat-primary: var(--spice-primary);
+    --bilai-admin-stat-secondary: var(--spice-olive);
+    --bilai-admin-stat-success: var(--spice-success);
+    --bilai-admin-stat-info: var(--spice-info);
+    --bilai-admin-stat-warning: var(--spice-warning);
+    --bilai-admin-stat-danger: var(--spice-danger);
+    --bilai-admin-stat-soft: var(--spice-section);
+}
+
+.spice-theme body {
+    --bs-primary: var(--spice-primary);
+    --bs-primary-rgb: var(--spice-primary-rgb);
+    --bs-body-color: var(--spice-text);
+    --bs-body-bg: var(--spice-page);
+    --bs-border-color: var(--spice-border);
+    --bs-link-color: var(--spice-primary);
+    --bs-link-hover-color: var(--spice-hover);
+    --ct-primary: var(--spice-primary);
+    --ct-primary-rgb: var(--spice-primary-rgb);
+    --ct-body-bg: var(--spice-page);
+    --ct-body-color: var(--spice-text);
+    --ct-border-color: var(--spice-border);
+    --ct-heading-color: var(--spice-text);
+    --ct-text-muted: var(--spice-muted);
+    --ct-input-bg: var(--spice-surface);
+    --ct-input-focus-bg: var(--spice-surface);
+    --ct-input-color: var(--spice-text);
+    --ct-input-border-color: var(--spice-control-border);
+    --ct-input-placeholder-color: var(--spice-muted);
+    --ct-input-focus-border-color: var(--spice-focus);
+    --ct-component-active-bg: var(--spice-primary);
+    background-color: var(--spice-page);
+    color: var(--spice-text);
+}
+
+.spice-theme :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--spice-focus) !important;
+    outline-offset: 3px;
+}
+
+.spice-theme :is(.btn-primary, .btn-outline-primary:hover) {
+    background-color: var(--spice-primary) !important;
+    border-color: var(--spice-primary) !important;
+    color: var(--spice-on-primary) !important;
+    border-radius: var(--spice-radius);
+}
+.spice-theme .btn-primary:is(:hover, :focus-visible) { background-color: var(--spice-hover) !important; }
+.spice-theme .btn-primary:active { background-color: var(--spice-pressed) !important; }
+.spice-theme .btn-outline-primary:not(:hover) { color: var(--spice-primary); border-color: var(--spice-primary); }
+.spice-theme :is(.btn, .form-control, .form-select):is(:disabled, .disabled) {
+    background-color: var(--spice-disabled) !important;
+    border-color: var(--spice-border) !important;
+    color: var(--spice-muted) !important;
+    opacity: 1;
+}
+.spice-theme :is(.form-control, .form-select, .select2-selection, .nice-select) {
+    background-color: var(--spice-surface);
+    border-color: var(--spice-control-border);
+    color: var(--spice-text);
+}
+.spice-theme :is(.form-control, .form-select):focus {
+    border-color: var(--spice-focus) !important;
+    box-shadow: 0 0 0 .2rem rgba(var(--spice-primary-rgb), .18) !important;
+}
+.spice-theme .form-control::placeholder { color: var(--spice-muted); opacity: 1; }
+.spice-theme :is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--spice-primary); }
+.spice-theme .form-check-input:checked {
+    background-color: var(--spice-checked) !important;
+    border-color: var(--spice-checked) !important;
+}
+.spice-theme :is(.modal-content, .dropdown-menu, .list-group-item, .popover) {
+    background-color: var(--spice-surface);
+    border-color: var(--spice-border);
+    color: var(--spice-text);
+}
+.spice-theme :is(.dropdown-item:hover, .dropdown-item:focus, .page-link:hover, .select2-results__option--highlighted) {
+    background-color: var(--spice-selected) !important;
+    color: var(--spice-primary) !important;
+}
+.spice-theme :is(.page-item.active .page-link, .nav-pills .nav-link.active) {
+    background-color: var(--spice-primary);
+    border-color: var(--spice-primary);
+    color: var(--spice-on-primary);
+}
+.spice-theme :is(.alert-success, .badge.bg-success, .badge-soft-success) { color: var(--spice-success) !important; background: var(--spice-success-bg) !important; }
+.spice-theme :is(.alert-warning, .badge.bg-warning, .badge-soft-warning) { color: var(--spice-warning) !important; background: var(--spice-warning-bg) !important; }
+.spice-theme :is(.alert-danger, .badge.bg-danger, .badge-soft-danger) { color: var(--spice-danger) !important; background: var(--spice-danger-bg) !important; }
+.spice-theme :is(.alert-info, .badge.bg-info, .badge-soft-info) { color: var(--spice-info) !important; background: var(--spice-info-bg) !important; }
+
+.spice-storefront :is(.bilai-nav, .bilai-main-header, .bilai-mobile-header, .bilai-mobile-search, .bilai-mobile-bottom-nav) {
+    background: var(--spice-page);
+    border-color: var(--spice-border);
+}
+.spice-storefront .bilai-nav { border-block: 1px solid var(--spice-border); }
+.spice-storefront :is(.bilai-nav__links, .bilai-nav__right-links) > li > a { color: var(--spice-text); border-radius: var(--spice-radius); }
+.spice-storefront :is(.bilai-nav__links, .bilai-nav__right-links) > li > a:is(:hover, :focus-visible, .active),
+.spice-storefront .bilai-mega-active > a { background: var(--spice-selected); color: var(--spice-primary); opacity: 1; }
+.spice-storefront :is(.bilai-product-card, .bilai-cat-img, .product_item, .sidebar-cart, .checkout-shipping-card) { background-color: var(--spice-surface); border-color: var(--spice-border); }
+.spice-storefront .bilai-price-new { color: var(--spice-primary); }
+.spice-storefront .bilai-price-old { color: var(--spice-muted); }
+.spice-storefront :is(.bilai-discount-badge, .bilai-na-discount, .bpd-disc-pill, .bpd-main-discount-badge) {
+    background: var(--spice-gold);
+    color: var(--spice-text);
+}
+.spice-storefront .bilai-cart-btn { background: var(--spice-olive-subtle); border-color: var(--spice-olive); color: var(--spice-olive); }
+.spice-storefront .bilai-cart-btn:hover { background: var(--spice-olive); color: var(--spice-surface); }
+.spice-storefront :is(.bilai-buy-btn, .btn-place-order) { background: var(--spice-primary); border-color: var(--spice-primary); color: var(--spice-on-primary); }
+.spice-storefront :is(.bilai-buy-btn, .btn-place-order):hover { background: var(--spice-hover); }
+.spice-storefront .btn-place-order:disabled { background: var(--spice-disabled); color: var(--spice-muted); }
+.spice-storefront :is(.checkout-card, .form-control-custom) { background-color: var(--spice-surface); }
+.spice-storefront .form-control-custom { border-color: var(--spice-control-border); }
+.spice-storefront .form-control-custom:focus { border-color: var(--spice-focus); }
+.spice-storefront :is(.form-control-custom, .coupon-input-modern)::placeholder { color: var(--spice-muted); opacity: 1; }
+.spice-storefront :is(.bilai-promo-strip, .bilai-weekly-deals) { background-color: var(--spice-section); }
+.spice-storefront :is(.bilai-promo-icon, .bilai-promo-text) { color: var(--spice-olive); }
+.spice-storefront :is(.floating-cart-widget, .home_fab) {
+    background: var(--spice-primary) !important;
+    color: var(--spice-on-primary) !important;
+    box-shadow: 0 4px 12px rgba(var(--spice-primary-rgb), .18);
+}
+.spice-storefront :is(.floating-cart-widget, .home_fab):hover { background: var(--spice-hover) !important; }
+.spice-storefront :is(.floating-cart-badge, .bilai-cat-breadcrumb-current, .bilai-cat-sub-img-box .fa-tag, .bilai-mobile-filter-toggle .fa-filter) { color: var(--spice-primary); }
+.spice-storefront :is(.bilai-cat-sub-img-box, .bilai-mobile-filter-toggle) { border-color: var(--spice-border); background-color: var(--spice-surface); }
+.spice-storefront .bilai-price-slider :is(.ui-slider-range, .ui-slider-handle) { background: var(--spice-primary); border-color: var(--spice-primary); }
+.spice-storefront .bilai-footer {
+    background-color: var(--spice-custom-footer, var(--spice-footer));
+    background-image: none;
+    color: var(--spice-on-footer);
+}
+.spice-storefront .bilai-footer__accent { background: var(--spice-gold); }
+.spice-storefront .bilai-footer__bottom { background-color: var(--spice-custom-copyright, var(--spice-footer-deep)); }
+.spice-storefront :is(.bilai-footer__title, .bilai-footer__links a, .bilai-footer__contacts a) { color: var(--spice-on-footer); }
+.spice-storefront .bilai-footer a:is(:hover, :focus-visible) { color: var(--spice-gold); }
+.spice-storefront .bilai-footer a:focus-visible { outline-color: var(--spice-gold) !important; }
+
+.spice-admin body .navbar-custom {
+    background: var(--spice-surface) !important;
+    border-bottom: 1px solid var(--spice-border) !important;
+    box-shadow: none !important;
+}
+.spice-admin body .navbar-custom :is(.button-menu-mobile, .navbar-toggle, .nav-link, .pro-user-name, .noti-icon, i, svg) { color: var(--spice-text) !important; }
+.spice-admin body .navbar-custom :is(.button-menu-mobile, .nav-link):hover { color: var(--spice-primary) !important; }
+.spice-admin body .logo-box { background: var(--spice-footer) !important; border-color: var(--spice-border); }
+.spice-admin body .left-side-menu {
+    background: var(--spice-section) !important;
+    border-right: 1px solid var(--spice-border) !important;
+    box-shadow: none !important;
+}
+.spice-admin #sidebar-menu :is(a, i, svg, .menu-arrow, .menu-title) { color: var(--spice-muted) !important; }
+.spice-admin #sidebar-menu a:is(:hover, :focus-visible) { color: var(--spice-olive) !important; background: var(--spice-olive-subtle) !important; }
+.spice-admin #sidebar-menu :is(.menuitem-active > a, a.active, a.mm-active) { color: var(--spice-primary) !important; background: var(--spice-selected) !important; }
+.spice-admin #sidebar-menu :is(a:hover, a:focus-visible, a.active, a.mm-active, .menuitem-active > a) :is(svg, i) { color: inherit !important; }
+.spice-admin .left-side-menu :is(input, .user-box h5, .user-box p) { color: var(--spice-text) !important; }
+.spice-admin .left-side-menu input { background: var(--spice-surface) !important; border-color: var(--spice-control-border) !important; }
+.spice-admin #sidebar-menu .bg-menu-search input::placeholder,
+.spice-admin #sidebar-menu .bg-menu-search kbd,
+.spice-admin #sidebar-menu .bg-menu-empty,
+.spice-admin #sidebar-menu .bg-menu-group-toggle { color: var(--spice-muted) !important; }
+.spice-admin #sidebar-menu .bg-menu-group-toggle:is(:hover, :focus-visible) { color: var(--spice-olive); background: var(--spice-olive-subtle); }
+.spice-admin .table {
+    --ct-table-color: var(--spice-text);
+    --ct-table-bg: var(--spice-surface);
+    --ct-table-hover-bg: var(--spice-section);
+    --bs-table-color: var(--spice-text);
+    --bs-table-hover-bg: var(--spice-section);
+    --bs-table-border-color: var(--spice-border);
+}
+.spice-admin :is(.card-header, .modal-header, .modal-footer, .table thead th, .tbl-card-head) {
+    background: var(--spice-section) !important;
+    border-color: var(--spice-border) !important;
+    color: var(--spice-text) !important;
+}
+.spice-admin :is(.form-control, .form-select, .select2-container .select2-selection, .selectize-input, .admin-date-input) {
+    background-color: var(--spice-surface) !important;
+    border-color: var(--spice-control-border) !important;
+    color: var(--spice-text) !important;
+}
+.spice-admin :is(.form-control, .form-select, .admin-date-input):focus { border-color: var(--spice-focus) !important; }
+.spice-admin :is(.form-control, .form-select, .admin-date-input).is-invalid { border-color: var(--spice-danger) !important; }
+.spice-admin :is(.form-control, .admin-date-input)::placeholder { color: var(--spice-muted) !important; }
+.spice-admin :is(.form-control, .form-select):disabled { background-color: var(--spice-disabled) !important; }
+.spice-admin :is(.badge.bg-primary, .badge-soft-primary) { background: var(--spice-selected) !important; color: var(--spice-primary) !important; }
+.spice-admin .apexcharts-gridline { stroke: var(--spice-border); }
+
+.spice-auth :is(.navbar, .card, .card-header) { background: var(--spice-surface); border-color: var(--spice-border); }
+.spice-auth :is(.card-header, .navbar-brand) { color: var(--spice-text); }
+.spice-auth .btn-link { color: var(--spice-primary); }
+
+.spice-campaign :is(.cam_order_now, .order_place) {
+    background: var(--spice-primary);
+    border-color: var(--spice-primary);
+    color: var(--spice-on-primary);
+}
+.spice-campaign :is(.cam_order_now, .order_place):hover { background: var(--spice-hover); color: var(--spice-on-primary); }
+.spice-campaign :is(.campaign-product-select, .campaign-product-variant-panel, .checkout-shipping) { border-color: var(--spice-border) !important; background-color: var(--spice-surface) !important; }

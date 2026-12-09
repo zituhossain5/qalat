@@ -5,13 +5,13 @@
 <style>
     .sn-card { border: none; border-radius: 12px; box-shadow: 0 0 20px rgba(18, 38, 63, 0.03); }
     .sn-card .card-body { padding: 22px; }
-    .sn-table thead th { background: #f9fbfd; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: #8391a2; border-bottom: 1px solid #eef2f7; padding: 10px 12px; }
-    .sn-table tbody td { padding: 10px 12px; vertical-align: middle; border-bottom: 1px solid #f1f5f7; font-size: 13.5px; color: #313b5e; }
+    .sn-table thead th { background: var(--spice-page); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: var(--spice-muted); border-bottom: 1px solid var(--spice-section); padding: 10px 12px; }
+    .sn-table tbody td { padding: 10px 12px; vertical-align: middle; border-bottom: 1px solid var(--spice-section); font-size: 13.5px; color: var(--spice-text); }
     .sn-full { max-width: 460px; }
-    .sn-code { font-size: 11.5px; color: #8391a2; }
+    .sn-code { font-size: 11.5px; color: var(--spice-muted); }
     .sn-arrow { color: #b0b7c3; }
     .sn-input-wrap { min-width: 260px; }
-    .sn-count { font-size: 11px; color: #8391a2; }
+    .sn-count { font-size: 11px; color: var(--spice-muted); }
     .sn-count.is-full { color: #dc3545; }
     .sn-table tr.is-skipped td { opacity: .55; }
 </style>

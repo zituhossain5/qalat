@@ -4,18 +4,18 @@
 @section('css')
 <style>
     .card { border: none; box-shadow: 0 0 20px rgba(18,38,63,0.03); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
-    .card-header { background: #fff; border-bottom: 1px solid #f1f5f7; padding: 20px 25px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .card-title { font-size: 16px; font-weight: 700; color: #2d3436; margin: 0; }
-    .header-icon { width: 35px; height: 35px; background: rgba(114,124,245,0.1); color: #727cf5; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .card-header { background: var(--spice-surface); border-bottom: 1px solid var(--spice-section); padding: 20px 25px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .card-title { font-size: 16px; font-weight: 700; color: var(--spice-text); margin: 0; }
+    .header-icon { width: 35px; height: 35px; background: rgba(114,124,245,0.1); color: var(--spice-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
     .card-body { padding: 25px; }
-    .stat-card { background: #fff; border-radius: 12px; padding: 18px 20px; box-shadow: 0 0 20px rgba(18,38,63,0.03); }
-    .stat-title { font-size: 12px; color: #8391a2; font-weight: 600; text-transform: uppercase; margin-bottom: 4px; }
-    .stat-value { font-size: 22px; font-weight: 700; color: #2d3436; margin: 0; }
-    .table thead th { background-color: #f9fbfd; font-weight: 600; text-transform: uppercase; font-size: 11px; color: #8391a2; letter-spacing: 0.5px; border-bottom: 1px solid #eef2f7; padding: 12px 15px; }
-    .table tbody td { vertical-align: middle; padding: 12px 15px; border-bottom: 1px solid #f1f5f7; color: #313b5e; font-size: 14px; }
+    .stat-card { background: var(--spice-surface); border-radius: 12px; padding: 18px 20px; box-shadow: 0 0 20px rgba(18,38,63,0.03); }
+    .stat-title { font-size: 12px; color: var(--spice-muted); font-weight: 600; text-transform: uppercase; margin-bottom: 4px; }
+    .stat-value { font-size: 22px; font-weight: 700; color: var(--spice-text); margin: 0; }
+    .table thead th { background-color: var(--spice-page); font-weight: 600; text-transform: uppercase; font-size: 11px; color: var(--spice-muted); letter-spacing: 0.5px; border-bottom: 1px solid var(--spice-section); padding: 12px 15px; }
+    .table tbody td { vertical-align: middle; padding: 12px 15px; border-bottom: 1px solid var(--spice-section); color: var(--spice-text); font-size: 14px; }
     .query-text { font-weight: 600; word-break: break-word; }
-    .count-pill { display: inline-block; min-width: 34px; padding: 4px 10px; border-radius: 50rem; background: rgba(114,124,245,0.12); color: #727cf5; font-weight: 600; font-size: 12px; text-align: center; }
-    .form-select, .form-control { background-color: #fbfcff; border: 1px solid #eef2f7; padding: 8px 14px; border-radius: 8px; font-size: 14px; }
+    .count-pill { display: inline-block; min-width: 34px; padding: 4px 10px; border-radius: 50rem; background: rgba(114,124,245,0.12); color: var(--spice-primary); font-weight: 600; font-size: 12px; text-align: center; }
+    .form-select, .form-control { background-color: var(--spice-page); border: 1px solid var(--spice-section); padding: 8px 14px; border-radius: 8px; font-size: 14px; }
 </style>
 @endsection
 

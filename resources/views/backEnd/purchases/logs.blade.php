@@ -9,7 +9,7 @@
         border-radius: 12px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
         transition: all 0.3s ease;
-        background: #fff;
+        background: var(--spice-surface);
     }
     
     /* --- Stats Widgets --- */
@@ -18,9 +18,9 @@
         align-items: center;
         padding: 1.5rem;
         border-radius: 12px;
-        background: #fff;
+        background: var(--spice-surface);
         box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-        border: 1px solid #f1f5f9;
+        border: 1px solid var(--spice-section);
     }
     .stats-icon {
         width: 48px;
@@ -35,28 +35,28 @@
     
     /* --- Table Styles --- */
     .table thead th {
-        background-color: #f8f9fc;
-        color: #64748b;
+        background-color: var(--spice-page);
+        color: var(--spice-muted);
         font-size: 0.75rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid var(--spice-border);
         padding: 1rem;
     }
     .table tbody td {
         font-size: 0.875rem;
         vertical-align: top;
         padding: 1rem;
-        color: #334155;
-        border-bottom: 1px solid #f1f5f9;
+        color: var(--spice-text);
+        border-bottom: 1px solid var(--spice-section);
     }
     
     /* --- Data List within Table --- */
     .data-list { list-style: none; padding: 0; margin: 0; font-size: 0.8rem; }
     .data-list li { margin-bottom: 4px; display: flex; }
-    .data-label { font-weight: 600; color: #64748b; width: 60px; display: inline-block; }
-    .data-value { color: #1e293b; font-weight: 500; }
+    .data-label { font-weight: 600; color: var(--spice-muted); width: 60px; display: inline-block; }
+    .data-value { color: var(--spice-text); font-weight: 500; }
 
     /* --- Badges & Indicators --- */
     .badge-soft-warning { background-color: #fff7ed; color: #c2410c; border: 1px solid #ffedd5; }

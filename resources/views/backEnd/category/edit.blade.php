@@ -11,24 +11,24 @@
         border: none;
         box-shadow: 0 0 20px rgba(18, 38, 63, 0.03);
         border-radius: 10px;
-        background: #fff;
+        background: var(--spice-surface);
     }
     .card-header {
-        background: #fff;
-        border-bottom: 1px solid #f1f5f7;
+        background: var(--spice-surface);
+        border-bottom: 1px solid var(--spice-section);
         padding: 15px 20px;
     }
     .card-title {
         font-size: 16px;
         font-weight: 700;
-        color: #343a40;
+        color: var(--spice-text);
         margin: 0;
         display: flex;
         align-items: center;
     }
     .card-title i {
         margin-right: 8px;
-        color: #727cf5;
+        color: var(--spice-primary);
         background: rgba(114, 124, 245, 0.1);
         padding: 6px;
         border-radius: 5px;
@@ -39,32 +39,32 @@
     .form-label {
         font-weight: 600;
         font-size: 13px;
-        color: #6c757d;
+        color: var(--spice-muted);
         margin-bottom: 8px;
     }
     .form-control {
-        border: 1px solid #eef2f7;
+        border: 1px solid var(--spice-section);
         padding: 10px 15px;
         border-radius: 6px;
         font-size: 14px;
-        color: #313b5e;
+        color: var(--spice-text);
         transition: all 0.3s;
     }
     .form-control:focus {
-        border-color: #727cf5;
+        border-color: var(--spice-primary);
         box-shadow: 0 0 0 0.2rem rgba(114, 124, 245, 0.15);
     }
 
     /* Custom Image Upload Box */
     .image-upload-box {
-        border: 2px dashed #eef2f7;
+        border: 2px dashed var(--spice-section);
         border-radius: 10px;
         padding: 20px;
         text-align: center;
         cursor: pointer;
         position: relative;
         transition: 0.3s;
-        background: #f9fbfd;
+        background: var(--spice-page);
         min-height: 150px;
         display: flex;
         flex-direction: column;
@@ -72,8 +72,8 @@
         align-items: center;
     }
     .image-upload-box:hover {
-        border-color: #727cf5;
-        background: #fff;
+        border-color: var(--spice-primary);
+        background: var(--spice-surface);
     }
     .preview-img {
         max-width: 100%;
@@ -88,18 +88,18 @@
     }
     .upload-icon {
         font-size: 24px;
-        color: #98a6ad;
+        color: var(--spice-muted);
         margin-bottom: 8px;
     }
     .upload-text {
         font-size: 12px;
-        color: #98a6ad;
+        color: var(--spice-muted);
     }
 
     /* Toggle Switch */
     .switch { position: relative; display: inline-block; width: 42px; height: 22px; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #eef2f7; transition: .4s; border-radius: 34px; border: 1px solid #dee2e6; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--spice-section); transition: .4s; border-radius: 34px; border: 1px solid var(--spice-border); }
     .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 2px; bottom: 2px; background-color: white; transition: .4s; border-radius: 50%; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
     input:checked + .slider { background-color: #0acf97; border-color: #0acf97; }
     input:checked + .slider:before { transform: translateX(20px); }

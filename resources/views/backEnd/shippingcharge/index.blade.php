@@ -18,26 +18,26 @@
     
     .table-pro thead th {
         background-color: #f8f9fa;
-        color: #64748b;
+        color: var(--spice-muted);
         font-weight: 700;
         text-transform: uppercase;
         font-size: 11px;
         letter-spacing: 0.8px;
-        border-bottom: 2px solid #e2e8f0;
+        border-bottom: 2px solid var(--spice-border);
         padding: 15px;
     }
     
     .table-pro tbody td {
         vertical-align: middle;
-        color: #334155;
+        color: var(--spice-text);
         font-size: 14px;
         font-weight: 500;
         padding: 15px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid var(--spice-section);
     }
     
     .table-pro tbody tr:hover {
-        background-color: #f8fafc;
+        background-color: var(--spice-page);
     }
 
     /* Status Badges */

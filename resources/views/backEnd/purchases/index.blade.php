@@ -16,11 +16,11 @@
         transition: all 0.3s ease;
     }
     .card-header {
-        background-color: #fff;
+        background-color: var(--spice-surface);
         border-bottom: 1px solid #e3e6f0;
         padding: 1rem 1.35rem;
         font-weight: 700;
-        color: var(--bilai-admin-orange, #e8861a);
+        color: var(--bilai-admin-orange, var(--spice-primary));
         border-radius: 10px 10px 0 0 !important;
     }
     
@@ -41,9 +41,9 @@
         margin-right: 1rem;
         flex-shrink: 0;
     }
-    .bg-soft-primary { background-color: #fff3df; color: var(--bilai-admin-orange-dark, #c96f00); }
+    .bg-soft-primary { background-color: #fff3df; color: var(--bilai-admin-orange-dark, var(--spice-hover)); }
     .bg-soft-success { background-color: rgba(28, 200, 138, 0.1); color: #1cc88a; }
-    .bg-soft-info    { background-color: #f4eadc; color: var(--bilai-admin-brown-soft, #3c2a1e); }
+    .bg-soft-info    { background-color: #f4eadc; color: var(--bilai-admin-brown-soft, var(--spice-text)); }
     .bg-soft-danger  { background-color: rgba(231, 74, 59, 0.1); color: #e74a3b; }
 
     .stats-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem; }
@@ -61,8 +61,8 @@
 
     /* --- Table Styles --- */
     .table thead th {
-        background-color: #f8f9fc;
-        color: var(--bilai-admin-orange, #e8861a);
+        background-color: var(--spice-page);
+        color: var(--bilai-admin-orange, var(--spice-primary));
         font-size: 0.85rem;
         font-weight: 700;
         text-transform: uppercase;
@@ -75,7 +75,7 @@
         padding: 0.75rem;
         color: #5a5c69;
     }
-    .table-hover tbody tr:hover { background-color: #f8f9fc; }
+    .table-hover tbody tr:hover { background-color: var(--spice-page); }
 
     /* --- Action Buttons --- */
     .btn-action {

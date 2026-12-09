@@ -15,7 +15,7 @@
         border: none;
         border-radius: 12px;
         box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-        background: #fff;
+        background: var(--spice-surface);
         overflow: hidden;
     }
     .table-pro thead th {
@@ -24,7 +24,7 @@
         text-transform: uppercase;
         font-size: 12px;
         letter-spacing: 0.5px;
-        color: #6c757d;
+        color: var(--spice-muted);
         border-bottom: 1px solid #e9ecef;
         padding: 15px;
     }
@@ -47,17 +47,17 @@
     
     /* Upload Preview Area */
     .upload-area {
-        border: 2px dashed #e2e8f0;
+        border: 2px dashed var(--spice-border);
         border-radius: 8px;
         padding: 20px;
         text-align: center;
-        background: #f8fafc;
+        background: var(--spice-page);
         cursor: pointer;
         transition: all 0.2s;
         position: relative;
     }
     .upload-area:hover { border-color: #3b82f6; background: #eff6ff; }
-    .upload-icon { font-size: 24px; color: #94a3b8; margin-bottom: 8px; }
+    .upload-icon { font-size: 24px; color: var(--spice-muted); margin-bottom: 8px; }
     .preview-img { max-height: 100px; border-radius: 6px; display: none; margin: 0 auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
 </style>
 

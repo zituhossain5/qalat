@@ -21,18 +21,18 @@ $activeTab = $activeTab ?? 'all';
 /* BilaiGhor Customer Orders Fix Start */
 
 :root {
-    --bilai-dash-primary:      var(--bilai-primary,      #e8861a);
-    --bilai-dash-primary-dark: var(--bilai-primary-dark, #c96f00);
-    --bilai-dash-cream:        #FFF8EC;
-    --bilai-dash-border:       #E8CDA5;
-    --bilai-dash-text:         #2B1A10;
-    --bilai-dash-muted:        #77706A;
+    --bilai-dash-primary:      var(--bilai-primary,      var(--spice-primary));
+    --bilai-dash-primary-dark: var(--bilai-primary-dark, var(--spice-hover));
+    --bilai-dash-cream:        var(--spice-section);
+    --bilai-dash-border:       var(--spice-border);
+    --bilai-dash-text:         var(--spice-text);
+    --bilai-dash-muted:        var(--spice-muted);
     --bilai-dash-radius:       12px;
     --bilai-dash-radius-sm:    8px;
 }
 
 /* â”€â”€ Page â”€â”€ */
-.bilai-dash-page { background: #f5f5f0; min-height: 72vh; padding: 20px 0 52px; }
+.bilai-dash-page { background: var(--spice-section); min-height: 72vh; padding: 20px 0 52px; }
 
 /* â”€â”€ Breadcrumb â”€â”€ */
 .bilai-dash-bc { display: flex; align-items: center; gap: 5px; font-size: 12.5px; margin-bottom: 18px; flex-wrap: wrap; }
@@ -47,7 +47,7 @@ $activeTab = $activeTab ?? 'all';
 /* â”€â”€ Sidebar column: two separate stacked cards â”€â”€ */
 .bilai-dash-sidebar { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 14px; }
 .bilai-card {
-    background: #fff;
+    background: var(--spice-surface);
     border: 1px solid var(--bilai-dash-border);
     border-radius: var(--bilai-dash-radius);
     overflow: hidden;
@@ -134,7 +134,7 @@ $activeTab = $activeTab ?? 'all';
 .bilai-ord-tab {
     padding: 6px 16px; font-size: 13px; font-weight: 500;
     border: 1px solid var(--bilai-dash-border); border-radius: 100px;
-    background: #fff; color: var(--bilai-dash-muted);
+    background: var(--spice-surface); color: var(--bilai-dash-muted);
     cursor: pointer; transition: all 0.13s; user-select: none;
     text-decoration: none; display: inline-block;
 }
@@ -158,10 +158,10 @@ $activeTab = $activeTab ?? 'all';
 .bilai-ord-table td {
     padding: 13px 12px; font-size: 13.5px;
     color: var(--bilai-dash-text); vertical-align: middle;
-    border-bottom: 1px solid #f0e8d8;
+    border-bottom: 1px solid var(--spice-section);
 }
 .bilai-ord-table tbody tr:last-child td { border-bottom: none; }
-.bilai-ord-table tbody tr:hover { background: #fffdf8; }
+.bilai-ord-table tbody tr:hover { background: var(--spice-surface); }
 
 /* Status badges */
 .bilai-ord-badge {
@@ -181,7 +181,7 @@ $activeTab = $activeTab ?? 'all';
     border-radius: 100px; font-size: 12px; font-weight: 600;
     text-decoration: none; transition: background 0.13s; white-space: nowrap;
 }
-.bilai-ord-btn-view:hover { background: var(--bilai-dash-primary-dark, #c96f00); color: #fff; text-decoration: none; }
+.bilai-ord-btn-view:hover { background: var(--bilai-dash-primary-dark, var(--spice-hover)); color: #fff; text-decoration: none; }
 .bilai-ord-btn-sm {
     display: inline-flex; align-items: center; justify-content: center;
     width: 28px; height: 28px; border-radius: 6px;
@@ -209,12 +209,12 @@ $activeTab = $activeTab ?? 'all';
 .bilai-ord-page-btn {
     padding: 6px 12px; border: 1px solid var(--bilai-dash-border);
     border-radius: var(--bilai-dash-radius-sm); font-size: 13px;
-    color: var(--bilai-dash-text); background: #fff; text-decoration: none;
+    color: var(--bilai-dash-text); background: var(--spice-surface); text-decoration: none;
     transition: all 0.12s;
 }
 .bilai-ord-page-btn:hover { border-color: var(--bilai-dash-primary); color: var(--bilai-dash-primary); text-decoration: none; }
 .bilai-ord-page-btn.active { background: var(--bilai-dash-primary); border-color: var(--bilai-dash-primary); color: #fff; font-weight: 600; }
-.bilai-ord-page-btn.disabled { background: #f5f5f0; color: #ccc; pointer-events: none; }
+.bilai-ord-page-btn.disabled { background: var(--spice-section); color: #ccc; pointer-events: none; }
 
 /* â”€â”€ Responsive â”€â”€ */
 @media (max-width: 1199px) { .bilai-dash-layout { grid-template-columns: 228px 1fr; gap: 16px; } }

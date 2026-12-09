@@ -19,20 +19,20 @@
 
     /* Table Styling */
     .table thead th {
-        background-color: #f9fbfd;
+        background-color: var(--spice-page);
         font-weight: 600;
         text-transform: uppercase;
         font-size: 11px;
-        color: #8391a2;
+        color: var(--spice-muted);
         letter-spacing: 0.5px;
-        border-bottom: 1px solid #eef2f7;
+        border-bottom: 1px solid var(--spice-section);
         padding: 12px 15px;
     }
     .table tbody td {
         vertical-align: middle;
         padding: 15px;
-        border-bottom: 1px solid #f1f5f7;
-        color: #313b5e;
+        border-bottom: 1px solid var(--spice-section);
+        color: var(--spice-text);
         font-size: 14px;
     }
 
@@ -46,7 +46,7 @@
         text-transform: capitalize;
     }
     .role-admin { background-color: rgba(250, 92, 124, 0.15); color: #fa5c7c; border: 1px solid rgba(250, 92, 124, 0.2); }
-    .role-user { background-color: rgba(114, 124, 245, 0.15); color: #727cf5; border: 1px solid rgba(114, 124, 245, 0.2); }
+    .role-user { background-color: rgba(114, 124, 245, 0.15); color: var(--spice-primary); border: 1px solid rgba(114, 124, 245, 0.2); }
     .role-other { background-color: rgba(10, 207, 151, 0.15); color: #0acf97; border: 1px solid rgba(10, 207, 151, 0.2); }
 
     /* Action Buttons */
@@ -57,15 +57,15 @@
         align-items: center;
         justify-content: center;
         border-radius: 50%;
-        color: #6c757d;
+        color: var(--spice-muted);
         transition: all 0.2s;
         border: 1px solid transparent;
-        background: #f9fbfd;
+        background: var(--spice-page);
     }
-    .action-btn:hover { background-color: #eef2f7; color: #343a40; }
+    .action-btn:hover { background-color: var(--spice-section); color: var(--spice-text); }
     
     .btn-view:hover { background-color: rgba(57, 175, 209, 0.1); color: #39afd1; }
-    .btn-edit:hover { background-color: rgba(114, 124, 245, 0.1); color: #727cf5; }
+    .btn-edit:hover { background-color: rgba(114, 124, 245, 0.1); color: var(--spice-primary); }
     .btn-delete:hover { background-color: rgba(250, 92, 124, 0.1); color: #fa5c7c; }
 </style>
 @endsection

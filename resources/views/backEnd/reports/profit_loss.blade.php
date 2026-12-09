@@ -8,55 +8,55 @@
         border: none;
         border-radius: 12px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        background: #fff;
+        background: var(--spice-surface);
         margin-bottom: 24px;
         transition: transform 0.2s;
     }
     
     /* --- Filter Section --- */
     .filter-card {
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 12px;
         padding: 20px;
         box-shadow: 0 2px 10px rgba(0,0,0,0.02);
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         margin-bottom: 24px;
     }
     .form-label-custom {
-        font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: #64748b; margin-bottom: 5px;
+        font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--spice-muted); margin-bottom: 5px;
     }
     .form-control-custom, .form-select-custom {
-        border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 15px; font-size: 0.9rem;
+        border: 1px solid var(--spice-border); border-radius: 8px; padding: 10px 15px; font-size: 0.9rem;
     }
     .form-control-custom:focus, .form-select-custom:focus {
-        border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        border-color: var(--spice-primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
     }
 
     /* --- Stat Cards --- */
     .stat-card {
         padding: 20px; text-align: center;
-        background: #fff; border-radius: 12px; border: 1px solid #f1f5f9;
+        background: var(--spice-surface); border-radius: 12px; border: 1px solid var(--spice-section);
         box-shadow: 0 2px 6px rgba(0,0,0,0.02);
         position: relative; overflow: hidden;
     }
-    .stat-title { font-size: 0.85rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-title { font-size: 0.85rem; color: var(--spice-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
     .stat-amount { font-size: 1.75rem; font-weight: 700; margin: 10px 0 0; }
     
-    .bg-soft-primary { background: #e0e7ff; color: #4338ca; }
+    .bg-soft-primary { background: var(--spice-selected); color: var(--spice-hover); }
     .bg-soft-warning { background: #fef3c7; color: #b45309; }
-    .bg-soft-secondary { background: #f1f5f9; color: #475569; }
+    .bg-soft-secondary { background: var(--spice-section); color: var(--spice-muted); }
     .bg-soft-success { background: #dcfce7; color: #166534; }
     .bg-soft-danger { background: #fee2e2; color: #991b1b; }
 
     /* --- Summary Table --- */
-    .summary-table th { background-color: #f8fafc; font-weight: 600; color: #475569; padding: 15px; }
-    .summary-table td { padding: 15px; font-size: 1rem; font-weight: 500; color: #1e293b; }
+    .summary-table th { background-color: var(--spice-page); font-weight: 600; color: var(--spice-muted); padding: 15px; }
+    .summary-table td { padding: 15px; font-size: 1rem; font-weight: 500; color: var(--spice-text); }
     .net-profit-row { background-color: #f0fdf4; border-top: 2px solid #bbf7d0; }
     .net-loss-row { background-color: #fef2f2; border-top: 2px solid #fecaca; }
 
     /* --- Utilities --- */
-    .btn-custom-primary { background: #4f46e5; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; }
-    .btn-custom-primary:hover { background: #4338ca; color: #fff; }
+    .btn-custom-primary { background: var(--spice-hover); color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; }
+    .btn-custom-primary:hover { background: var(--spice-hover); color: #fff; }
     .btn-custom-outline { background: transparent; border: 1px solid #10b981; color: #10b981; padding: 10px 20px; border-radius: 8px; font-weight: 600; }
     .btn-custom-outline:hover { background: #10b981; color: #fff; }
 </style>

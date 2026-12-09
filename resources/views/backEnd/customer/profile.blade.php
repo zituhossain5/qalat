@@ -16,7 +16,7 @@
     }
     .profile-header-bg {
         height: 100px;
-        background: linear-gradient(to right, #727cf5, #0acf97);
+        background: linear-gradient(to right, var(--spice-primary), #0acf97);
         position: relative;
     }
     .profile-avatar {
@@ -25,12 +25,12 @@
         border: 4px solid #fff;
         border-radius: 50%;
         margin-top: -50px;
-        background: #fff;
+        background: var(--spice-surface);
         object-fit: cover;
         box-shadow: 0 5px 15px rgba(0,0,0,0.1);
     }
-    .profile-name { font-size: 20px; font-weight: 700; color: #343a40; margin-top: 15px; }
-    .profile-meta { color: #98a6ad; font-size: 13px; }
+    .profile-name { font-size: 20px; font-weight: 700; color: var(--spice-text); margin-top: 15px; }
+    .profile-meta { color: var(--spice-muted); font-size: 13px; }
 
     /* Contact Buttons */
     .btn-contact {
@@ -51,25 +51,25 @@
     /* Info List */
     .info-list-item {
         padding: 12px 0;
-        border-bottom: 1px solid #f1f5f7;
+        border-bottom: 1px solid var(--spice-section);
         display: flex;
         justify-content: space-between;
     }
     .info-list-item:last-child { border-bottom: none; }
-    .info-label { font-weight: 600; color: #6c757d; font-size: 13px; }
-    .info-value { color: #343a40; font-weight: 500; text-align: right; }
+    .info-label { font-weight: 600; color: var(--spice-muted); font-size: 13px; }
+    .info-value { color: var(--spice-text); font-weight: 500; text-align: right; }
 
     /* Order Table */
     .table thead th {
-        background-color: #f9fbfd;
+        background-color: var(--spice-page);
         font-weight: 600;
         text-transform: uppercase;
         font-size: 11px;
-        color: #8391a2;
+        color: var(--spice-muted);
         letter-spacing: 0.5px;
-        border-bottom: 1px solid #eef2f7;
+        border-bottom: 1px solid var(--spice-section);
     }
-    .invoice-link { color: #727cf5; font-weight: 600; text-decoration: none; }
+    .invoice-link { color: var(--spice-primary); font-weight: 600; text-decoration: none; }
     
     /* Soft Badges */
     .badge-soft-success { background-color: rgba(10, 207, 151, 0.18); color: #0acf97; }

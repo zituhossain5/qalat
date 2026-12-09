@@ -5,7 +5,7 @@
 <style>
     /* --- Layout & Card Styles --- */
     .profile-card {
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 8px;
         box-shadow: 0 2px 10px rgba(0,0,0,0.03);
         border: 1px solid #e9ecef;
@@ -50,12 +50,12 @@
         font-size: 14px;
     }
     .profile-info-list li:last-child { border-bottom: none; }
-    .label-text { color: #6c757d; font-weight: 500; }
-    .val-text { color: #343a40; font-weight: 600; text-align: right; }
+    .label-text { color: var(--spice-muted); font-weight: 500; }
+    .val-text { color: var(--spice-text); font-weight: 600; text-align: right; }
 
     /* --- Right Side Widgets --- */
     .stat-widget {
-        background: #fff;
+        background: var(--spice-surface);
         padding: 15px;
         border-radius: 8px;
         border: 1px solid #e9ecef;
@@ -81,7 +81,7 @@
     .nav-tabs-custom .nav-link {
         border: none;
         border-bottom: 2px solid transparent;
-        color: #6c757d;
+        color: var(--spice-muted);
         font-weight: 600;
         padding: 12px 20px;
         transition: all 0.3s;
@@ -92,7 +92,7 @@
         background: transparent;
     }
     .tab-content {
-        background: #fff;
+        background: var(--spice-surface);
         padding: 25px;
         border: 1px solid #e9ecef;
         border-top: none;

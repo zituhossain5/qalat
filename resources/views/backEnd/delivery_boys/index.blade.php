@@ -7,31 +7,31 @@
         border: none;
         border-radius: 12px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        background: #fff;
+        background: var(--spice-surface);
     }
     .table-modern th {
-        background-color: #fff;
-        color: #64748b;
+        background-color: var(--spice-surface);
+        color: var(--spice-muted);
         font-size: 0.75rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.02em;
         padding: 1rem;
-        border-bottom: 2px solid #f1f5f9;
+        border-bottom: 2px solid var(--spice-section);
         white-space: nowrap;
     }
     .table-modern td {
         vertical-align: middle;
         padding: 1rem;
         font-size: 0.875rem;
-        color: #334155;
-        border-bottom: 1px solid #f1f5f9;
+        color: var(--spice-text);
+        border-bottom: 1px solid var(--spice-section);
     }
-    .table-modern tr:hover td { background-color: #f8fafc; }
+    .table-modern tr:hover td { background-color: var(--spice-page); }
     .rider-avatar {
         width: 38px; height: 38px;
-        background: linear-gradient(135deg, #e0e7ff 0%, #dbeafe 100%);
-        color: #4338ca;
+        background: linear-gradient(135deg, var(--spice-selected) 0%, #dbeafe 100%);
+        color: var(--spice-hover);
         border-radius: 10px;
         display: flex; align-items: center; justify-content: center;
         font-weight: 700; font-size: 0.9rem;
@@ -43,9 +43,9 @@
         display: inline-flex; align-items: center; gap: 5px;
     }
     .badge-active { background: #dcfce7; color: #166534; }
-    .badge-inactive { background: #f1f5f9; color: #64748b; }
+    .badge-inactive { background: var(--spice-section); color: var(--spice-muted); }
     .status-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .amount-cell { font-variant-numeric: tabular-nums; font-weight: 600; color: #0f172a; }
+    .amount-cell { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--spice-text); }
 </style>
 @endsection
 

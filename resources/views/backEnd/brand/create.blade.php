@@ -7,25 +7,25 @@
 
 <style>
     /* Global Styles */
-    body { background-color: #f3f4f6; color: #475569; }
+    body { background-color: #f3f4f6; color: var(--spice-muted); }
     
     /* Card Styles */
     .card {
         border: none;
         border-radius: 10px;
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-        background: #ffffff;
+        background: var(--spice-surface);
         margin-bottom: 20px;
     }
     .card-header {
-        background: #fff;
-        border-bottom: 1px solid #f1f5f9;
+        background: var(--spice-surface);
+        border-bottom: 1px solid var(--spice-section);
         padding: 15px 20px;
     }
     .card-title {
         font-size: 15px;
         font-weight: 700;
-        color: #1e293b;
+        color: var(--spice-text);
         margin: 0;
         text-transform: uppercase;
         letter-spacing: 0.5px;
@@ -35,31 +35,31 @@
     .form-label {
         font-size: 13px;
         font-weight: 600;
-        color: #64748b;
+        color: var(--spice-muted);
         margin-bottom: 8px;
     }
     .form-control {
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         border-radius: 6px;
         padding: 10px 15px;
         font-size: 14px;
-        color: #334155;
+        color: var(--spice-text);
         transition: all 0.2s;
     }
     .form-control:focus {
-        border-color: #6366f1;
+        border-color: var(--spice-primary);
         box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
         outline: none;
     }
 
     /* Logo Upload Area */
     .logo-upload-box {
-        border: 2px dashed #cbd5e1;
+        border: 2px dashed var(--spice-border);
         border-radius: 8px;
         padding: 20px;
         text-align: center;
         cursor: pointer;
-        background: #f8fafc;
+        background: var(--spice-page);
         transition: 0.3s;
         position: relative;
         min-height: 160px;
@@ -69,8 +69,8 @@
         align-items: center;
     }
     .logo-upload-box:hover {
-        border-color: #6366f1;
-        background: #fff;
+        border-color: var(--spice-primary);
+        background: var(--spice-surface);
     }
     .preview-img {
         max-width: 100%;
@@ -80,25 +80,25 @@
     }
     .upload-placeholder i {
         font-size: 28px;
-        color: #94a3b8;
+        color: var(--spice-muted);
         margin-bottom: 8px;
     }
     .upload-placeholder p {
         font-size: 12px;
-        color: #64748b;
+        color: var(--spice-muted);
         margin: 0;
     }
 
     /* Switch & Button */
     .switch { position: relative; display: inline-block; width: 42px; height: 24px; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 34px; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--spice-border); transition: .4s; border-radius: 34px; }
     .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
     input:checked + .slider { background-color: #10b981; }
     input:checked + .slider:before { transform: translateX(18px); }
 
     .btn-save {
-        background-color: #1e293b;
+        background-color: var(--spice-footer);
         color: #fff;
         font-weight: 600;
         border: none;
@@ -107,16 +107,16 @@
         width: 100%;
         transition: 0.3s;
     }
-    .btn-save:hover { background-color: #0f172a; }
+    .btn-save:hover { background-color: var(--spice-footer); }
     
     .status-box {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background: #f8fafc;
+        background: var(--spice-page);
         padding: 12px 15px;
         border-radius: 8px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
     }
 </style>
 @endsection

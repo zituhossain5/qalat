@@ -7,26 +7,26 @@
 
 <style>
     /* Global Styles */
-    body { background-color: #f8fafc; }
+    body { background-color: var(--spice-page); }
     
     /* Card Styles */
     .card {
         border: none;
         border-radius: 12px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-        background: #ffffff;
+        background: var(--spice-surface);
         margin-bottom: 24px;
         transition: all 0.3s ease;
     }
     .card-header {
-        background: #fff;
-        border-bottom: 1px solid #f1f5f9;
+        background: var(--spice-surface);
+        border-bottom: 1px solid var(--spice-section);
         padding: 15px 20px;
     }
     .card-title {
         font-size: 15px;
         font-weight: 700;
-        color: #1e293b;
+        color: var(--spice-text);
         margin: 0;
         text-transform: uppercase;
         letter-spacing: 0.5px;
@@ -36,7 +36,7 @@
     .form-label {
         font-size: 13px;
         font-weight: 700;
-        color: #475569;
+        color: var(--spice-muted);
         text-transform: uppercase;
         letter-spacing: 0.5px;
         margin-bottom: 8px;
@@ -44,18 +44,18 @@
     }
 
     .form-control {
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         border-radius: 8px;
         padding: 12px 16px;
         font-size: 15px;
-        color: #1e293b;
-        background-color: #f8fafc;
+        color: var(--spice-text);
+        background-color: var(--spice-page);
         transition: all 0.2s;
     }
 
     .form-control:focus {
-        background-color: #ffffff;
-        border-color: #6366f1;
+        background-color: var(--spice-surface);
+        border-color: var(--spice-primary);
         box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
     }
 
@@ -64,7 +64,7 @@
         padding: 20px;
         text-align: center;
         border-radius: 12px;
-        background: #fff;
+        background: var(--spice-surface);
     }
     
     .logo-preview-box {
@@ -72,8 +72,8 @@
         height: 160px;
         border-radius: 12px;
         object-fit: contain;
-        background: #f8fafc;
-        border: 2px dashed #cbd5e1;
+        background: var(--spice-page);
+        border: 2px dashed var(--spice-border);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -83,8 +83,8 @@
         overflow: hidden;
     }
     .logo-preview-box:hover {
-        border-color: #6366f1;
-        background: #f1f5f9;
+        border-color: var(--spice-primary);
+        background: var(--spice-section);
     }
     .logo-preview-box img {
         max-width: 80%;
@@ -97,20 +97,20 @@
         left: 0;
         right: 0;
         font-size: 11px;
-        color: #94a3b8;
+        color: var(--spice-muted);
         z-index: 1;
     }
 
     /* Action Toolbar */
     .action-toolbar {
-        background: #f8fafc;
+        background: var(--spice-page);
         border-radius: 8px;
         padding: 15px 20px;
         margin-top: 25px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
     }
 
     /* Modern Switch */
@@ -118,7 +118,7 @@
     .toggle-label {
         width: 44px;
         height: 24px;
-        background: #cbd5e1;
+        background: var(--spice-border);
         border-radius: 50px;
         position: relative;
         cursor: pointer;
@@ -128,7 +128,7 @@
         content: "";
         width: 18px;
         height: 18px;
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 50%;
         position: absolute;
         top: 3px;
@@ -141,7 +141,7 @@
 
     /* Submit Button */
     .btn-update {
-        background: #1e293b;
+        background: var(--spice-footer);
         color: #fff;
         border: none;
         padding: 10px 25px;
@@ -154,7 +154,7 @@
         gap: 8px;
     }
     .btn-update:hover {
-        background: #0f172a;
+        background: var(--spice-footer);
         transform: translateY(-1px);
         box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
     }

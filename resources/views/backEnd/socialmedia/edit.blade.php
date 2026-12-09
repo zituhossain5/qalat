@@ -5,10 +5,10 @@
 <style>
     /* 1. PROFESSIONAL CARD CONTAINER */
     .studio-card {
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 15px;
         box-shadow: 0 5px 25px rgba(0,0,0,0.05);
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         overflow: hidden;
     }
 
@@ -16,34 +16,34 @@
     .form-label-custom {
         font-size: 13px;
         font-weight: 700;
-        color: #475569;
+        color: var(--spice-muted);
         margin-bottom: 8px;
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
 
     .input-clean {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: var(--spice-page);
+        border: 1px solid var(--spice-border);
         padding: 12px 15px;
         border-radius: 10px;
         font-size: 14px;
-        color: #334155;
+        color: var(--spice-text);
         transition: all 0.2s ease-in-out;
     }
 
     .input-clean:focus {
-        background: #fff;
+        background: var(--spice-surface);
         border-color: #2563eb;
         box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
         outline: none;
     }
 
     .input-group-text {
-        background-color: #f1f5f9;
-        border: 1px solid #e2e8f0;
+        background-color: var(--spice-section);
+        border: 1px solid var(--spice-border);
         border-radius: 10px 0 0 10px;
-        color: #64748b;
+        color: var(--spice-muted);
         min-width: 45px;
         justify-content: center;
     }
@@ -54,8 +54,8 @@
 
     /* 3. STATUS TOGGLE BOX */
     .status-toggle-box {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: var(--spice-page);
+        border: 1px solid var(--spice-border);
         border-radius: 12px;
         padding: 18px;
         display: flex;
@@ -63,8 +63,8 @@
         align-items: center;
     }
 
-    .status-text h6 { font-size: 14px; font-weight: 700; color: #1e293b; margin: 0; }
-    .status-text small { font-size: 12px; color: #64748b; }
+    .status-text h6 { font-size: 14px; font-weight: 700; color: var(--spice-text); margin: 0; }
+    .status-text small { font-size: 12px; color: var(--spice-muted); }
 
     /* 4. COLOR PICKER */
     .color-input-wrapper {

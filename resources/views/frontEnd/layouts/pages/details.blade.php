@@ -98,14 +98,14 @@
 <style>
 /* BilaiGhor Product Details Start */
 :root {
-    --bilai-primary:   #F28C00;
+    --bilai-primary:   var(--spice-primary);
     --bilai-brown:     #3A1F0F;
-    --bilai-page-bg:   #FDFCF8;
-    --bilai-cream:     #FFF8EC;
-    --bilai-border:    #E8CDA5;
-    --bilai-text:      #4F4F4F;
-    --bilai-heading:   #2A1505;
-    --bilai-muted:     #4F4F4F;
+    --bilai-page-bg:   var(--spice-page);
+    --bilai-cream:     var(--spice-section);
+    --bilai-border:    var(--spice-border);
+    --bilai-text:      var(--spice-muted);
+    --bilai-heading:   var(--spice-text);
+    --bilai-muted:     var(--spice-muted);
     --bilai-radius-md: 8px;
     --bilai-radius-lg: 14px;
 }
@@ -142,7 +142,7 @@ body.gotop {
 }
 .bpd-breadcrumb a:hover,
 .bpd-breadcrumb .bpd-bc-current {
-    color: #e8861a;
+    color: var(--spice-primary);
 }
 .bpd-breadcrumb .bpd-bc-sep {
     display: inline-flex;
@@ -273,7 +273,7 @@ body.gotop {
     border-left: 1.5px solid var(--bilai-border);
     border-right: 1.5px solid var(--bilai-border);
     text-align: center; font-size: 15px; font-weight: 600;
-    color: var(--bilai-text); outline: none; background: #fff;
+    color: var(--bilai-text); outline: none; background: var(--spice-surface);
     -moz-appearance: textfield;
 }
 .bpd-qty-input::-webkit-inner-spin-button,
@@ -390,7 +390,7 @@ input.bpd-btn { cursor: pointer; }
 .bpd-rating-bars { text-align: left; margin-bottom: 20px; }
 .bpd-bar-row { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; font-size: 12px; }
 .bpd-bar-lbl { width: 26px; color: var(--bilai-text); font-weight: 600; text-align: right; flex-shrink: 0; }
-.bpd-bar-track { flex: 1; height: 7px; background: #E8CDA5; border-radius: 4px; overflow: hidden; }
+.bpd-bar-track { flex: 1; height: 7px; background: var(--spice-border); border-radius: 4px; overflow: hidden; }
 .bpd-bar-fill { height: 100%; background: var(--bilai-primary); border-radius: 4px; }
 .bpd-bar-pct { width: 30px; color: var(--bilai-muted); font-size: 11px; text-align: right; }
 
@@ -404,7 +404,7 @@ input.bpd-btn { cursor: pointer; }
 
 .bpd-review-list { }
 .bpd-rcard {
-    background: #fff; border: 1px solid var(--bilai-border);
+    background: var(--spice-surface); border: 1px solid var(--bilai-border);
     border-radius: var(--bilai-radius-md); padding: 16px 18px; margin-bottom: 14px;
 }
 .bpd-rcard-hdr { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
@@ -438,7 +438,7 @@ input.bpd-btn { cursor: pointer; }
     display: block; width: 100%; border: 1.5px solid var(--bilai-border);
     border-radius: var(--bilai-radius-md); padding: 10px 14px;
     font-size: 14px; color: var(--bilai-text); resize: vertical;
-    font-family: inherit; outline: none; background: #fff;
+    font-family: inherit; outline: none; background: var(--spice-surface);
 }
 .bpd-rform-textarea:focus { border-color: var(--bilai-primary); }
 .bpd-rform-actions { display: flex; gap: 10px; }
@@ -448,7 +448,7 @@ input.bpd-btn { cursor: pointer; }
     font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit;
 }
 .bpd-rform-cancel {
-    padding: 0 22px; height: 44px; background: #fff; color: var(--bilai-muted);
+    padding: 0 22px; height: 44px; background: var(--spice-surface); color: var(--bilai-muted);
     border: 1.5px solid var(--bilai-border); border-radius: var(--bilai-radius-md);
     font-size: 14px; cursor: pointer; font-family: inherit;
 }
@@ -464,7 +464,7 @@ input.bpd-btn { cursor: pointer; }
 /* BilaiGhor Review Photo Upload Start */
 .bilai-photo-upload-box {
     border: 2px dashed var(--bilai-border); border-radius: var(--bilai-radius-md);
-    background: #fff; padding: 28px 20px; text-align: center; cursor: pointer;
+    background: var(--spice-surface); padding: 28px 20px; text-align: center; cursor: pointer;
     transition: border-color 0.15s; position: relative;
 }
 .bilai-photo-upload-box:hover, .bilai-photo-upload-box.drag-over { border-color: var(--bilai-primary); }
@@ -490,7 +490,7 @@ input.bpd-btn { cursor: pointer; }
 .bpd-view-all {
     color: var(--bilai-text); font-size: 13px; font-weight: 500;
     text-decoration: none; border: 1.5px solid var(--bilai-border);
-    padding: 7px 18px; border-radius: 20px; background: #fff;
+    padding: 7px 18px; border-radius: 20px; background: var(--spice-surface);
     white-space: nowrap; flex-shrink: 0; margin-top: 4px; transition: all 0.15s;
 }
 .bpd-view-all:hover { border-color: var(--bilai-primary); color: var(--bilai-primary); }
@@ -544,7 +544,7 @@ input.bpd-btn { cursor: pointer; }
     border-left: 1.5px solid var(--bilai-border) !important;
     border-right: 1.5px solid var(--bilai-border) !important;
     text-align: center; font-size: 15px; font-weight: 600;
-    color: var(--bilai-text); outline: none; background: #fff;
+    color: var(--bilai-text); outline: none; background: var(--spice-surface);
     -moz-appearance: textfield; flex-shrink: 0;
 }
 .bpd-qty-control.quantity input[name="qty"]::-webkit-inner-spin-button,

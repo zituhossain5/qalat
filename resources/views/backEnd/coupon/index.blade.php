@@ -8,37 +8,37 @@
         border: none;
         border-radius: 12px;
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
-        background: #fff;
+        background: var(--spice-surface);
     }
     
     /* --- Table Styles --- */
     .table-modern th {
-        background-color: #fff;
-        color: #64748b;
+        background-color: var(--spice-surface);
+        color: var(--spice-muted);
         font-size: 0.75rem;
         font-weight: 700;
         text-transform: uppercase;
         padding: 1rem;
-        border-bottom: 2px solid #f1f5f9;
+        border-bottom: 2px solid var(--spice-section);
         white-space: nowrap;
     }
     .table-modern td {
         padding: 1rem;
         vertical-align: middle;
         font-size: 0.875rem;
-        color: #334155;
-        border-bottom: 1px solid #f1f5f9;
+        color: var(--spice-text);
+        border-bottom: 1px solid var(--spice-section);
     }
     .table-modern tr:last-child td { border-bottom: none; }
-    .table-modern tr:hover td { background-color: #f8fafc; }
+    .table-modern tr:hover td { background-color: var(--spice-page); }
 
     /* --- Coupon Code Badge --- */
     .coupon-badge {
         font-family: 'Courier New', Courier, monospace;
         font-weight: 700;
-        color: #4f46e5;
-        background: #eef2ff;
-        border: 1px dashed #6366f1;
+        color: var(--spice-hover);
+        background: var(--spice-selected);
+        border: 1px dashed var(--spice-primary);
         padding: 6px 12px;
         border-radius: 6px;
         letter-spacing: 1px;
@@ -50,7 +50,7 @@
         display: inline-flex; align-items: center; gap: 5px;
     }
     .badge-active { background: #dcfce7; color: #166534; }
-    .badge-inactive { background: #f1f5f9; color: #64748b; }
+    .badge-inactive { background: var(--spice-section); color: var(--spice-muted); }
     .badge-expired { background: #fee2e2; color: #991b1b; }
     
     .type-icon {
@@ -68,7 +68,7 @@
         border-radius: 8px; transition: all 0.2s; border: none;
     }
     .btn-icon:hover { transform: translateY(-2px); }
-    .btn-edit { background: #e0e7ff; color: #4338ca; }
+    .btn-edit { background: var(--spice-selected); color: var(--spice-hover); }
     .btn-delete { background: #fee2e2; color: #991b1b; }
 </style>
 @endsection

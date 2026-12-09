@@ -25,21 +25,21 @@ $customerInitial = strtoupper(substr($customer->name ?? 'U', 0, 1));
 /* BilaiGhor Customer Dashboard Figma Fix Start */
 
 :root {
-    --bilai-dash-primary:      var(--bilai-primary,      #e8861a);
-    --bilai-dash-primary-dark: var(--bilai-primary-dark, #c96f00);
+    --bilai-dash-primary:      var(--bilai-primary,      var(--spice-primary));
+    --bilai-dash-primary-dark: var(--bilai-primary-dark, var(--spice-hover));
     --bilai-dash-brown:        var(--bilai-brown,        #3a1f0f);
-    --bilai-dash-cream:        #FFF8EC;
-    --bilai-dash-card:         #FFFDF8;
-    --bilai-dash-border:       #E8CDA5;
-    --bilai-dash-text:         #2B1A10;
-    --bilai-dash-muted:        #77706A;
+    --bilai-dash-cream:        var(--spice-section);
+    --bilai-dash-card:         var(--spice-surface);
+    --bilai-dash-border:       var(--spice-border);
+    --bilai-dash-text:         var(--spice-text);
+    --bilai-dash-muted:        var(--spice-muted);
     --bilai-dash-radius:       12px;
     --bilai-dash-radius-sm:    8px;
 }
 
 /* â”€â”€ Page background â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .bilai-dash-page {
-    background: #f5f5f0;
+    background: var(--spice-section);
     min-height: 72vh;
     padding: 20px 0 52px;
 }
@@ -71,7 +71,7 @@ $customerInitial = strtoupper(substr($customer->name ?? 'U', 0, 1));
 
 /* â”€â”€ Sidebar card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .bilai-dash-sidebar-card {
-    background: #fff;
+    background: var(--spice-surface);
     border: 1px solid var(--bilai-dash-border);
     border-radius: var(--bilai-dash-radius);
     overflow: hidden;
@@ -225,7 +225,7 @@ $customerInitial = strtoupper(substr($customer->name ?? 'U', 0, 1));
 
 /* â”€â”€ Main content card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .bilai-dash-main-card {
-    background: #fff;
+    background: var(--spice-surface);
     border: 1px solid var(--bilai-dash-border);
     border-radius: var(--bilai-dash-radius);
     padding: 22px 22px 24px;

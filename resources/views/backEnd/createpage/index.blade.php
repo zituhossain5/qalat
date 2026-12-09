@@ -9,9 +9,9 @@
 <style>
     /* শুধু এই পেজ */
     .cp-manage {
-        --cp-border: #e5e7eb;
-        --cp-bg: #f8fafc;
-        --cp-text: #111827;
+        --cp-border: var(--spice-border);
+        --cp-bg: var(--spice-page);
+        --cp-text: var(--spice-text);
         --cp-muted: #6b7280;
         --cp-accent: #2563eb;
         font-size: 14px;
@@ -64,7 +64,7 @@
     }
 
     .cp-manage .cp-card {
-        background: #fff;
+        background: var(--spice-surface);
         border: 1px solid var(--cp-border);
         border-radius: 12px;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -82,7 +82,7 @@
         color: var(--cp-muted);
         border-bottom: 1px solid var(--cp-border);
         padding: 12px 10px;
-        background: #fff;
+        background: var(--spice-surface);
         white-space: nowrap;
     }
     .cp-manage #datatable-buttons tbody td {
@@ -182,7 +182,7 @@
         font-size: 13px;
     }
     .cp-manage .dataTables_wrapper .dt-buttons .btn-light {
-        background: #fff;
+        background: var(--spice-surface);
         border: 1px solid var(--cp-border);
         color: #374151;
         font-size: 12px;

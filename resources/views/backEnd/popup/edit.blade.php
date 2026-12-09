@@ -6,7 +6,7 @@
 {{-- Custom CSS for Edit Page --}}
 <style>
     .edit-card {
-        background: #fff;
+        background: var(--spice-surface);
         border: none;
         border-radius: 12px;
         box-shadow: 0 4px 20px rgba(0,0,0,0.03);
@@ -14,18 +14,18 @@
     .form-label {
         font-weight: 600;
         font-size: 13px;
-        color: #64748b;
+        color: var(--spice-muted);
         margin-bottom: 6px;
     }
     .form-control {
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         border-radius: 8px;
         padding: 10px 15px;
         font-size: 14px;
         transition: all 0.2s;
     }
     .form-control:focus {
-        border-color: #6366f1;
+        border-color: var(--spice-primary);
         box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
     }
     
@@ -35,15 +35,15 @@
         width: 100%;
         overflow: hidden;
         border-radius: 10px;
-        border: 2px dashed #cbd5e1;
-        background: #f8fafc;
+        border: 2px dashed var(--spice-border);
+        background: var(--spice-page);
         text-align: center;
         padding: 10px;
         transition: all 0.3s;
     }
     .image-upload-container:hover {
-        border-color: #6366f1;
-        background: #eef2ff;
+        border-color: var(--spice-primary);
+        background: var(--spice-selected);
     }
     .current-img-preview {
         max-width: 100%;

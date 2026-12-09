@@ -7,7 +7,7 @@
     :root {
         --glass-bg: rgba(255, 255, 255, 0.95);
         --brand-blue: #2563eb;
-        --sidebar-bg: #1e293b;
+        --sidebar-bg: var(--spice-text);
     }
 
     .control-center-wrapper {
@@ -37,7 +37,7 @@
     
     /* সাইডবার সাব-টাইটেল (সাদাটে হালকা রঙ) */
     .sidebar-info-card .text-muted {
-        color: #cbd5e1 !important; 
+        color: var(--spice-on-footer) !important;
     }
 
     .current-item {
@@ -61,7 +61,7 @@
     /* লেবেল (যেমন: Hotline, Mail) - উজ্জ্বল সাদা */
     .current-item span { 
         font-size: 12px; 
-        color: #e2e8f0; 
+        color: var(--spice-on-footer);
         display: block; 
         font-weight: 500;
         text-transform: uppercase;
@@ -83,14 +83,14 @@
     }
     
     .sidebar-info-card .small {
-        color: #f8fafc !important;
+        color: var(--spice-on-footer) !important;
     }
 
     /* 2. RIGHT FORM CANVAS */
     .form-canvas {
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 20px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
         padding: 40px;
     }
@@ -103,13 +103,13 @@
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 1.5px;
-        color: #94a3b8;
+        color: var(--spice-muted);
     }
     .section-divider::after {
         content: "";
         flex: 1;
         height: 1px;
-        background: #f1f5f9;
+        background: var(--spice-section);
         margin-left: 15px;
     }
 
@@ -122,28 +122,28 @@
         position: absolute;
         left: 18px;
         top: 42px;
-        color: #94a3b8;
+        color: var(--spice-muted);
         transition: color 0.3s;
     }
     .elite-label {
         font-size: 13px;
         font-weight: 700;
-        color: #334155;
+        color: var(--spice-text);
         margin-bottom: 10px;
         display: block;
     }
     .elite-input {
         width: 100%;
-        background: #f8fafc;
-        border: 2px solid #f1f5f9;
+        background: var(--spice-page);
+        border: 2px solid var(--spice-section);
         border-radius: 12px;
         padding: 12px 15px 12px 48px;
         font-size: 14px;
-        color: #1e293b;
+        color: var(--spice-text);
         transition: all 0.3s ease;
     }
     .elite-input:focus {
-        background: #fff;
+        background: var(--spice-surface);
         border-color: var(--brand-blue);
         box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
         outline: none;

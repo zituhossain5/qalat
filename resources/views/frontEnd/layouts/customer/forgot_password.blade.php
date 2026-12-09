@@ -5,16 +5,16 @@
 <style>
 /* BilaiGhor Forgot Password Start */
 :root {
-    --bilai-auth-primary:      var(--bilai-primary, #F28C00);
-    --bilai-auth-primary-dark: var(--bilai-primary-dark, #c96f00);
-    --bilai-auth-card-bg:      #FFFDF8;
-    --bilai-auth-border:       var(--bilai-border, #E8CDA5);
-    --bilai-auth-text:         var(--bilai-text, #2B1A10);
-    --bilai-auth-muted:        var(--bilai-muted, #77706A);
+    --bilai-auth-primary:      var(--bilai-primary, var(--spice-primary));
+    --bilai-auth-primary-dark: var(--bilai-primary-dark, var(--spice-hover));
+    --bilai-auth-card-bg:      var(--spice-surface);
+    --bilai-auth-border:       var(--bilai-border, var(--spice-border));
+    --bilai-auth-text:         var(--bilai-text, var(--spice-text));
+    --bilai-auth-muted:        var(--bilai-muted, var(--spice-muted));
 }
 
 .bilai-auth-page {
-    background: #fdfaf3;
+    background: var(--spice-surface);
     min-height: 62vh;
     display: flex; align-items: center; justify-content: center;
     padding: 60px 16px 80px;
@@ -41,7 +41,7 @@
 .bilai-auth-field input {
     width: 100%; height: 46px;
     border: 1px solid var(--bilai-auth-border); border-radius: 8px;
-    padding: 10px 15px; font-size: 14px; background: #fff;
+    padding: 10px 15px; font-size: 14px; background: var(--spice-surface);
     color: var(--bilai-auth-text);
 }
 .bilai-auth-field input::placeholder { color: #b6ab9c; }

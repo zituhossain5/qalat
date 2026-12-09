@@ -10,17 +10,17 @@
 
 <style>
     .support-ticket-page {
-        --st-brown: #2a1505;
+        --st-brown: var(--spice-text);
         --st-brown-heading: #503311;
-        --st-orange: #e8861a;
-        --st-cream: #fbf5e6;
-        --st-surface: #fdfcf8;
+        --st-orange: var(--spice-primary);
+        --st-cream: var(--spice-page);
+        --st-surface: var(--spice-page);
         --st-pill: #f8eee0;
-        --st-border: #dccab2;
-        --st-border-subtle: #edd9a6;
-        --st-body: #4f4f4f;
+        --st-border: var(--spice-border);
+        --st-border-subtle: var(--spice-border);
+        --st-body: var(--spice-muted);
         --st-muted: #8e6331;
-        --st-on-dark: #f0e6d8;
+        --st-on-dark: var(--spice-section);
         background: var(--st-surface);
         padding: 100px 20px 120px;
         font-family: "DM Sans", sans-serif;

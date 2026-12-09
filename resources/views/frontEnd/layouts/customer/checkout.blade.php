@@ -8,20 +8,20 @@
 <style>
 /* BilaiGhor Checkout Figma Start */
 :root {
-    --co-primary: var(--bilai-primary, #F28C00);
-    --co-primary-dark: var(--bilai-primary-dark, #c96f00);
+    --co-primary: var(--bilai-primary, var(--spice-primary));
+    --co-primary-dark: var(--bilai-primary-dark, var(--spice-hover));
     --co-brown:   var(--bilai-brown,  #3A1F0F);
-    --co-cream:   var(--bilai-cream,  #FFF8EC);
-    --co-card:    #FFFDF8;
-    --co-border:  var(--bilai-border, #E8CDA5);
-    --co-text:    var(--bilai-text,   #2B1A10);
-    --co-muted:   var(--bilai-muted,  #77706A);
+    --co-cream:   var(--bilai-cream,  var(--spice-section));
+    --co-card:    var(--spice-surface);
+    --co-border:  var(--bilai-border, var(--spice-border));
+    --co-text:    var(--bilai-text,   var(--spice-text));
+    --co-muted:   var(--bilai-muted,  var(--spice-muted));
     --co-radius:  var(--bilai-radius-lg, 16px);
     --co-radius-sm: var(--bilai-radius-md, 10px);
 }
 
 .checkout-section {
-    background: #f5f5f0;
+    background: var(--spice-section);
     padding: 22px 0 56px;
     font-family: inherit;
     color: var(--co-text);
@@ -79,7 +79,7 @@
     font-size: 14px;
     color: var(--co-text);
     transition: all 0.18s;
-    background-color: #fff;
+    background-color: var(--spice-surface);
 }
 .form-control-custom::placeholder { color: #b6ab9c; }
 .form-control-custom:focus {
@@ -103,7 +103,7 @@ textarea.form-control-custom { height: auto; padding: 12px 14px; line-height: 1.
     cursor: pointer;
     transition: all 0.18s ease;
     margin-bottom: 12px;
-    background: #fff;
+    background: var(--spice-surface);
     position: relative;
 }
 .payment-option-label:hover { border-color: var(--co-primary); }
@@ -139,12 +139,12 @@ textarea.form-control-custom { height: auto; padding: 12px 14px; line-height: 1.
 .cart-items-scroll::-webkit-scrollbar-thumb { background: var(--co-border); border-radius: 5px; }
 .checkout-item {
     display: flex; gap: 13px; padding: 14px 0;
-    border-bottom: 1px solid #f0e8d8; position: relative; align-items: flex-start;
+    border-bottom: 1px solid var(--spice-section); position: relative; align-items: flex-start;
 }
 .checkout-item:last-child { border-bottom: none; }
 .checkout-pro-img {
     width: 58px; height: 58px; border-radius: 8px;
-    border: 1px solid var(--co-border); object-fit: cover; background: #fff;
+    border: 1px solid var(--co-border); object-fit: cover; background: var(--spice-surface);
 }
 .checkout-pro-info h6 { font-size: 13.5px; font-weight: 600; color: var(--co-text); margin: 0 0 4px; line-height: 1.4; }
 .checkout-pro-info .meta { font-size: 11.5px; color: var(--co-muted); }
@@ -155,7 +155,7 @@ textarea.form-control-custom { height: auto; padding: 12px 14px; line-height: 1.
 .remove-item-btn:hover { color: #b52b27; }
 
 /* Qty box */
-.qty-box { display: flex; align-items: center; background: #fff; border: 1px solid var(--co-border); border-radius: 6px; padding: 2px; margin-top: 8px; width: fit-content; }
+.qty-box { display: flex; align-items: center; background: var(--spice-surface); border: 1px solid var(--co-border); border-radius: 6px; padding: 2px; margin-top: 8px; width: fit-content; }
 .qty-btn { width: 26px; height: 26px; border: none; background: transparent; border-radius: 4px; color: var(--co-primary); font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .qty-btn:hover { background: var(--co-cream); }
 .qty-val { width: 30px; text-align: center; font-size: 13px; font-weight: 600; }
@@ -170,7 +170,7 @@ textarea.form-control-custom { height: auto; padding: 12px 14px; line-height: 1.
 .coupon-group-modern {
     display: flex; width: 100%; height: 46px;
     border: 1px solid var(--co-border); border-radius: var(--co-radius-sm);
-    overflow: hidden; background: #fff;
+    overflow: hidden; background: var(--spice-surface);
 }
 .coupon-group-modern:focus-within { border-color: var(--co-primary); box-shadow: 0 0 0 3px rgba(242,140,0,0.08); }
 .coupon-input-modern { flex-grow: 1; border: none; padding: 0 14px; font-size: 14px; color: var(--co-text); outline: none; background: transparent; }
@@ -185,7 +185,7 @@ textarea.form-control-custom { height: auto; padding: 12px 14px; line-height: 1.
 .bilai-co-earn {
     display: flex; align-items: flex-start; gap: 12px;
     margin: 16px 22px 20px;
-    background: #fff; border: 1px solid var(--co-border);
+    background: var(--spice-surface); border: 1px solid var(--co-border);
     border-radius: var(--co-radius-sm); padding: 14px;
 }
 .bilai-co-earn-ic {
@@ -212,7 +212,7 @@ textarea.form-control-custom { height: auto; padding: 12px 14px; line-height: 1.
 .bilai-co-toggle { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
 .bilai-co-toggle input { opacity: 0; width: 0; height: 0; }
 .bilai-co-toggle .track { position: absolute; inset: 0; background: #e3d8c4; border-radius: 100px; transition: 0.2s; cursor: not-allowed; }
-.bilai-co-toggle .track::before { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+.bilai-co-toggle .track::before { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: var(--spice-surface); border-radius: 50%; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
 .bilai-co-toggle input:checked + .track { background: var(--co-primary); }
 .bilai-co-toggle input:checked + .track::before { transform: translateX(20px); }
 
@@ -238,7 +238,7 @@ textarea.form-control-custom { height: auto; padding: 12px 14px; line-height: 1.
 .btn-place-order:hover { background: var(--co-primary-dark); }
 
 /* ── Manual payment fields ── */
-#manual-payment-fields { background: #fff; border: 1px solid var(--co-border) !important; border-radius: var(--co-radius-sm); }
+#manual-payment-fields { background: var(--spice-surface); border: 1px solid var(--co-border) !important; border-radius: var(--co-radius-sm); }
 
 /* ── Responsive ── */
 @media (max-width: 991px) {
@@ -272,17 +272,17 @@ textarea.form-control-custom { height: auto; padding: 12px 14px; line-height: 1.
 
 /* BilaiGhor Checkout Figma Refresh Start */
 .checkout-section {
-    --co-page: #FDFCF8;
-    --co-card: #FBF5E6;
-    --co-card-soft: #FDFCF8;
-    --co-selected: #EDD9A6;
-    --co-border: #DCCAB2;
-    --co-text: #4F4F4F;
+    --co-page: var(--spice-page);
+    --co-card: var(--spice-page);
+    --co-card-soft: var(--spice-page);
+    --co-selected: var(--spice-border);
+    --co-border: var(--spice-border);
+    --co-text: var(--spice-muted);
     --co-heading: #503311;
-    --co-strong: #3C2A1E;
-    --co-primary: #E8861A;
-    --co-brown: #2A1505;
-    --co-disabled: #DCCAB2;
+    --co-strong: var(--spice-text);
+    --co-primary: var(--spice-primary);
+    --co-brown: var(--spice-text);
+    --co-disabled: var(--spice-border);
     background: var(--co-page);
     padding: 24px 0 72px;
     color: var(--co-text);
@@ -474,7 +474,7 @@ textarea.form-control-custom { height: auto; padding: 12px 14px; line-height: 1.
     overflow: hidden;
     border: 1px solid var(--co-border) !important;
     border-radius: 12px !important;
-    background: #fff;
+    background: var(--spice-surface);
     box-shadow: 0 14px 34px rgba(58, 31, 15, 0.14);
 }
 .checkout-location-fields .select2-dropdown--below {
@@ -634,7 +634,7 @@ textarea.form-control-custom {
 }
 
 #manual-payment-fields {
-    background: #FFFDF8 !important;
+    background: var(--spice-surface) !important;
     border-color: var(--co-border) !important;
 }
 
@@ -657,7 +657,7 @@ textarea.form-control-custom {
     height: 48px;
     border-radius: 10px;
     object-fit: contain;
-    background: #FFFDF8;
+    background: var(--spice-surface);
 }
 
 .checkout-pro-info h6 {
@@ -751,7 +751,7 @@ textarea.form-control-custom {
     min-width: 225px;
     background: var(--co-brown);
     border: 0;
-    color: #F0E6D8;
+    color: var(--spice-section);
     border-radius: 30px;
     padding: 10px 20px;
     font-size: 20px;
@@ -988,7 +988,7 @@ textarea.form-control-custom {
 .bilai-addr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 
 /* Address card */
-.bilai-addr-card { background: #FFFDF8; border: 1px solid var(--co-border); border-radius: 10px; overflow: hidden; }
+.bilai-addr-card { background: var(--spice-surface); border: 1px solid var(--co-border); border-radius: 10px; overflow: hidden; }
 .bilai-addr-card-head {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 14px 18px; border-bottom: 1px solid var(--co-border);
@@ -1021,7 +1021,7 @@ textarea.form-control-custom {
 .bilai-addr-add {
     margin-top: 24px; display: flex; align-items: center; justify-content: center; gap: 8px;
     width: 100%; padding: 44px 16px;
-    background: #FFFDF8; border: 1px solid var(--co-border); border-radius: 10px;
+    background: var(--spice-surface); border: 1px solid var(--co-border); border-radius: 10px;
     color: var(--co-text); font-size: 14.5px; font-weight: 600;
     text-decoration: none; cursor: pointer; transition: 0.15s;
 }
@@ -1030,7 +1030,7 @@ textarea.form-control-custom {
 
 /* Guest dialog */
 .bilai-addr-guest {
-    position: relative; background: #FFFDF8;
+    position: relative; background: var(--spice-surface);
     width: 100%; max-width: 420px; margin-top: 60px;
     border-radius: 12px; padding: 38px 28px 34px; text-align: center;
 }
@@ -1664,7 +1664,7 @@ textarea.form-control-custom {
         <div class="modal fade" id="checkoutOtpModal" tabindex="-1" aria-labelledby="checkoutOtpModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content border-0 shadow-lg overflow-hidden">
-                    <div class="modal-header text-white" style="background: linear-gradient(135deg,#F28C00,#c96f00);">
+                    <div class="modal-header" style="background: var(--spice-primary); color: var(--spice-on-primary);">
                         <h5 class="modal-title d-flex align-items-center gap-2 mb-0" id="checkoutOtpModalLabel">
                             <i class="fa fa-mobile"></i> OTP Verification
                         </h5>

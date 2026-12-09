@@ -8,10 +8,10 @@
     .sms-pro {
         --sms-bg: #f4f6f9;
         --sms-surface: #ffffff;
-        --sms-border: #e2e8f0;
-        --sms-border-strong: #cbd5e1;
-        --sms-text: #0f172a;
-        --sms-muted: #64748b;
+        --sms-border: var(--spice-border);
+        --sms-border-strong: var(--spice-border);
+        --sms-text: var(--spice-text);
+        --sms-muted: var(--spice-muted);
         --sms-accent: #2563eb;
         --sms-accent-hover: #1d4ed8;
         --sms-accent-soft: rgba(37, 99, 235, 0.08);
@@ -81,7 +81,7 @@
         border: 1px solid var(--sms-border);
         padding: 2px 7px;
         border-radius: 6px;
-        color: #334155;
+        color: var(--spice-text);
     }
 
     /* Balance */
@@ -165,7 +165,7 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        background: linear-gradient(to bottom, #fafbfc 0%, #f8fafc 100%);
+        background: linear-gradient(to bottom, #fafbfc 0%, var(--spice-page) 100%);
     }
     .sms-pro-card__head i {
         color: var(--sms-accent);
@@ -195,7 +195,7 @@
         display: block;
         font-size: 13px;
         font-weight: 600;
-        color: #334155;
+        color: var(--spice-text);
         margin-bottom: 6px;
     }
     .sms-pro-hint {
@@ -215,7 +215,7 @@
         transition: border-color 0.15s, box-shadow 0.15s;
     }
     .sms-pro-inp:hover {
-        border-color: #94a3b8;
+        border-color: var(--spice-muted);
     }
     .sms-pro-inp:focus {
         outline: none;
@@ -241,11 +241,11 @@
     .sms-pro-btn--secondary {
         background: var(--sms-surface);
         border-color: var(--sms-border-strong);
-        color: #334155;
+        color: var(--spice-text);
     }
     .sms-pro-btn--secondary:hover {
-        background: #f8fafc;
-        border-color: #94a3b8;
+        background: var(--spice-page);
+        border-color: var(--spice-muted);
     }
     .sms-pro-btn--primary {
         background: var(--sms-accent);
@@ -294,7 +294,7 @@
         transition: border-color 0.15s, background 0.15s;
     }
     .sms-pro-toggle:hover {
-        border-color: #cbd5e1;
+        border-color: var(--spice-on-footer);
     }
     .sms-pro-toggle.on {
         background: var(--sms-success-soft);
@@ -322,8 +322,8 @@
         letter-spacing: 0.04em;
         padding: 3px 8px;
         border-radius: 6px;
-        background: #e2e8f0;
-        color: #475569;
+        background: var(--spice-border);
+        color: var(--spice-muted);
     }
     .sms-pro-toggle.on .sms-pro-badge {
         background: #d1fae5;
@@ -343,7 +343,7 @@
         position: absolute;
         inset: 0;
         border-radius: 26px;
-        background: #cbd5e1;
+        background: var(--spice-border);
         transition: background 0.2s ease;
     }
     .sms-tog span::before {
@@ -353,7 +353,7 @@
         height: 22px;
         left: 2px;
         top: 2px;
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 50%;
         transition: transform 0.2s ease;
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
@@ -386,14 +386,14 @@
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 12px;
         line-height: 1.65;
-        background: #0f172a;
-        color: #e2e8f0;
+        background: var(--spice-footer);
+        color: var(--spice-on-footer);
         border-radius: var(--sms-radius-sm);
         padding: 16px;
         overflow-x: auto;
         white-space: pre-wrap;
         word-break: break-all;
-        border: 1px solid #1e293b;
+        border: 1px solid var(--spice-text);
     }
     .sms-pro-preview .ck-m {
         font-weight: 700;
@@ -408,7 +408,7 @@
 
     .sms-pro-steps {
         font-size: 14px;
-        color: #334155;
+        color: var(--spice-text);
         line-height: 1.85;
         padding-left: 20px;
         margin: 0;

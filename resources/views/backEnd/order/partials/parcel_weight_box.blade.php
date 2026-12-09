@@ -28,18 +28,18 @@
 @once
 <style>
     .pw-box { margin-top: 4px; }
-    .pw-label { font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 4px; display: block; }
+    .pw-label { font-size: 12.5px; font-weight: 600; color: var(--spice-text); margin-bottom: 4px; display: block; }
     .pw-row { display: flex; gap: 6px; max-width: 260px; }
-    .pw-input { border: 1px solid #94a3b8; }
+    .pw-input { border: 1px solid var(--spice-muted); }
     .pw-input:focus { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, .25); }
     .pw-input.is-bad { border-color: #dc2626; background: #fef2f2; }
     .pw-picks { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
-    .pw-picks button { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; font-size: 12px; padding: 2px 9px; color: #334155; }
-    .pw-picks button:hover { background: #e2e8f0; }
+    .pw-picks button { border: 1px solid var(--spice-border); background: var(--spice-page); border-radius: 6px; font-size: 12px; padding: 2px 9px; color: var(--spice-text); }
+    .pw-picks button:hover { background: var(--spice-border); }
     .pw-msg { font-size: 12px; min-height: 16px; margin-top: 4px; }
     .pw-msg.ok { color: #047857; }
     .pw-msg.bad { color: #b91c1c; }
-    .pw-help { color: #64748b; font-size: 11.5px; }
+    .pw-help { color: var(--spice-muted); font-size: 11.5px; }
 </style>
 @endonce
 <script>

@@ -11,8 +11,8 @@
         overflow: hidden;
     }
     .card-header {
-        background-color: #fff;
-        border-bottom: 1px solid #f1f5f7;
+        background-color: var(--spice-surface);
+        border-bottom: 1px solid var(--spice-section);
         padding: 20px 25px;
     }
 
@@ -22,16 +22,16 @@
         text-transform: uppercase;
         font-size: 11px;
         letter-spacing: 0.5px;
-        color: #8391a2;
-        background: #f9fbfd;
-        border-bottom: 1px solid #eef2f7;
+        color: var(--spice-muted);
+        background: var(--spice-page);
+        border-bottom: 1px solid var(--spice-section);
         padding: 12px 15px;
     }
     .table tbody td {
         vertical-align: middle;
         padding: 15px;
-        border-bottom: 1px solid #f1f5f7;
-        color: #313b5e;
+        border-bottom: 1px solid var(--spice-section);
+        color: var(--spice-text);
     }
     .table-hover tbody tr:hover {
         background-color: #fafbfd;
@@ -49,25 +49,25 @@
         border-radius: 8px;
         object-fit: cover;
         box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        border: 1px solid #f1f5f7;
+        border: 1px solid var(--spice-section);
     }
     .product-info h6 {
         margin: 0;
         font-size: 14px;
         font-weight: 600;
-        color: #343a40;
+        color: var(--spice-text);
     }
     .product-info small {
-        color: #98a6ad;
+        color: var(--spice-muted);
         font-size: 12px;
     }
 
     /* Soft Badges */
-    .badge-soft-primary { background-color: rgba(114, 124, 245, 0.18); color: #727cf5; }
+    .badge-soft-primary { background-color: rgba(114, 124, 245, 0.18); color: var(--spice-primary); }
     .badge-soft-success { background-color: rgba(10, 207, 151, 0.18); color: #0acf97; }
     .badge-soft-warning { background-color: rgba(255, 188, 0, 0.18); color: #ffbc00; }
     .badge-soft-info { background-color: rgba(57, 175, 209, 0.18); color: #39afd1; }
-    .badge-soft-secondary { background-color: rgba(108, 117, 125, 0.18); color: #6c757d; }
+    .badge-soft-secondary { background-color: rgba(108, 117, 125, 0.18); color: var(--spice-muted); }
     .badge-pill { padding: 5px 10px; border-radius: 50rem; font-weight: 500; font-size: 11px; }
 
     /* Action Buttons */
@@ -102,10 +102,10 @@
     .btn-icon {
         width: 30px; height: 30px;
         display: inline-flex; align-items: center; justify-content: center;
-        border-radius: 50%; color: #6c757d; transition: all 0.2s;
+        border-radius: 50%; color: var(--spice-muted); transition: all 0.2s;
         border: 1px solid transparent; background: transparent;
     }
-    .btn-icon:hover { background-color: #eef2f7; color: #727cf5; }
+    .btn-icon:hover { background-color: var(--spice-section); color: var(--spice-primary); }
 
     /* Search Input */
     .form-control-sm { border-radius: 6px; padding: 8px 12px; font-size: 13px; }

@@ -10,12 +10,12 @@
         --glass-white: rgba(255, 255, 255, 0.95);
         --text-dark: #2d3748;
         --text-muted: #718096;
-        --border-color: #e2e8f0;
+        --border-color: var(--spice-border);
     }
 
     .order-restriction-page-wrapper {
         padding-top: 30px;
-        background-color: #f8f9fc;
+        background-color: var(--spice-page);
         min-height: 100vh;
         font-family: 'Inter', sans-serif;
     }
@@ -80,7 +80,7 @@
 
     /* Info Card */
     .info-card {
-        background: #f8f9fc;
+        background: var(--spice-page);
         border-left: 4px solid #f5576c;
         border-radius: 8px;
         padding: 20px;

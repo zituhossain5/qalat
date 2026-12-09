@@ -1,5 +1,5 @@
 <style>
-    body { background: #eef1f8; }
+    body { background: var(--spice-section); }
 
     .product-form-page {
         padding: 4px 0 32px;
@@ -16,7 +16,7 @@
         gap: 14px;
         margin-bottom: 20px;
         padding: 18px 20px;
-        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 55%, #eef2ff 100%);
+        background: linear-gradient(135deg, #ffffff 0%, var(--spice-page) 55%, var(--spice-selected) 100%);
         border-radius: 16px;
         border: 1px solid rgba(148, 163, 184, 0.35);
         box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
@@ -24,13 +24,13 @@
     .product-form-page .pf-page-header h4 {
         margin: 0;
         font-weight: 700;
-        color: #0f172a;
+        color: var(--spice-text);
         font-size: 1.35rem;
         line-height: 1.3;
     }
     .product-form-page .pf-page-header .pf-sub {
         font-size: 13px;
-        color: #64748b;
+        color: var(--spice-muted);
         margin-top: 6px;
         max-width: 560px;
     }
@@ -44,7 +44,7 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        background: linear-gradient(135deg, var(--spice-hover), var(--spice-primary));
         border: none;
         color: #fff !important;
         font-weight: 600;
@@ -66,7 +66,7 @@
         border: 1px solid rgba(148, 163, 184, 0.28);
         border-radius: 14px;
         box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
-        background: #fff;
+        background: var(--spice-surface);
         overflow: hidden;
         margin-bottom: 18px;
     }
@@ -76,12 +76,12 @@
 
     /* Section titles */
     .product-form-page .section-title {
-        background: linear-gradient(90deg, #eef2ff 0%, #f8fafc 100%);
+        background: linear-gradient(90deg, var(--spice-selected) 0%, var(--spice-page) 100%);
         padding: 12px 16px;
         border-radius: 10px;
         font-weight: 700;
-        color: #1e293b;
-        border-left: 4px solid #6366f1;
+        color: var(--spice-text);
+        border-left: 4px solid var(--spice-primary);
         margin-bottom: 20px;
         font-size: 14px;
         display: flex;
@@ -90,7 +90,7 @@
         gap: 8px;
     }
     .product-form-page .section-title i {
-        color: #4f46e5;
+        color: var(--spice-hover);
         font-size: 16px;
     }
 
@@ -98,32 +98,32 @@
     .product-form-page .form-label {
         font-weight: 600;
         font-size: 12px;
-        color: #475569;
+        color: var(--spice-muted);
         margin-bottom: 6px;
         letter-spacing: 0.02em;
     }
     .product-form-page .form-control,
     .product-form-page .form-select {
         border-radius: 10px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         font-size: 13px;
         padding: 10px 12px;
-        background: #f8fafc;
+        background: var(--spice-page);
         transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
     .product-form-page .form-control:focus,
     .product-form-page .form-select:focus {
         border-color: #818cf8;
         box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
-        background: #fff;
+        background: var(--spice-surface);
     }
     .product-form-page .form-control.border-primary {
-        border-color: #6366f1 !important;
+        border-color: var(--spice-primary) !important;
         background: #faf5ff;
     }
     .product-form-page .form-control.font-weight-bold {
         font-weight: 700;
-        color: #0f172a;
+        color: var(--spice-text);
     }
     .product-form-page .form-control.is-invalid {
         border-color: #f87171;
@@ -134,16 +134,16 @@
     }
     .product-form-page small.text-muted {
         font-size: 11px;
-        color: #94a3b8 !important;
+        color: var(--spice-muted) !important;
     }
 
     /* Select2 */
     .product-form-page .select2-container--default .select2-selection--single,
     .product-form-page .select2-container--default .select2-selection--multiple {
         border-radius: 10px !important;
-        border: 1px solid #e2e8f0 !important;
+        border: 1px solid var(--spice-border) !important;
         min-height: 42px;
-        background: #f8fafc !important;
+        background: var(--spice-page) !important;
     }
     .product-form-page .select2-container--default.select2-container--focus .select2-selection--single,
     .product-form-page .select2-container--default.select2-container--focus .select2-selection--multiple {
@@ -154,18 +154,18 @@
     /* Summernote */
     .product-form-page .note-editor.note-frame {
         border-radius: 12px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         overflow: hidden;
         box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
     .product-form-page .note-toolbar {
-        background: #f8fafc;
-        border-bottom: 1px solid #e2e8f0;
+        background: var(--spice-page);
+        border-bottom: 1px solid var(--spice-border);
     }
 
     /* Variant & wholesale rows */
     .product-form-page .variant-card {
-        background: linear-gradient(180deg, #fafbff 0%, #f8fafc 100%);
+        background: linear-gradient(180deg, var(--spice-page) 0%, var(--spice-page) 100%);
         border: 1px dashed #c7d2fe;
         padding: 16px 18px;
         border-radius: 12px;
@@ -183,11 +183,11 @@
     .product-form-page .sizes-wrapper {
         margin-left: 16px;
         padding-left: 12px;
-        border-left: 2px solid #e0e7ff;
+        border-left: 2px solid var(--spice-selected);
     }
     .product-form-page .size-row {
-        background: #fff;
-        border: 1px solid #e2e8f0;
+        background: var(--spice-surface);
+        border: 1px solid var(--spice-border);
         border-radius: 10px;
         padding: 10px;
     }
@@ -209,7 +209,7 @@
         position: absolute;
         cursor: pointer;
         inset: 0;
-        background: #cbd5e1;
+        background: var(--spice-border);
         transition: 0.3s;
         border-radius: 24px;
     }
@@ -220,7 +220,7 @@
         width: 18px;
         left: 3px;
         bottom: 3px;
-        background: #fff;
+        background: var(--spice-surface);
         transition: 0.3s;
         border-radius: 50%;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
@@ -268,15 +268,15 @@
     .product-form-page #wholesale_area .variant-card {
         border-style: solid;
         border-color: #bbf7d0;
-        background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+        background: linear-gradient(180deg, #f0fdf4 0%, var(--spice-page) 100%);
     }
 
     /* Media / gallery */
     .product-form-page .increment-wrapper .image-row {
         padding: 12px;
-        background: #f8fafc;
+        background: var(--spice-page);
         border-radius: 10px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--spice-border);
         margin-bottom: 10px !important;
     }
     .product-form-page .edit-image {
@@ -284,7 +284,7 @@
         height: 72px;
         object-fit: cover;
         border-radius: 10px;
-        border: 2px solid #e2e8f0;
+        border: 2px solid var(--spice-border);
         box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
     }
     .product-form-page .product_img .position-relative img {
@@ -306,7 +306,7 @@
     .product-form-page .form-check-label {
         font-size: 13px;
         font-weight: 500;
-        color: #334155;
+        color: var(--spice-text);
     }
     .product-form-page #yt_preview_c iframe,
     .product-form-page #yt_preview_e iframe,
@@ -326,7 +326,7 @@
         font-size: 11px;
         text-transform: uppercase;
         letter-spacing: 0.03em;
-        color: #64748b;
+        color: var(--spice-muted);
     }
 
     /* Submit */
@@ -364,7 +364,7 @@
     }
     .product-form-page .pf-side-foot {
         padding: 12px 14px 14px;
-        background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+        background: linear-gradient(180deg, var(--spice-page) 0%, #fff 100%);
         border-top: 1px solid #e8ecf4;
     }
     .product-form-page .pf-side-head {
@@ -373,13 +373,13 @@
         gap: 6px;
         font-size: 12px;
         font-weight: 700;
-        color: #334155;
+        color: var(--spice-text);
         margin-bottom: 10px;
         text-transform: uppercase;
         letter-spacing: 0.04em;
     }
     .product-form-page .pf-side-head i {
-        color: #6366f1;
+        color: var(--spice-primary);
         font-size: 14px;
     }
     .product-form-page .pf-sidebar-col .section-title {

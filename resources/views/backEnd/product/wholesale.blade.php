@@ -7,7 +7,7 @@
     /* কাস্টম আধুনিক স্টাইল */
     .card { border: none; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); border-radius: 0.75rem; }
     .table thead { background-color: #f8f9fa; }
-    .table thead th { border-top: none; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; color: #6c757d; font-weight: 700; padding: 12px 15px; }
+    .table thead th { border-top: none; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; color: var(--spice-muted); font-weight: 700; padding: 12px 15px; }
     .table tbody td { vertical-align: middle; padding: 12px 15px; border-color: #f1f3f5; }
     
     /* ইমেজ স্টাইল */
@@ -21,7 +21,7 @@
     .btn-delete { background: #ffebee; color: #f44336; }
     .btn-delete:hover { background: #f44336; color: #fff; }
     .btn-status-toggle { background: #f1f3f5; color: #495057; }
-    .btn-status-toggle:hover { background: #dee2e6; }
+    .btn-status-toggle:hover { background: var(--spice-border); }
     .btn-status-active { background: #e8f5e9; color: #2e7d32; }
     .btn-status-active:hover { background: #2e7d32; color: #fff; }
 
@@ -36,7 +36,7 @@
     .action2-btn { list-style: none; padding: 0; margin: 0; display: flex; gap: 8px; flex-wrap: wrap; }
     
     /* নাম এবং টেক্সট স্টাইল */
-    .product-title { font-size: 14px; font-weight: 600; color: #343a40; margin: 0; }
+    .product-title { font-size: 14px; font-weight: 600; color: var(--spice-text); margin: 0; }
     .text-small { font-size: 11px; }
 </style>
 

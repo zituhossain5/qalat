@@ -10,12 +10,12 @@ body {
     font-size: 14px;
     overflow-x: hidden;
     line-height: 1.5;
-    background: #ffffff;
+    background: var(--spice-surface);
 }
 
 /* ===== Customer Account Card ===== */
 .account-card{
-    background:#ffffff;
+    background:var(--spice-surface);
     padding:25px;
     border-radius:12px;
     box-shadow:0 4px 18px rgba(0,0,0,0.06);
@@ -78,7 +78,7 @@ body {
         --blue:#0d6efd;
         --orange:#ff6a00;
         --dark:#1f1f2e;
-        --bg:#f4f6fb;
+        --bg:var(--spice-page);
         --card:#ffffff;
         --text:#1d1d1f;
         --muted:#7a7a7a;
@@ -100,7 +100,7 @@ body {
     /* ===== Sidebar ===== */
     .sidebar{
         width:260px;
-        background:#fff;
+        background:var(--spice-surface);
         padding:22px;
         border-right:1px solid #eee;
     }
@@ -207,7 +207,7 @@ body {
 
     
     .stats{
-        background:#fff;
+        background:var(--spice-surface);
         border-radius:var(--radius);
         padding:20px;
     }
@@ -228,7 +228,7 @@ body {
     .stat-item p{font-size:12px;color:var(--muted);}
     
     .card{
-        background:#fff;
+        background:var(--spice-surface);
         border-radius:var(--radius);
         padding:20px;
     }
@@ -247,7 +247,7 @@ body {
     
     /* ===== Wishlist ===== */
     .wishlist{
-        background:#fff;
+        background:var(--spice-surface);
         border-radius:var(--radius);
         padding:40px;
         text-align:center;
@@ -327,7 +327,7 @@ body {
         align-items:center;
         width:100%;
         height:40px;
-        background:#fff;
+        background:var(--spice-surface);
         border-radius:4px;
         cursor:pointer;
         transition:all .2s ease;
@@ -351,7 +351,7 @@ body {
     .product_item .pro_btn button{
         width:100%;
         border-radius:4px;
-        background: {{$generalsetting->primary_color}};
+        background: var(--spice-custom-primary, var(--spice-primary));
     }
 /*==== COMMON CSS START ====*/
 @font-face {
@@ -407,7 +407,7 @@ a:hover,
 a,
 a:hover,
 a:focus {
-    color: {{$generalsetting->primary_color}};
+    color: var(--spice-custom-primary, var(--spice-primary));
     text-decoration: none;
     outline-offset: 0;
     outline: 0;
@@ -489,7 +489,7 @@ svg {
 
 footer {
     padding: 0 0;
-    background: {{$generalsetting->footer_color}};
+    background: var(--spice-custom-footer, var(--spice-footer));
 }
 
 .footer-widgets {
@@ -629,7 +629,7 @@ li.Newsletter i {
 .search_product {
     position: absolute;
     width: 100%;
-    background: #fff;
+    background: var(--spice-surface);
     z-index: 999999;
     border: 1px solid #ddd;
     top: 0;
@@ -679,7 +679,7 @@ li.Newsletter i {
 .mobile-categories {
     position: fixed;
     z-index: 99999;
-    background: #fff;
+    background: var(--spice-surface);
     top: 0;
     width: 85%;
     transition: 0.35s all;
@@ -708,7 +708,7 @@ li.Newsletter i {
     border: 1px solid;
     height: 39px;
     background: #f7f7f7;
-    border-color: {{$generalsetting->primary_color}};
+    border-color: var(--spice-custom-primary, var(--spice-primary));
     width: 100%;
     margin: 0 auto;
     border-radius: 5px;
@@ -719,7 +719,7 @@ li.Newsletter i {
     height: 100%;
     padding: 0 5px;
     font-size: 12px !important;
-    background: #ffffff;
+    background: var(--spice-surface);
     width: 90%;
     float: left;
 }
@@ -727,7 +727,7 @@ li.Newsletter i {
 .main-search form button {
     height: 100%;
     outline: 0;
-    background: {{$generalsetting->primary_color}};
+    background: var(--spice-custom-primary, var(--spice-primary));
     width: 10%;
     float: left;
 }
@@ -839,7 +839,7 @@ li.Newsletter i {
     position: absolute;
     top: -8px;
     right: -12px;
-    background: {{$generalsetting->primary_color}};
+    background: var(--spice-custom-primary, var(--spice-primary));
     color: #fff;
     height: 18px;
     width: 18px;
@@ -857,7 +857,7 @@ li.Newsletter i {
     top: 45px;
     width: 260px;
     padding: 15px;
-    background: #fff;
+    background: var(--spice-surface);
     z-index: 9;
     box-shadow: 0 0 20px rgb(0 0 0 / 16%);
     left: 50%;
@@ -919,7 +919,7 @@ li.Newsletter i {
 }
 
 .submit-btn {
-    background: {{$generalsetting->primary_color}} !important;
+    background: var(--spice-custom-primary, var(--spice-primary)) !important;
     display: block;
     width: 100%;
     border: 0;
@@ -956,7 +956,7 @@ li.Newsletter i {
     right: 0;
     max-height: 500px;
     z-index: 999;
-    background: #fff;
+    background: var(--spice-surface);
     padding: 10px;
     box-shadow: 0px 0px 5px 1px #ddd;
     border-radius: 5px;
@@ -967,7 +967,7 @@ li.Newsletter i {
 
 .go_cart,
 .go_cart:hover {
-    background: {{$generalsetting->primary_color}};
+    background: var(--spice-custom-primary, var(--spice-primary));
     width: 100%;
     color: #fff;
     border-radius: 5px;
@@ -1035,7 +1035,7 @@ li.Newsletter i {
 }
 
 .menu-area {
-    background: {{$generalsetting->primary_color}};
+    background: var(--spice-custom-primary, var(--spice-primary));
     border-top: 1px solid #ddd;
     border-bottom: 1px solid #ddd;
 }
@@ -1104,7 +1104,7 @@ li.Newsletter i {
 }
 
 .categories ul li a:hover {
-    color: {{$generalsetting->primary_color}};
+    color: var(--spice-custom-primary, var(--spice-primary));
 }
 
 .sub-category {
@@ -1115,7 +1115,7 @@ li.Newsletter i {
     min-width: 200px;
     transition: 0.35s all;
     position: absolute;
-    background-color: #fff;
+    background-color: var(--spice-surface);
     text-align: left;
 }
 
@@ -1187,7 +1187,7 @@ li.Newsletter i {
     top: -170px;
     transform: translateY(170px);
     transition: transform 2s;
-    background: #fff;
+    background: var(--spice-surface);
     box-shadow: 0px 0px 10px #c3c3c3;
     z-index: 999;
 }
@@ -1229,7 +1229,7 @@ section.slider-section {
 .homeproduct {
     padding-bottom: 0px;
     padding-top: 0px;
-    background: #ffffff;
+    background: var(--spice-surface);
     margin-bottom: 10px;
     padding: 10px 0;
 }
@@ -1287,7 +1287,7 @@ section.slider-section {
 }
 
 .sidebar_item h2.accordion-header button.accordion-button {
-    background-color: {{$generalsetting->primary_color}};
+    background-color: var(--spice-custom-primary, var(--spice-primary));
     color: #fff;
     text-transform: uppercase;
     font-size: 14px;
@@ -1582,7 +1582,7 @@ section.slider-section {
 }
 
 .footer-bottom {
-    background: {{$generalsetting->copyright_color}};
+    background: var(--spice-custom-copyright, var(--spice-footer-deep));
     padding: 10px 0;
 }
 
@@ -1609,7 +1609,7 @@ section.slider-section {
     position: fixed;
     bottom: 0;
     width: 100%;
-    background: #fff;
+    background: var(--spice-surface);
     z-index: 99;
     border-top: 1px solid #ddd;
 }
@@ -1649,7 +1649,7 @@ section.slider-section {
 /*==== DETAILS CSS START ====  */
 .product-section {
     padding: 30px 0;
-    background: #fff;
+    background: var(--spice-surface);
     margin-bottom: 10px;
     margin-top: 10px;
 }
@@ -1663,13 +1663,13 @@ section.slider-section {
 .details-price {
     font-size: 24px;
     font-weight: 600;
-    color: {{$generalsetting->primary_color}};
+    color: var(--spice-custom-primary, var(--spice-primary));
     margin: 10px 0;
 }
 
 .product-code p {
     display: inline-block;
-    background: {{$generalsetting->primary_color}};
+    background: var(--spice-custom-primary, var(--spice-primary));
     color: #fff;
     padding: 0px 10px;
     border-top: 15px solid transparent;
@@ -1742,7 +1742,7 @@ section.slider-section {
 .order_now_btn {
     font-size: 18px;
     color: #fff;
-    background-color: {{$generalsetting->primary_color}};
+    background-color: var(--spice-custom-primary, var(--spice-primary));
     border: 1px solid #000000;
     border-radius: 3px;
     width: 50%;
@@ -1760,16 +1760,16 @@ section.slider-section {
 .order_now_btn:hover,
 .order_now_btn:active {
     color: white !important;
-    background-color: {{$generalsetting->primary_color}} !important;
-    border-color: {{$generalsetting->primary_color}} !important;
+    background-color: var(--spice-custom-primary, var(--spice-primary)) !important;
+    border-color: var(--spice-custom-primary, var(--spice-primary)) !important;
     outline: 0;
     color: #fff !important;
 }
 
 .add_cart_btn {
     color: #fff;
-    background-color: {{$generalsetting->primary_color}};
-    border: 1px solid {{$generalsetting->primary_color}};
+    background-color: var(--spice-custom-primary, var(--spice-primary));
+    border: 1px solid var(--spice-custom-primary, var(--spice-primary));
     border-radius: 0;
     width: 50%;
     height: 45px;
@@ -1891,7 +1891,7 @@ section.slider-section {
 .tab-content {
     padding: 30px 15px;
     margin-top: 20px;
-    background-color: #fff;
+    background-color: var(--spice-surface);
     border-radius: 5px;
     margin-left: 12px;
 }
@@ -1924,13 +1924,13 @@ section.slider-section {
 
 .details-action-box .section-head .action .details-action-btn {
     padding: 5px 20px;
-    background-color: #fff;
-    border: 2px solid {{$generalsetting->primary_color}};
+    background-color: var(--spice-surface);
+    border: 2px solid var(--spice-custom-primary, var(--spice-primary));
     border-radius: 5px;
     color: #fff;
     font-size: 1rem;
     transition: all 0.3s ease;
-    background: {{$generalsetting->primary_color}};
+    background: var(--spice-custom-primary, var(--spice-primary));
     cursor: pointer;
 }
 
@@ -1960,7 +1960,7 @@ section.slider-section {
     line-height: 80px;
     background-color: #2748f652;
     border-radius: 50%;
-    color: {{$generalsetting->primary_color}};
+    color: var(--spice-custom-primary, var(--spice-primary));
 }
 
 p.empty-text {
@@ -2073,7 +2073,7 @@ button.details-review-button {
 
 .subcategory-filter-label input {
     position: relative;
-    border: 2px solid {{$generalsetting->primary_color}};
+    border: 2px solid var(--spice-custom-primary, var(--spice-primary));
     border-radius: 2px;
     background: none;
     cursor: pointer;
@@ -2122,7 +2122,7 @@ p.max-price input {
 }
 
 .ui-slider-horizontal .ui-slider-range {
-    background-color: {{$generalsetting->primary_color}};
+    background-color: var(--spice-custom-primary, var(--spice-primary));
 }
 
 .ui-state-default,
@@ -2165,7 +2165,7 @@ html .ui-button.ui-state-disabled:active {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: #fff;
+    background: var(--spice-surface);
     z-index: 99999;
     padding: 30px;
     border: 1px solid #ddd;
@@ -2357,7 +2357,7 @@ li.recent_pro {
     height: 50px;
     text-align: center;
     border-radius: 50px;
-    background: #fff;
+    background: var(--spice-surface);
     padding: 1px;
 }
 
@@ -2527,7 +2527,7 @@ li.recent_pro {
 
 /* container (à¦ªà§à¦°à¦«à§‡à¦¶à¦¨à¦¾à¦² à¦²à§à¦•) */
 .form-content{
-  background: #fff;
+  background: var(--spice-surface);
   border-radius: 15px;
   margin: 30px auto;
   padding: 28px 24px;
@@ -2543,7 +2543,7 @@ li.recent_pro {
   text-align: center;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg,{{$generalsetting->primary_color}},#3b4fb5);
+  background: linear-gradient(135deg,var(--spice-custom-primary, var(--spice-primary)),#3b4fb5);
   padding: 12px 16px;
   border-radius: 8px 8px 6px 6px;
   margin: -28px -24px 20px;
@@ -2625,7 +2625,7 @@ textarea:-webkit-autofill {
 }
 
 .register-now.no-account a:hover {
-  background: {{$generalsetting->primary_color}}; 
+  background: var(--spice-custom-primary, var(--spice-primary));
   color: #ffffff;   
 }
 
@@ -2796,7 +2796,7 @@ textarea:-webkit-autofill {
 
 .checkout-shipping h6 {
     font-weight: 600;
-    color: {{$generalsetting->primary_color}};
+    color: var(--spice-custom-primary, var(--spice-primary));
 }
 .checkout-shipping select {
     font-size: 14px;
@@ -2843,7 +2843,7 @@ textarea:-webkit-autofill {
 }
 
 .order_place {
-    background: {{$generalsetting->primary_color}};
+    background: var(--spice-custom-primary, var(--spice-primary));
     display: block;
     width: 100%;
     border-radius: 5px;
@@ -2865,7 +2865,7 @@ textarea:-webkit-autofill {
 /*====  CONTACT CSS START ====  */
 .contact-section {
     padding: 15px 0;
-    background: #fff;
+    background: var(--spice-surface);
     margin-bottom: 10px;
 }
 
@@ -2875,7 +2875,7 @@ textarea:-webkit-autofill {
 .contact-form textarea:focus {
     border: 1px solid #ddd;
     border-radius: 0;
-    background: {{$generalsetting->primary_color}}00;
+    background: transparent;
     color: #ffffff; /* typed text white */
 }
 
@@ -2996,7 +2996,7 @@ textarea:-webkit-autofill {
     padding-top: 20px;
     padding-bottom: 20px;
     padding-right: 7px;
-    background: #fff;
+    background: var(--spice-surface);
 }
 
 .home-page-section-title-box {
@@ -3031,7 +3031,7 @@ a.custom-button {
 .product-item-box {
     box-shadow: 0 2px 10px -1px rgb(0 0 0 / 12%);
     border-radius: 15px;
-    background: #fff;
+    background: var(--spice-surface);
     margin-bottom: 15px;
 }
 
@@ -3048,7 +3048,7 @@ a.custom-button {
     transform: scale(1);
     transition: all 0.5s ease-out;
     object-fit: contain;
-    background: #fff;
+    background: var(--spice-surface);
     width: 100%;
 }
 
@@ -3226,7 +3226,7 @@ section.product-inner {
 }
 
 .section-meta-description {
-    background-color: #fff;
+    background-color: var(--spice-surface);
     box-shadow: 0px 0px 10px #ddd;
     padding: 40px;
     border-radius: 20px;
@@ -3352,7 +3352,7 @@ section.product-inner {
 .product_item {
     margin-bottom: 30px;
     position: relative;
-    border: 1px solid {{$generalsetting->primary_color}};
+    border: 1px solid var(--spice-custom-primary, var(--spice-primary));
     transition: 0.35s all;
     padding: 13px;
     z-index: 999;
@@ -3513,7 +3513,7 @@ section.product-inner {
 }
 
 .pro_btn button {
-    background: {{$generalsetting->primary_color}};
+    background: var(--spice-custom-primary, var(--spice-primary));
     color: #fff;
     width: 60%;
     padding: 6px 0px;
@@ -3525,7 +3525,7 @@ section.product-inner {
 }
 
 .cart_btn a {
-    background: {{$generalsetting->primary_color}};
+    background: var(--spice-custom-primary, var(--spice-primary));
     width: 100%;
     display: block;
     height: 100%;
@@ -3582,7 +3582,7 @@ section.product-inner {
 }
 
 .success-title h2 {
-    color: {{$generalsetting->primary_color}};
+    color: var(--spice-custom-primary, var(--spice-primary));
     text-align: center;
     font-weight: 600;
     font-size: 26px;
@@ -3596,7 +3596,7 @@ section.product-inner {
 
 section.createpage-section {
     padding: 50px 0;
-    background: #fff;
+    background: var(--spice-surface);
     margin-bottom: 10px;
 }
 
@@ -3678,7 +3678,7 @@ li.cat_bar {
 
 .menu-area .Cat_menu {
     position: absolute;
-    background-color: #fff;
+    background-color: var(--spice-surface);
     top: 100%;
     transition: 0.35s all;
     border: 1px solid rgba(0, 0, 0, 0.075);
@@ -3975,7 +3975,7 @@ form.sort-form .form-select:focus {
 
 {{-- .details_slider {
     position: relative;
-    border: 1px solid {{$generalsetting->primary_color}};
+    border: 1px solid var(--spice-custom-primary, var(--spice-primary));
     border-radius: 5px;
 } --}}
 
@@ -4016,7 +4016,7 @@ form.sort-form .form-select:focus {
 }
 
 .main-header {
-    background: #fff;
+    background: var(--spice-surface);
 }
 
 .main_slider .owl-prev {
@@ -4050,7 +4050,7 @@ form.sort-form .form-select:focus {
 a.view_more_btn {
     text-align: right;
     float: right;
-    background: {{$generalsetting->primary_color}};
+    background: var(--spice-custom-primary, var(--spice-primary));
     text-transform: capitalize;
     font-size: 15px;
     padding: 10px 15px;
@@ -4059,12 +4059,12 @@ a.view_more_btn {
 }
 
 .register-now.no-account {
-    background: #fff;
+    background: var(--spice-surface);
     padding: 0 10px 15px 10px;
 }
 
 section.related-product-section {
-    background: #fff;
+    background: var(--spice-surface);
     margin-top: 15px;
     padding-top: 10px;
     margin-bottom: 10px;
@@ -4147,7 +4147,7 @@ ul.social_link {
 }
 
 .contact-form {
-    background: linear-gradient(135deg, {{$generalsetting->primary_color}}, #3b4fb5); /* gradient background */
+    background: linear-gradient(135deg, var(--spice-custom-primary, var(--spice-primary)), #3b4fb5); /* gradient background */
     padding: 50px;
     border-radius: 20px;
     margin-top: 12px; /* space from header */
@@ -4274,7 +4274,7 @@ ul.social_link {
 .timer_inner .syotimer-cell {
     width: 38px;
     text-align: center;
-    background: {{$generalsetting->primary_color}};
+    background: var(--spice-custom-primary, var(--spice-primary));
     color: #fff;
     border-radius: 5px;
     font-size: 15px;
@@ -4351,10 +4351,10 @@ ul.social_link {
 }
 
 .description-nav-wrapper {
-    background-color: #fff;
+    background-color: var(--spice-surface);
     padding: 10px;
     width: 100%;
-    box-shadow: 0px 0px 1px {{$generalsetting->primary_color}};
+    box-shadow: 0px 0px 1px var(--spice-custom-primary, var(--spice-primary));
 }
 
 .desc-nav-ul {
@@ -4369,7 +4369,7 @@ ul.social_link {
     display: inline-block;
     box-shadow: 0px 0px 3px #ddd;
     border-radius: 5px;
-    background-color: #fff;
+    background-color: var(--spice-surface);
     cursor: pointer;
 }
 
@@ -4381,9 +4381,9 @@ ul.social_link {
 
 .description {
     margin-top: 10px;
-    background: #ffffff;
+    background: var(--spice-surface);
     padding: 15px;
-    border: 1px solid {{$generalsetting->primary_color}};  
+    border: 1px solid var(--spice-custom-primary, var(--spice-primary));
     border-radius: 5px;    
     box-shadow: 0 2px 6px rgba(0,0,0,0.1); 
 }
@@ -4416,7 +4416,7 @@ a.forget-link {
 }
 
 .cart_btn.order_button a {
-    background: {{$generalsetting->primary_color}};
+    background: var(--spice-custom-primary, var(--spice-primary));
     color: #fff;
     width: 60%;
     padding: 6px 0px;
@@ -4460,7 +4460,7 @@ span.sale-badge-text p {
 ul.child-category {
     position: absolute;
     right: -100%;
-    background: #fff;
+    background: var(--spice-surface);
     top: 0;
     width: 198px;
     visibility: hidden;
@@ -4475,7 +4475,7 @@ ul.child-category {
 
 .bottoads_area {
     padding: 30px 0;
-    background: #fff;
+    background: var(--spice-surface);
     margin-bottom: 10px;
     display: none
 }
@@ -4507,7 +4507,7 @@ ul.child-category {
 }
 
 .cat_item:hover {
-    border-color: {{$generalsetting->primary_color}};
+    border-color: var(--spice-custom-primary, var(--spice-primary));
 }
 
 .footertop_ads_inner {
@@ -4517,7 +4517,7 @@ ul.child-category {
 }
 
 .footer_top_ads_area {
-    background: #fff;
+    background: var(--spice-surface);
     margin-bottom: 10px;
     padding: 30px 0;
 }
@@ -4527,7 +4527,7 @@ ul.child-category {
     right: 34px !important;
     bottom: 10px !important;
     width: 40px !important;
-    background: {{$generalsetting->primary_color}} !important;
+    background: var(--spice-custom-primary, var(--spice-primary)) !important;
     height: 40px !important;
     line-height: 40px !important;
     border-radius: 50% !important;
@@ -4556,10 +4556,10 @@ ul.child-category {
 }
 
 .sidebar-menu {
-    background: #ffffff;
+    background: var(--spice-surface);
     margin:0;
     border-radius: 5px;
-    border: 1px solid {{$generalsetting->primary_color}};
+    border: 1px solid var(--spice-custom-primary, var(--spice-primary));
     padding: 0px 5px;
 }
 
@@ -4596,7 +4596,7 @@ ul.child-category {
     right: -110%;
     top: 0;
     width: 100%;
-    background: #fff;
+    background: var(--spice-surface);
     visibility: hidden;
     opacity: 0;
     z-index: 9;
@@ -4615,7 +4615,7 @@ ul.child-category {
 .sidebar-childmenu {
     position: absolute;
     right: -100%;
-    background: #fff;
+    background: var(--spice-surface);
     width: 100%;
     border-left: 1px solid #ddd;
     top: 0px;
@@ -4658,7 +4658,7 @@ ul.child-category {
 }
 
 section.pro_details_area {
-    background: #ffffff;
+    background: var(--spice-surface);
     padding: 25px 0;
 }
 
@@ -4673,7 +4673,7 @@ section.pro_details_area {
 }
 
 .details_right {
-    border: 1px solid {{$generalsetting->primary_color}};
+    border: 1px solid var(--spice-custom-primary, var(--spice-primary));
     padding: 10px 20px;
     height: 100%;
     border-radius: 5px;
@@ -4730,7 +4730,7 @@ td.tfoot_bg {
     line-height: 10px;
 }
 .product-details-discount-badge span.sale-badge-text {
-    background-color: {{$generalsetting->primary_color}};
+    background-color: var(--spice-custom-primary, var(--spice-primary));
     border-radius: 50%;
     width: 45px;
     height: 45px;
@@ -4757,7 +4757,7 @@ td.tfoot_bg {
 }
 
 .customer-sidebar {
-    background-color: #ffffff;
+    background-color: var(--spice-surface);
     padding: 10px;
     height: 100%;
     border:1px solid #10107614
@@ -4767,7 +4767,7 @@ td.tfoot_bg {
 
 li.all__category__list {
     padding: 1px 0px 0px 9px;
-    background: {{$generalsetting->secodery_color}};
+    background: var(--spice-custom-secondary, var(--spice-olive));
     width: 289px;
     font-size: 19px;
     font-weight: 400;
@@ -4783,7 +4783,7 @@ li.all__category__list {
     transition: all 0.3s ease;
     width: 290px;
     border-radius: 0px;
-    background: {{$generalsetting->primary_color}};
+    background: var(--spice-custom-primary, var(--spice-primary));
 }
 li.all__category__list:hover .side__bar{
     opacity: 1;
@@ -4802,11 +4802,11 @@ li.all__category__list:hover .side__bar{
 .side__barsub{
     width: 290px;
     border-radius: 0px;
-    background: {{$generalsetting->primary_color}};
+    background: var(--spice-custom-primary, var(--spice-primary));
 }.side__barchild{
     width: 290px;
     border-radius: 0px;
-    background: {{$generalsetting->primary_color}};
+    background: var(--spice-custom-primary, var(--spice-primary));
 }
 
 li.all__category__list i {

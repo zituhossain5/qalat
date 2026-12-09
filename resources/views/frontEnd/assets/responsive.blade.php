@@ -29,10 +29,10 @@
         opacity: 0;
         top: 30px;
         transition: 0.35s all;
-        background: #fff;
+        background: var(--spice-surface);
     }
     .filter_sidebar.active {
-        background: #fff;
+        background: var(--spice-surface);
         z-index: 9999;
         height: 100%;
         width: 97%;
@@ -159,7 +159,7 @@
     position: fixed;
     top: 0;
     z-index: 99999;
-    background-color: #fff;
+    background-color: var(--spice-surface);
     left: -300px;
     width: 300px;
     padding-top: 10px;
@@ -183,7 +183,7 @@
     position: fixed;
     top: 0;
     z-index: 99999;
-    background-color: #fff;
+    background-color: var(--spice-surface);
     height: 100vh;
     transition: all 0.3s ease;
     overflow-y: auto;
@@ -206,7 +206,7 @@
 }
 
 .mobile-search {
-    background-color: #fff;
+    background-color: var(--spice-surface);
     padding: 15px 16px;
     padding-top: 0;
 }
@@ -315,7 +315,7 @@
 }
 .second-nav {
     padding: 0 0px;
-    background-color: #fff;
+    background-color: var(--spice-surface);
 }
 .mobile-menu .second-nav[hidden],
 .mobile-menu .third-nav[hidden] {
@@ -377,7 +377,7 @@ li.parent-category.active {
     background-color: rgba(0,0,0,.05);
 }
 li.parent-subcategory.active {
-    background-color: #fff;
+    background-color: var(--spice-surface);
 }
 
 .menu-childcategory-name {
@@ -521,7 +521,7 @@ header .toggle {
 	}
 	.mobile-header {
 	    display: block;
-	    background-color: #fff;
+	    background-color: var(--spice-surface);
 	}
 	.mobile-top {
 	    background: #108BC3;
@@ -660,7 +660,7 @@ header .toggle {
 	    z-index: 9999;
 	    width: 100%;
 	    top: 0;
-	    background: #fff;
+	    background: var(--spice-surface);
 	    left: 0;
 	    visibility: hidden;
 	    opacity: 0;

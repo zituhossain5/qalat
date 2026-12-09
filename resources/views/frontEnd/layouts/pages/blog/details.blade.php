@@ -127,7 +127,7 @@
 .blog-share-label {
     font-size: 14px;
     font-weight: 600;
-    color: var(--bilai-body-title, #2a1505);
+    color: var(--bilai-body-title, var(--spice-text));
     margin-right: 4px;
 }
 .blog-share-btn {
@@ -136,8 +136,8 @@
     gap: 6px;
     padding: 7px 14px;
     border-radius: 999px;
-    border: 1px solid var(--bilai-border, #dccab2);
-    background: var(--bilai-light, #fffdf8);
+    border: 1px solid var(--bilai-border, var(--spice-border));
+    background: var(--bilai-light, var(--spice-surface));
     color: var(--bilai-brown, #3a1f0f);
     font-size: 13px;
     font-weight: 600;
@@ -148,8 +148,8 @@
 }
 .blog-share-btn:hover,
 .blog-share-btn:focus-visible {
-    background: var(--bilai-primary, #e8861a);
-    border-color: var(--bilai-primary, #e8861a);
+    background: var(--bilai-primary, var(--spice-primary));
+    border-color: var(--bilai-primary, var(--spice-primary));
     color: #fff;
 }
 .blog-share-btn i { font-size: 15px; }
@@ -158,12 +158,12 @@
 .blog-comments {
     margin-top: 40px;
     padding-top: 28px;
-    border-top: 1px solid var(--bilai-border, #dccab2);
+    border-top: 1px solid var(--bilai-border, var(--spice-border));
 }
 .blog-comments-title {
     font-size: 22px;
     font-weight: 700;
-    color: var(--bilai-body-title, #2a1505);
+    color: var(--bilai-body-title, var(--spice-text));
     margin-bottom: 18px;
 }
 .blog-comment-list,
@@ -182,7 +182,7 @@
     border-bottom: none;
     padding: 14px 16px;
     margin-top: 12px;
-    background: var(--bilai-cream, #fdfcf8);
+    background: var(--bilai-cream, var(--spice-page));
     border: 1px solid #efe4d4;
     border-radius: var(--bilai-radius-sm, 8px);
 }
@@ -192,7 +192,7 @@
     height: 40px;
     border-radius: 50%;
     background: #fff3df;
-    color: var(--bilai-primary-dark, #c96f00);
+    color: var(--bilai-primary-dark, var(--spice-hover));
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -213,42 +213,42 @@
 }
 .blog-comment-name {
     font-weight: 700;
-    color: var(--bilai-body-title, #2a1505);
+    color: var(--bilai-body-title, var(--spice-text));
 }
 .blog-comment-badge {
     font-size: 11px;
     font-weight: 700;
     padding: 2px 8px;
     border-radius: 999px;
-    background: var(--bilai-primary, #e8861a);
-    color: var(--bilai-body-title, #2a1505);
+    background: var(--bilai-primary, var(--spice-primary));
+    color: var(--bilai-body-title, var(--spice-text));
 }
 .blog-comment-date {
     font-size: 12px;
-    color: var(--bilai-muted, #7a6a5e);
+    color: var(--bilai-muted, var(--spice-muted));
 }
 .blog-comment-body {
-    color: var(--bilai-text, #4f4f4f);
+    color: var(--bilai-text, var(--spice-muted));
     font-size: 15px;
     line-height: 1.6;
     overflow-wrap: anywhere;
 }
-.blog-comment-body a { color: var(--bilai-primary-dark, #c96f00); text-decoration: underline; }
-.blog-comments-empty { color: var(--bilai-muted, #7a6a5e); }
+.blog-comment-body a { color: var(--bilai-primary-dark, var(--spice-hover)); text-decoration: underline; }
+.blog-comments-empty { color: var(--bilai-muted, var(--spice-muted)); }
 .blog-comment-form {
     margin-top: 28px;
     padding: 22px;
-    background: var(--bilai-cream, #fdfcf8);
-    border: 1px solid var(--bilai-border, #dccab2);
+    background: var(--bilai-cream, var(--spice-page));
+    border: 1px solid var(--bilai-border, var(--spice-border));
     border-radius: var(--bilai-radius-md, 14px);
 }
 .blog-comment-form h3 {
     font-size: 18px;
     font-weight: 700;
-    color: var(--bilai-body-title, #2a1505);
+    color: var(--bilai-body-title, var(--spice-text));
     margin-bottom: 4px;
 }
-.blog-comment-form .form-text { color: var(--bilai-muted, #7a6a5e); }
+.blog-comment-form .form-text { color: var(--bilai-muted, var(--spice-muted)); }
 /* Honeypot: off-screen, not display:none (some bots skip hidden fields). */
 .blog-comment-hp {
     position: absolute !important;
@@ -266,11 +266,11 @@
 <style>
 /* ── Fields: 1px warm border, 3.4:1 against the cream card ── */
 .blog-comment-form .form-control {
-    background: #fff;
+    background: var(--spice-surface);
     border: 1px solid #9c8569;
     border-radius: var(--bilai-radius-sm, 8px);
     padding: 10px 14px;
-    color: var(--bilai-body-title, #2a1505);
+    color: var(--bilai-body-title, var(--spice-text));
     font-size: 15px;
     line-height: 1.5;
     transition: border-color .15s, box-shadow .15s;
@@ -280,7 +280,7 @@
     min-height: 130px;
 }
 .blog-comment-form .form-control::placeholder {
-    color: var(--bilai-muted, #7a6a5e);
+    color: var(--bilai-muted, var(--spice-muted));
     opacity: 1;
     font-size: inherit;
     float: none !important;
@@ -289,7 +289,7 @@
     border-color: #7d6a54;
 }
 .blog-comment-form .form-control:focus {
-    border-color: var(--bilai-primary-dark, #c96f00);
+    border-color: var(--bilai-primary-dark, var(--spice-hover));
     outline: 0;
     box-shadow: 0 0 0 3px rgba(232, 134, 26, .35) !important;
 }
@@ -308,7 +308,7 @@
     font-weight: 500;
 }
 .blog-comment-form .form-label {
-    color: var(--bilai-body-title, #2a1505);
+    color: var(--bilai-body-title, var(--spice-text));
     font-weight: 600;
     margin-bottom: 6px;
 }
@@ -320,9 +320,9 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: var(--bilai-primary, #e8861a);
-    border: 1px solid var(--bilai-primary, #e8861a);
-    color: var(--bilai-body-title, #2a1505);
+    background: var(--bilai-primary, var(--spice-primary));
+    border: 1px solid var(--bilai-primary, var(--spice-primary));
+    color: var(--bilai-body-title, var(--spice-text));
     font-size: 15px;
     font-weight: 500;
     line-height: 1.4;
@@ -332,9 +332,9 @@
     transition: background-color .15s, border-color .15s, transform .05s;
 }
 .blog-comment-form .blog-comment-submit:hover {
-    background: var(--bilai-primary-dark, #c96f00);
-    border-color: var(--bilai-primary-dark, #c96f00);
-    color: var(--bilai-body-title, #2a1505);
+    background: var(--bilai-primary-dark, var(--spice-hover));
+    border-color: var(--bilai-primary-dark, var(--spice-hover));
+    color: var(--bilai-body-title, var(--spice-text));
 }
 .blog-comment-form .blog-comment-submit:active {
     transform: translateY(1px);
@@ -354,9 +354,9 @@
 }
 /* While posting: stays orange (it is working, not unavailable) with a spinner */
 .blog-comment-form .blog-comment-submit.is-posting {
-    background: var(--bilai-primary, #e8861a);
-    border-color: var(--bilai-primary, #e8861a);
-    color: var(--bilai-body-title, #2a1505);
+    background: var(--bilai-primary, var(--spice-primary));
+    border-color: var(--bilai-primary, var(--spice-primary));
+    color: var(--bilai-body-title, var(--spice-text));
     cursor: progress;
 }
 .blog-comment-submit .spinner-border {

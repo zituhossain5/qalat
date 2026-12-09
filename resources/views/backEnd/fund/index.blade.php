@@ -4,11 +4,11 @@
 @section('content')
 <style>
     .fund-dashboard { color: var(--bilai-text, #3a210f); }
-    .fund-toolbar, .fund-panel, .fund-kpi { background: var(--bilai-surface, #fffdf8); border: 1px solid var(--bilai-border, #ead8be); border-radius: 8px; }
+    .fund-toolbar, .fund-panel, .fund-kpi { background: var(--bilai-surface, var(--spice-surface)); border: 1px solid var(--bilai-border, var(--spice-border)); border-radius: 8px; }
     .fund-toolbar, .fund-panel { padding: 18px; }
     .fund-filter-grid { display: grid; grid-template-columns: 1.25fr repeat(4, minmax(120px, .7fr)) auto; gap: 10px; align-items: end; }
     .fund-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .fund-kpi { min-height: 116px; padding: 16px; border-top: 4px solid var(--bilai-orange, #ef8611); }
+    .fund-kpi { min-height: 116px; padding: 16px; border-top: 4px solid var(--bilai-orange, var(--spice-primary)); }
     .fund-kpi--dark { border-top-color: var(--bilai-dark, #351600); }
     .fund-kpi--positive { border-top-color: #198754; }
     .fund-kpi--negative { border-top-color: #dc3545; }
@@ -17,7 +17,7 @@
     .fund-kpi__hint { margin-top: 5px; color: #8b7b6e; font-size: 11px; }
     .fund-section-title { margin: 0 0 14px; color: var(--bilai-dark, #351600); font-size: 16px; font-weight: 700; }
     .fund-metric-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: 0; }
-    .fund-metric-list > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--bilai-border, #ead8be); }
+    .fund-metric-list > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--bilai-border, var(--spice-border)); }
     .fund-metric-list dt, .fund-metric-list dd { margin: 0; }
     .fund-metric-list dd { color: var(--bilai-dark, #351600); font-weight: 700; text-align: right; }
     .fund-table th { white-space: nowrap; }

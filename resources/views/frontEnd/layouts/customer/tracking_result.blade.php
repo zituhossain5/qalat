@@ -15,7 +15,7 @@
 
     /* ২. ইনভয়েস কার্ড */
     .invoice-card {
-        background: #ffffff;
+        background: var(--spice-surface);
         border-radius: 12px;
         box-shadow: 0 5px 20px rgba(0,0,0,0.05); /* শ্যাডো কমিয়ে দেওয়া হয়েছে */
         overflow: hidden;
@@ -60,7 +60,7 @@
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
         gap: 25px;
         padding: 30px;
-        background: #fff;
+        background: var(--spice-surface);
         border-bottom: 1px solid #f1f1f1;
     }
     .info-box {
@@ -189,7 +189,7 @@
 
     /* ৭. বাটন এবং এরর মেসেজ */
     .btn-print {
-        background: #fff;
+        background: var(--spice-surface);
         color: #555;
         border: 1px solid #ddd;
         padding: 8px 20px;
@@ -207,7 +207,7 @@
     .not-found-card {
         text-align: center;
         padding: 60px 20px;
-        background: #fff;
+        background: var(--spice-surface);
         border-radius: 12px;
         box-shadow: 0 5px 15px rgba(0,0,0,0.03);
     }

@@ -13,8 +13,8 @@
         overflow: hidden;
     }
     .card-header {
-        background: #fff;
-        border-bottom: 1px solid #f1f5f7;
+        background: var(--spice-surface);
+        border-bottom: 1px solid var(--spice-section);
         padding: 20px 25px;
         display: flex;
         align-items: center;
@@ -23,16 +23,16 @@
     
     /* Permission Items */
     .permission-item {
-        border: 1px solid #eef2f7;
+        border: 1px solid var(--spice-section);
         padding: 10px 15px;
         border-radius: 8px;
         transition: all 0.2s;
-        background: #f9fbfd;
+        background: var(--spice-page);
         cursor: pointer;
     }
     .permission-item:hover {
-        background: #fff;
-        border-color: #727cf5;
+        background: var(--spice-surface);
+        border-color: var(--spice-primary);
         box-shadow: 0 2px 8px rgba(114, 124, 245, 0.1);
     }
     .permission-item.active {
@@ -40,7 +40,7 @@
         border-color: rgba(114, 124, 245, 0.3);
     }
     .form-check-input:checked + .form-check-label {
-        color: #727cf5;
+        color: var(--spice-primary);
         font-weight: 600;
     }
 
@@ -57,7 +57,7 @@
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
     .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
-    input:checked + .slider { background-color: #727cf5; }
+    input:checked + .slider { background-color: var(--spice-primary); }
     input:checked + .slider:before { transform: translateX(18px); }
 
     /* Empty State */

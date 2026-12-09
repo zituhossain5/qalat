@@ -19,36 +19,36 @@
 
     /* Table Styling */
     .table thead th {
-        background-color: #f9fbfd;
+        background-color: var(--spice-page);
         font-weight: 600;
         text-transform: uppercase;
         font-size: 11px;
-        color: #8391a2;
+        color: var(--spice-muted);
         letter-spacing: 0.5px;
-        border-bottom: 1px solid #eef2f7;
+        border-bottom: 1px solid var(--spice-section);
         padding: 12px 15px;
     }
     .table tbody td {
         vertical-align: middle;
         padding: 15px;
-        border-bottom: 1px solid #f1f5f7;
-        color: #313b5e;
+        border-bottom: 1px solid var(--spice-section);
+        color: var(--spice-text);
         font-size: 14px;
     }
 
     /* Permission Name Styling */
     .permission-name {
         font-weight: 600;
-        color: #343a40;
+        color: var(--spice-text);
         font-size: 14px;
         background-color: #f8f9fa;
         padding: 6px 12px;
         border-radius: 6px;
-        border: 1px solid #eef2f7;
+        border: 1px solid var(--spice-section);
         display: inline-block;
     }
     .permission-icon {
-        color: #727cf5;
+        color: var(--spice-primary);
         margin-right: 5px;
     }
 
@@ -60,13 +60,13 @@
         align-items: center;
         justify-content: center;
         border-radius: 50%;
-        color: #6c757d;
+        color: var(--spice-muted);
         transition: all 0.2s;
         border: 1px solid transparent;
-        background: #f9fbfd;
+        background: var(--spice-page);
     }
-    .action-btn:hover { background-color: #eef2f7; color: #343a40; }
-    .btn-edit:hover { background-color: rgba(114, 124, 245, 0.1); color: #727cf5; }
+    .action-btn:hover { background-color: var(--spice-section); color: var(--spice-text); }
+    .btn-edit:hover { background-color: rgba(114, 124, 245, 0.1); color: var(--spice-primary); }
     .btn-delete:hover { background-color: rgba(250, 92, 124, 0.1); color: #fa5c7c; }
 </style>
 @endsection

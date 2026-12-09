@@ -5,16 +5,16 @@
 <style>
 /* BilaiGhor Reset Password Start */
 :root {
-    --bilai-rst-primary:      var(--bilai-primary, #F28C00);
-    --bilai-rst-primary-dark: var(--bilai-primary-dark, #c96f00);
-    --bilai-rst-card-bg:      #FFFDF8;
-    --bilai-rst-border:       var(--bilai-border, #E8CDA5);
-    --bilai-rst-text:         var(--bilai-text, #2B1A10);
-    --bilai-rst-muted:        var(--bilai-muted, #77706A);
+    --bilai-rst-primary:      var(--bilai-primary, var(--spice-primary));
+    --bilai-rst-primary-dark: var(--bilai-primary-dark, var(--spice-hover));
+    --bilai-rst-card-bg:      var(--spice-surface);
+    --bilai-rst-border:       var(--bilai-border, var(--spice-border));
+    --bilai-rst-text:         var(--bilai-text, var(--spice-text));
+    --bilai-rst-muted:        var(--bilai-muted, var(--spice-muted));
 }
 
 .bilai-rst-page {
-    background: #fdfaf3;
+    background: var(--spice-surface);
     min-height: 62vh;
     display: flex; align-items: center; justify-content: center;
     padding: 60px 16px 80px;
@@ -42,7 +42,7 @@
 .bilai-rst-field input {
     width: 100%; height: 46px;
     border: 1px solid var(--bilai-rst-border); border-radius: 8px;
-    padding: 10px 44px 10px 15px; font-size: 14px; background: #fff;
+    padding: 10px 44px 10px 15px; font-size: 14px; background: var(--spice-surface);
     color: var(--bilai-rst-text);
 }
 .bilai-rst-field input::placeholder { color: #b6ab9c; }

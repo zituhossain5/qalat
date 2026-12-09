@@ -5,16 +5,16 @@
 <style>
 /* BilaiGhor OTP Verification Start */
 :root {
-    --bilai-otp-primary:      var(--bilai-primary, #F28C00);
-    --bilai-otp-primary-dark: var(--bilai-primary-dark, #c96f00);
-    --bilai-otp-card-bg:      #FFFDF8;
-    --bilai-otp-border:       var(--bilai-border, #E8CDA5);
-    --bilai-otp-text:         var(--bilai-text, #2B1A10);
-    --bilai-otp-muted:        var(--bilai-muted, #77706A);
+    --bilai-otp-primary:      var(--bilai-primary, var(--spice-primary));
+    --bilai-otp-primary-dark: var(--bilai-primary-dark, var(--spice-hover));
+    --bilai-otp-card-bg:      var(--spice-surface);
+    --bilai-otp-border:       var(--bilai-border, var(--spice-border));
+    --bilai-otp-text:         var(--bilai-text, var(--spice-text));
+    --bilai-otp-muted:        var(--bilai-muted, var(--spice-muted));
 }
 
 .bilai-otp-page {
-    background: #fdfaf3;
+    background: var(--spice-surface);
     min-height: 62vh;
     display: flex; align-items: center; justify-content: center;
     padding: 60px 16px 80px;
@@ -34,7 +34,7 @@
 .bilai-otp-box {
     width: 50px; height: 52px;
     border: 1px solid var(--bilai-otp-border); border-radius: 8px;
-    background: #fff; color: var(--bilai-otp-text);
+    background: var(--spice-surface); color: var(--bilai-otp-text);
     font-size: 19px; font-weight: 600; text-align: center;
     -moz-appearance: textfield;
 }

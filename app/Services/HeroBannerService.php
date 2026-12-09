@@ -5,12 +5,17 @@ namespace App\Services;
 use App\Models\Banner;
 use App\Models\BannerCategory;
 use App\Support\ImageSize;
+use Illuminate\Support\Facades\Schema;
 
 class HeroBannerService
 {
     public function active(string $placementKey): ?Banner
     {
         if (! in_array($placementKey, [BannerCategory::HERO_TOP, BannerCategory::HERO_BOTTOM], true)) {
+            return null;
+        }
+
+        if (! Schema::hasColumn('banner_categories', 'placement_key')) {
             return null;
         }
 

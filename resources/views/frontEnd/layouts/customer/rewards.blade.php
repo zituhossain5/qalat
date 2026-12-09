@@ -23,20 +23,20 @@ $filter       = $filter ?? 'all';
 <style>
 /* BilaiGhor Reward Points Page Start */
 :root {
-    --bilai-rw-primary:      var(--bilai-primary, #F28C00);
-    --bilai-rw-primary-dark: var(--bilai-primary-dark, #c96f00);
-    --bilai-rw-brown:        #2B1A10;
-    --bilai-rw-hero:         #241307;
-    --bilai-rw-cream:        var(--bilai-cream, #FFF8EC);
-    --bilai-rw-card:         #FFFDF8;
-    --bilai-rw-border:       var(--bilai-border, #E8CDA5);
-    --bilai-rw-text:         var(--bilai-text, #2B1A10);
-    --bilai-rw-muted:        var(--bilai-muted, #77706A);
+    --bilai-rw-primary:      var(--bilai-primary, var(--spice-primary));
+    --bilai-rw-primary-dark: var(--bilai-primary-dark, var(--spice-hover));
+    --bilai-rw-brown:        var(--spice-text);
+    --bilai-rw-hero:         var(--spice-text);
+    --bilai-rw-cream:        var(--bilai-cream, var(--spice-section));
+    --bilai-rw-card:         var(--spice-surface);
+    --bilai-rw-border:       var(--bilai-border, var(--spice-border));
+    --bilai-rw-text:         var(--bilai-text, var(--spice-text));
+    --bilai-rw-muted:        var(--bilai-muted, var(--spice-muted));
     --bilai-rw-radius:       14px;
     --bilai-rw-radius-sm:    8px;
 }
 
-.bilai-rw-page { background: #f5f5f0; min-height: 72vh; padding: 20px 0 52px; }
+.bilai-rw-page { background: var(--spice-section); min-height: 72vh; padding: 20px 0 52px; }
 
 /* Breadcrumb */
 .bilai-rw-bc { display: flex; align-items: center; gap: 5px; font-size: 12.5px; margin-bottom: 18px; flex-wrap: wrap; }
@@ -51,7 +51,7 @@ $filter       = $filter ?? 'all';
 
 /* â”€â”€ Shared sidebar (same look as dashboard/orders) â”€â”€ */
 .bilai-rw-sidebar { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 14px; }
-.bilai-card { background: #fff; border: 1px solid var(--bilai-rw-border); border-radius: var(--bilai-rw-radius); overflow: hidden; }
+.bilai-card { background: var(--spice-surface); border: 1px solid var(--bilai-rw-border); border-radius: var(--bilai-rw-radius); overflow: hidden; }
 .bilai-dash-profile-box { padding: 18px 16px 16px; }
 .bilai-dash-profile-row { display: flex; align-items: center; gap: 12px; }
 .bilai-dash-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--bilai-rw-border); flex-shrink: 0; }
@@ -114,7 +114,7 @@ $filter       = $filter ?? 'all';
 .bilai-rw-stage-ic {
     width: 34px; height: 34px; border-radius: 50%; margin: 0 auto 8px;
     display: flex; align-items: center; justify-content: center;
-    background: #fff; border: 2px solid #ddd2c2; color: #b9ac99; font-size: 14px;
+    background: var(--spice-surface); border: 2px solid #ddd2c2; color: #b9ac99; font-size: 14px;
 }
 .bilai-rw-stage.active .bilai-rw-stage-ic { border-color: var(--bilai-rw-primary); color: var(--bilai-rw-primary); box-shadow: 0 0 0 3px rgba(242,140,0,0.15); }
 .bilai-rw-stage-name { font-size: 12.5px; font-weight: 600; color: var(--bilai-rw-muted); margin: 0 0 2px; }
@@ -150,7 +150,7 @@ $filter       = $filter ?? 'all';
 .bilai-rw-hist-tab {
     padding: 5px 16px; font-size: 12px; font-weight: 600;
     border: 1px solid var(--bilai-rw-border); border-radius: 100px;
-    background: #fff; color: var(--bilai-rw-muted); cursor: pointer; transition: 0.13s;
+    background: var(--spice-surface); color: var(--bilai-rw-muted); cursor: pointer; transition: 0.13s;
 }
 .bilai-rw-hist-tab:hover { border-color: var(--bilai-rw-primary); color: var(--bilai-rw-primary); text-decoration: none; }
 .bilai-rw-hist-tab.active { border-color: var(--bilai-rw-primary); color: var(--bilai-rw-primary); background: #fff3dd; }
@@ -207,7 +207,7 @@ a.bilai-rw-hist-tab { text-decoration: none; display: inline-block; }
 
 /* BilaiGhor Reward Terms Accordion Start */
 .bilai-rw-acc { display: flex; flex-direction: column; gap: 10px; }
-.bilai-rw-acc-item { border: 1px solid var(--bilai-rw-border); border-radius: 10px; background: #fff; overflow: hidden; }
+.bilai-rw-acc-item { border: 1px solid var(--bilai-rw-border); border-radius: 10px; background: var(--spice-surface); overflow: hidden; }
 .bilai-rw-acc-item.open { background: var(--bilai-rw-cream); }
 .bilai-rw-acc-head {
     display: flex; align-items: center; gap: 10px; width: 100%;

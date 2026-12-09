@@ -7,27 +7,27 @@
         border: none;
         border-radius: 12px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        background: #fff;
+        background: var(--spice-surface);
     }
     .table-modern th {
-        background-color: #fff;
-        color: #64748b;
+        background-color: var(--spice-surface);
+        color: var(--spice-muted);
         font-size: 0.75rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.02em;
         padding: 1rem;
-        border-bottom: 2px solid #f1f5f9;
+        border-bottom: 2px solid var(--spice-section);
         white-space: nowrap;
     }
     .table-modern td {
         vertical-align: middle;
         padding: 1rem;
         font-size: 0.875rem;
-        color: #334155;
-        border-bottom: 1px solid #f1f5f9;
+        color: var(--spice-text);
+        border-bottom: 1px solid var(--spice-section);
     }
-    .table-modern tr:hover td { background-color: #f8fafc; }
+    .table-modern tr:hover td { background-color: var(--spice-page); }
     .rider-avatar {
         width: 38px; height: 38px;
         background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
@@ -50,19 +50,19 @@
         font-variant-numeric: tabular-nums;
         font-weight: 700;
         font-size: 1rem;
-        color: #0f172a;
+        color: var(--spice-text);
     }
     .method-pill {
         display: inline-block;
         padding: 0.25rem 0.6rem;
-        background: #f1f5f9;
+        background: var(--spice-section);
         border-radius: 6px;
         font-size: 0.8rem;
         font-weight: 600;
-        color: #475569;
+        color: var(--spice-muted);
         text-transform: capitalize;
     }
-    .payout-num { font-family: ui-monospace, monospace; font-size: 0.85rem; color: #334155; }
+    .payout-num { font-family: ui-monospace, monospace; font-size: 0.85rem; color: var(--spice-text); }
 </style>
 @endsection
 
