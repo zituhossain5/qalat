@@ -71,7 +71,10 @@ class CategoryImage
 
         try {
             File::ensureDirectoryExists(public_path($directory), 0755);
-            $image = Image::make($file->getRealPath())->orientate();
+            $image = Image::make($file->getRealPath());
+            if ($image->mime() === 'image/jpeg' && function_exists('exif_read_data')) {
+                $image->orientate();
+            }
             if ($field === 'icon') {
                 $image->fit(64, 64, fn ($constraint) => $constraint->upsize());
             }
