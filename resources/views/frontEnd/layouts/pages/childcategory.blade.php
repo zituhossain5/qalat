@@ -167,7 +167,7 @@
                                 @endif
                                 <div class="pro_img">
                                     <a href="{{ route('product', $value->slug) }}">
-                                        <x-picture product :src="$value->image ? $value->image->image : ''"
+                                        <x-picture product card :src="$value->image ? $value->image->image : ''"
                                             alt="{{ optional($value->image)->image_alt ?: $value->name }}" />
                                     </a>
                                 </div>

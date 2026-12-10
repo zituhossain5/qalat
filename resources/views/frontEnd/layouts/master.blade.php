@@ -716,7 +716,7 @@
                     {{-- Search --}}
                     <div class="bilai-main-header__search">
                         <form action="{{route('search')}}">
-                            <input type="text" placeholder="Search for cat food, accessories and more..." class="search_keyword search_click" name="keyword" autocomplete="off" />
+                            <input type="text" placeholder="Search your masala and more..." class="search_keyword search_click" name="keyword" autocomplete="off" />
                             <button type="submit" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></button>
                         </form>
                         <div class="search_result"></div>

@@ -494,25 +494,131 @@
 }
 .spice-campaign :is(.cam_order_now, .order_place):hover { background: var(--spice-hover); color: var(--spice-on-primary); }
 
-/* Keep the badge row and card height, and let the image use the rest of the media area. */
+/* Storefront product card media */
+.spice-storefront body .bilai-product-card {
+    height: auto;
+    min-height: 0;
+}
+
+.spice-storefront body .bilai-product-card .bilai-product-top {
+    position: absolute;
+    inset: 0 0 auto;
+    height: auto;
+    min-height: 0;
+    background: transparent;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.spice-storefront .bilai-product-top :is(a, button) {
+    pointer-events: auto;
+}
+
 html.spice-storefront body .bilai-product-card .bilai-product-image {
-    top: 64px;
-    inset-inline: 8px;
-    height: calc(var(--bilai-card-top-height, 252px) - 72px);
+    display: block !important;
+    position: relative;
+    inset: auto;
+    width: 100% !important;
+    height: auto;
+    aspect-ratio: 1 / 1 !important;
+    flex: none;
+    background: var(--bilai-card-bg-top);
+}
+
+.spice-storefront body .bilai-product-card .bilai-product-meta {
+    padding-block-start: 10px;
+}
+
+.spice-storefront .bilai-product-meta:not(:has(.bilai-cat-sold-pill))::before {
+    content: none;
+}
+
+.spice-storefront .bilai-product-image .bilai-card-soldout {
+    top: auto;
+    bottom: 8px;
+}
+
+.spice-storefront body .bilai-new-arrivals-section .bilai-na-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    height: auto;
+    min-height: 0;
+    border: 1px solid var(--spice-border);
     overflow: hidden;
 }
+
+.spice-storefront body .bilai-new-arrivals-section :is(.bilai-na-left, .bilai-na-info) {
+    height: auto;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+.spice-storefront body .bilai-new-arrivals-section .bilai-na-left {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+}
+
+.spice-storefront body .bilai-new-arrivals-section .bilai-na-badge {
+    top: 8px;
+}
+
+.spice-storefront body .bilai-new-arrivals-section .bilai-na-info {
+    padding-block-start: 10px;
+}
+
+.spice-storefront .bilai-new-arrivals-section .bilai-na-name {
+    flex: none;
+}
+
+/* Let legacy media reach the card edges while keeping the content gutter. */
+.spice-storefront .product_item:has(.pro_img) {
+    --product-card-gutter: 13px;
+    padding: 0 var(--product-card-gutter) var(--product-card-gutter);
+    overflow: hidden;
+}
+
+.spice-storefront body .product_item .pro_img {
+    width: calc(100% + 2 * var(--product-card-gutter));
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin-inline: calc(-1 * var(--product-card-gutter));
+}
+
+.spice-storefront :is(.bilai-product-card .bilai-product-image, .bilai-new-arrivals-section .bilai-na-left, .product_item .pro_img) {
+    overflow: hidden;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html.spice-storefront body :is(.bilai-product-card .bilai-product-image > a, .bilai-new-arrivals-section .bilai-na-img-wrap, .product_item .pro_img > a) {
+    position: absolute;
+    inset: 0;
+    display: block !important;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+}
+
+.spice-storefront :is(.bilai-product-image, .bilai-na-img-wrap, .pro_img) .bilai-picture {
+    display: contents;
+}
+
 html.spice-storefront body :is(.bilai-product-card .bilai-product-image, .bilai-na-img-wrap, .product_item .pro_img) img {
-    width: auto !important;
-    height: auto !important;
-    max-width: 100% !important;
-    max-height: 100% !important;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
     object-fit: contain;
     object-position: center;
-    margin: auto;
+    margin: 0 !important;
+    padding: 0;
     transform: none;
 }
-.spice-storefront .product_item .pro_img > a { display: grid; place-items: center; padding: 6px; }
-.spice-storefront .bilai-na-img-wrap { display: grid; place-items: center; overflow: hidden; }
+
 .spice-storefront body .bpd-main-img-col .dimage_item .block__pic {
     height: auto !important;
     width: auto;
@@ -520,13 +626,6 @@ html.spice-storefront body :is(.bilai-product-card .bilai-product-image, .bilai-
     max-height: min(540px, 65vh);
     object-fit: contain;
     margin: auto;
-}
-@media (max-width: 575px) {
-    html.spice-storefront body .bilai-product-card .bilai-product-image {
-        top: 49px;
-        inset-inline: 6px;
-        height: calc(var(--bilai-card-top-height, 190px) - 55px);
-    }
 }
 
 .spice-storefront {

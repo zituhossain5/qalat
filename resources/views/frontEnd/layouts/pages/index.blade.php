@@ -294,9 +294,9 @@
 
                 <div class="bilai-product-image">
                     <a href="{{ route('product', $value->slug) }}">
-                        <x-picture product :src="$value->image ? $value->image->image : ''"
+                        <x-picture product card :src="$value->image ? $value->image->image : ''"
                              alt="{{ optional($value->image)->image_alt ?: $value->name }}"
-                             width="170" height="156" decoding="async"
+                             decoding="async"
                              loading="{{ $key === 0 ? 'eager' : 'lazy' }}" />
                     </a>
                 </div>
@@ -394,9 +394,9 @@
 
                 <div class="bilai-product-image">
                     <a href="{{ route('product', $value->slug) }}">
-                        <x-picture product :src="$value->image ? $value->image->image : ''"
+                        <x-picture product card :src="$value->image ? $value->image->image : ''"
                              alt="{{ optional($value->image)->image_alt ?: $value->name }}"
-                             width="170" height="156" decoding="async"
+                             decoding="async"
                              loading="{{ $key === 0 ? 'eager' : 'lazy' }}" />
                     </a>
                 </div>
@@ -521,17 +521,17 @@
                 {{-- NEW badge — replace src with your SVG/PNG when ready --}}
                 <img src="{{ asset('public/frontEnd/images/NewIcon.svg') }}" class="bilai-na-badge" alt="New" width="64" height="64">
 
-                {{-- Left column: wishlist circle above product image --}}
+                {{-- Product image and wishlist overlay --}}
                 <div class="bilai-na-left">
                     <button class="bilai-na-wishlist" type="button" data-product-id="{{ $value->id }}" aria-label="Toggle wishlist" aria-pressed="false">
                         <i class="far fa-heart"></i>
                     </button>
                     <a href="{{ route('product', $value->slug) }}" class="bilai-na-img-wrap">
-                        <x-picture product :src="$value->image?->image" alt="{{ optional($value->image)->image_alt ?: $value->name }}" decoding="async" loading="lazy" />
+                        <x-picture product card :src="$value->image?->image" alt="{{ optional($value->image)->image_alt ?: $value->name }}" decoding="async" loading="lazy" />
                     </a>
                 </div>
 
-                {{-- Right column: sold → name → category+stars → price → actions --}}
+                {{-- Product information --}}
                 <div class="bilai-na-info">
                     @if($value->sold && $value->sold > 0)
                     <span class="bilai-na-sold">{{ $value->sold }} Sold</span>
@@ -684,9 +684,9 @@
 
                         <div class="bilai-product-image">
                             <a href="{{ route('product', $value->slug) }}">
-                                <x-picture product :src="$value->image ? $value->image->image : ''"
+                                <x-picture product card :src="$value->image ? $value->image->image : ''"
                                      alt="{{ optional($value->image)->image_alt ?: $value->name }}"
-                                     width="170" height="156" decoding="async"
+                                     decoding="async"
                                      loading="{{ $key === 0 ? 'eager' : 'lazy' }}" />
                             </a>
                         </div>

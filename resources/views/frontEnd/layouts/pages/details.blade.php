@@ -968,11 +968,6 @@ input.bpd-btn { cursor: pointer; }
         scroll-snap-align: start;
     }
 
-    .bpd-related-section .bilai-product-image {
-        height: 170px;
-        max-width: 100%;
-    }
-
     .bpd-related-section .bilai-product-title {
         font-size: 14px;
         line-height: 20px;
@@ -1622,7 +1617,7 @@ input.bpd-btn { cursor: pointer; }
                 </div>
                 <div class="bilai-product-image">
                     <a href="{{ route('product', $value->slug) }}">
-                        <x-picture product :src="$value->image ? $value->image->image : ''"
+                        <x-picture product card :src="$value->image ? $value->image->image : ''"
                              alt="{{ optional($value->image)->image_alt ?: $value->name }}"
                              loading="{{ $loop->first ? 'eager' : 'lazy' }}" />
                     </a>

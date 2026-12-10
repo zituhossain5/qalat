@@ -13,6 +13,7 @@ use App\Support\StorefrontColors;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
@@ -136,6 +137,36 @@ class StorefrontAppearanceTest extends TestCase
             if ($path) {
                 File::delete([public_path($path), public_path($path.'.webp')]);
             }
+        }
+    }
+
+    public function test_product_card_uses_a_sharp_image_source(): void
+    {
+        $original = 'storage/framework/testing/card-photo-'.uniqid().'.png';
+        $thumbnail = 'storage/framework/testing/card-thumbnail-'.uniqid().'.png';
+        $files = [
+            $original => UploadedFile::fake()->image('original.png', 1400, 900),
+            $original.'.webp' => UploadedFile::fake()->image('wide.webp', 800, 514),
+            $thumbnail => UploadedFile::fake()->image('original.png', 1400, 900),
+            $thumbnail.'.webp' => UploadedFile::fake()->image('small.webp', 170, 109),
+        ];
+
+        try {
+            foreach ($files as $path => $image) {
+                File::copy($image->getPathname(), base_path($path));
+            }
+
+            $component = '<x-picture product card :src="$image" />';
+            $sharp = Blade::render($component, ['image' => $original]);
+            $this->assertStringContainsString('srcset="'.asset($original.'.webp').'"', $sharp);
+            $this->assertStringContainsString('media="(max-resolution: 1dppx)"', $sharp);
+            $this->assertStringContainsString('src="'.asset($original).'"', $sharp);
+
+            $undersized = Blade::render($component, ['image' => $thumbnail]);
+            $this->assertStringNotContainsString('srcset=', $undersized);
+            $this->assertStringContainsString('src="'.asset($thumbnail).'"', $undersized);
+        } finally {
+            File::delete(array_map(base_path(...), array_keys($files)));
         }
     }
 
