@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\Banner;
 use App\Models\BannerCategory;
-use App\Support\ImageSize;
 use Illuminate\Support\Facades\Schema;
 
 class HeroBannerService
@@ -24,8 +23,6 @@ class HeroBannerService
             ->whereHas('category', fn ($query) => $query->where('placement_key', $placementKey))
             ->latest('id')
             ->get(['id', 'category_id', 'image', 'image_alt', 'title', 'link'])
-            ->first(function (Banner $banner) {
-                return filled($banner->image) && ImageSize::of($banner->image) !== null;
-            });
+            ->first(fn (Banner $banner) => $banner->media() !== null);
     }
 }

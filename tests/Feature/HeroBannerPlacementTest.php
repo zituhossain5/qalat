@@ -28,17 +28,15 @@ class HeroBannerPlacementTest extends TestCase
         parent::setUp();
         $this->imagePath = 'public/uploads/banner/hero-test-'.Str::uuid().'.png';
         File::ensureDirectoryExists(base_path('public/uploads/banner'));
-        File::put(base_path($this->imagePath), base64_decode(
-            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9WlS4skAAAAASUVORK5CYII='
-        ));
+        UploadedFile::fake()->image('hero.png', 1, 1)->move(dirname(base_path($this->imagePath)), basename($this->imagePath));
         Cache::forget(Banner::HOMEPAGE_CACHE_KEY);
     }
 
     protected function tearDown(): void
     {
-        File::delete(base_path($this->imagePath));
+        File::delete([base_path($this->imagePath), base_path($this->imagePath.'.webp')]);
         foreach ($this->uploadedPaths as $path) {
-            File::delete(base_path($path));
+            File::delete([base_path($path), base_path($path.'.webp')]);
         }
         Cache::forget(Banner::HOMEPAGE_CACHE_KEY);
         parent::tearDown();

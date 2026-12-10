@@ -58,13 +58,88 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 @endpush
 
+@push('css_after')
+<style>
+    .bilai-home .bilai-hero-section { padding-block: 0; }
+    .bilai-home .bilai-hero-image { height: auto; min-height: 0; border-radius: 0; }
+    .bilai-home .bilai-hero-image a { display: block; }
+    .bilai-home .bilai-hero-image img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        aspect-ratio: auto var(--hero-image-ratio);
+        object-fit: contain;
+    }
+    .bilai-home .bilai-hero-owl .owl-dots { display: flex; justify-content: center; }
+    .bilai-home .bilai-hero-owl .owl-dot { width: 24px; height: 24px; }
+    .bilai-home .bilai-hero-owl .owl-dot span {
+        display: block;
+        width: 8px;
+        height: 8px;
+        margin: auto;
+        border-radius: 50%;
+        background: var(--spice-control-border);
+    }
+    .bilai-home .bilai-hero-owl .owl-dot.active span { background: var(--spice-primary-ink); }
+    @media (max-width: 768px) {
+        .bilai-home .bilai-hero-owl :is(.owl-prev, .owl-next) { width: 32px; height: 32px; font-size: 16px; }
+        .bilai-home :is(.floating-cart-widget, .chat-widget) { translate: 0 var(--hero-widget-offset, 0px); }
+        .bilai-home .floating-cart-widget { transition-property: background-color, color, width; }
+        .bilai-home .hero-widget-obscured { visibility: hidden; }
+    }
+</style>
+@endpush
+
+@if($sliders->isNotEmpty())
+@push('script')
+<script>
+    (() => {
+        const hero = document.querySelector('.bilai-hero-section');
+        const navigation = document.querySelector('.mobile_bottom_nav');
+        const widgets = document.querySelectorAll('.floating-cart-widget, .chat-widget');
+        const mobile = matchMedia('(max-width: 768px)');
+        let frame = 0;
+
+        const adjust = () => {
+            frame = 0;
+            const area = hero.getBoundingClientRect();
+            const limit = innerHeight - navigation.offsetHeight;
+
+            widgets.forEach(widget => {
+                const bounds = widget.getBoundingClientRect();
+                const previousOffset = mobile.matches ? parseFloat(widget.style.getPropertyValue('--hero-widget-offset')) || 0 : 0;
+                const top = bounds.top - previousOffset;
+                const bottom = bounds.bottom - previousOffset;
+                const overlaps = mobile.matches && bounds.width > 0 && area.top < bottom && area.bottom > top
+                    && area.left < bounds.right && area.right > bounds.left;
+                const offset = overlaps ? area.bottom + 8 - top : 0;
+                const obscured = overlaps && bottom + offset > limit;
+
+                widget.style.setProperty('--hero-widget-offset', `${obscured ? 0 : offset}px`);
+                widget.classList.toggle('hero-widget-obscured', obscured);
+            });
+        };
+        const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(adjust);
+        };
+
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule);
+        if ('ResizeObserver' in window) {
+            const observer = new ResizeObserver(schedule);
+            observer.observe(hero);
+            widgets.forEach(widget => observer.observe(widget));
+        }
+        schedule();
+    })();
+</script>
+@endpush
+@endif
+
 @push('seo')
 @if($sliders->isNotEmpty())
-{{-- LCP: start downloading the first hero slide before CSS/JS are parsed (the same file <x-picture> will pick) --}}
-@php
-    $heroWebp = \App\Support\WebpVariant::src($sliders->first()->image);
-@endphp
-<link rel="preload" as="image" href="{{ str_replace([' ', ','], ['%20', '%2C'], asset($heroWebp ?? $sliders->first()->image)) }}" @if($heroWebp) type="image/webp" @endif fetchpriority="high">
+<link rel="preload" as="image" href="{{ $sliders->first()['image']->url() }}" fetchpriority="high">
 @endif
 <meta name="app-url" content="{{ $homeUrl }}" />
 <meta name="robots" content="index, follow" />
@@ -92,53 +167,30 @@
 @if($heroTopBanner)
     @include('frontEnd.layouts.partials.hero-promo-banner', ['banner' => $heroTopBanner, 'placement' => 'top'])
 @endif
-{{-- HERO SLIDER --}}
+@if($sliders->isNotEmpty())
 <section class="bilai-hero-section">
-    <div class="main_slider owl-carousel bilai-hero-owl">
-        @foreach ($sliders as $key => $value)
-        <div class="slider-item">
-            <div class="bilai-hero-slide">
-                    <!-- <div class="bilai-hero-content" style="background-image: url('{{ asset('public/frontEnd/images/sliderContent.png') }}');">
-                        @if($value->title)
-                            @if($key === 0)
-                            <h1 class="bilai-hero-title">
-                                {{ $value->title }}
-                                @if($value->highlight_text)
-                                <span class="bilai-hero-highlight">{{ $value->highlight_text }}</span>
-                                @endif
-                            </h1>
-                            @else
-                            <h2 class="bilai-hero-title">
-                                {{ $value->title }}
-                                @if($value->highlight_text)
-                                <span class="bilai-hero-highlight">{{ $value->highlight_text }}</span>
-                                @endif
-                            </h2>
-                            @endif
-                        @endif
-                        @if($value->description)
-                        <p class="bilai-hero-desc">{{ $value->description }}</p>
-                        @endif
-                        @if($value->button_text)
-                        <a href="{{ $value->button_link ?: $value->link }}" class="bilai-hero-btn">
-                            {{ $value->button_text }} &rarr;
-                        </a>
-                        @endif
-                    </div> -->
+    <div @class(['main_slider owl-carousel bilai-hero-owl' => $sliders->count() > 1])>
+        @foreach ($sliders as ['banner' => $banner, 'image' => $image])
+            <div class="slider-item">
                 <div class="bilai-hero-image">
-                    {{-- First slide is the LCP image: high priority, never lazy. CSS fixes its box size. --}}
-                    <x-picture :src="$value->image"
-                         alt="{{ $value->image_alt ?: ($value->title ?: 'Hero Slide') }}"
-                         :size="\App\Support\ImageSize::of($value->image) ?? [1920, 675]"
-                         decoding="async"
-                         :fetchpriority="$key === 0 ? 'high' : null"
-                         :loading="$key === 0 ? 'eager' : 'lazy'" />
+                    @php
+                        $link = $banner->destination();
+                    @endphp
+                    @if($link)<a href="{{ $link }}">@endif
+                    <img src="{{ $image->url() }}"
+                         alt="{{ $banner->image_alt ?: ($banner->title ?: 'Hero Slide') }}"
+                         width="{{ $image->width }}" height="{{ $image->height }}"
+                         style="--hero-image-ratio: {{ $image->width }} / {{ $image->height }}"
+                         loading="{{ $loop->first ? 'eager' : 'lazy' }}"
+                         @if($loop->first) fetchpriority="high" @endif
+                         decoding="async">
+                    @if($link)</a>@endif
                 </div>
             </div>
-        </div>
         @endforeach
     </div>
 </section>
+@endif
 
 @if($heroBottomBanner)
     @include('frontEnd.layouts.partials.hero-promo-banner', ['banner' => $heroBottomBanner, 'placement' => 'bottom'])
@@ -174,13 +226,13 @@
             <div class="col-sm-12">
                 <div class="bottoads_inner">
                     @foreach ($sliderbottomads as $value)
+                        @php
+                            $image = $value->media();
+                        @endphp
+                        @continue($image === null)
                         <div class="ads_item">
                             <a href="{{ $value->link }}">
-                                <x-picture :src="$value->image"
-                                     alt="{{ $value->image_alt ?: ($value->title ?: (optional($generalsetting)->name ?? 'Bilai Ghor') . ' offer') }}"
-                                     class="img-fluid"
-                                     :size="\App\Support\ImageSize::of($value->image)"
-                                     loading="lazy" />
+                                <img src="{{ $image->url() }}" alt="{{ $value->image_alt ?: ($value->title ?: (optional($generalsetting)->name ?? 'Bilai Ghor') . ' offer') }}" class="img-fluid" width="{{ $image->width }}" height="{{ $image->height }}" loading="lazy" decoding="async">
                             </a>
                         </div>
                     @endforeach
@@ -430,13 +482,13 @@
     <div class="bilai-home-banner__inner">
         <div class="bilai-home-banner__items">
             @foreach($homepageads as $homeads)
+            @php
+                $image = $homeads->media();
+            @endphp
+            @continue($image === null)
             <div class="bilai-home-banner__item">
                 <a href="{{ $homeads->link }}?sold=show">
-                    <x-picture class="img-fluid w-100"
-                         :src="$homeads->image"
-                         alt="{{ $homeads->image_alt ?: ($homeads->title ?: (optional($generalsetting)->name ?? 'Bilai Ghor') . ' offer') }}"
-                         :size="\App\Support\ImageSize::of($homeads->image)" decoding="async"
-                         loading="lazy" />
+                    <img src="{{ $image->url() }}" alt="{{ $homeads->image_alt ?: ($homeads->title ?: (optional($generalsetting)->name ?? 'Bilai Ghor') . ' offer') }}" class="img-fluid w-100" width="{{ $image->width }}" height="{{ $image->height }}" loading="lazy" decoding="async">
                 </a>
             </div>
             @endforeach
@@ -764,13 +816,13 @@
     <div class="bilai-home-banner__inner">
         <div class="bilai-home-banner__items">
             @foreach($homepageads2 as $homeads2)
+            @php
+                $image = $homeads2->media();
+            @endphp
+            @continue($image === null)
             <div class="bilai-home-banner__item">
                 <a href="{{ $homeads2->link }}?sold=show">
-                    <x-picture class="img-fluid w-100"
-                         :src="$homeads2->image"
-                         alt="Homepage Ads 2"
-                         :size="\App\Support\ImageSize::of($homeads2->image)" decoding="async"
-                         loading="lazy" />
+                    <img src="{{ $image->url() }}" alt="Homepage Ads 2" class="img-fluid w-100" width="{{ $image->width }}" height="{{ $image->height }}" loading="lazy" decoding="async">
                 </a>
             </div>
             @endforeach

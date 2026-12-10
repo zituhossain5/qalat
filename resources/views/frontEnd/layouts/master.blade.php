@@ -1706,11 +1706,12 @@ window.addEventListener('pageshow', function (e) {
 		
 		<script>
     $(document).ready(function() {
-        bilaiOwlWhenNear($(".main_slider"), {
+        bilaiOwlWhenNear($(".bilai-hero-owl"), {
             items: 1,
             loop: true,
-            dots: false,
-            autoplay: true,
+            dots: true,
+            autoHeight: true,
+            autoplay: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
             nav: true,
             autoplayHoverPause: false,
             margin: 0,

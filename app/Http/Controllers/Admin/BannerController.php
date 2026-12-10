@@ -6,12 +6,11 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\BannerCategory;
 use App\Models\Banner;
+use App\Support\BannerImage;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Toastr;
-use Image;
-use File;
 class BannerController extends Controller
 {
     function __construct()
@@ -35,12 +34,22 @@ class BannerController extends Controller
     public function store(Request $request)
     {
         $input = $this->validatedBanner($request, true);
-        DB::transaction(function () use ($request, $input) {
-            $this->assertPlacementAvailable((int) $input['category_id'], $input['status']);
-            $input['image'] = $this->storeImage($request);
-            Banner::create($input);
-        });
-        Toastr::success('Success','Data insert successfully');
+        $input['image'] = BannerImage::store($request->file('image'));
+
+        try {
+            DB::transaction(function () use ($input) {
+                $this->assertPlacementAvailable((int) $input['category_id'], $input['status']);
+                if (! Banner::create($input)->exists) {
+                    throw new \RuntimeException('Banner creation was cancelled.');
+                }
+                $this->afterSave();
+            });
+        } catch (\Throwable $exception) {
+            BannerImage::discard($input['image']);
+            throw $exception;
+        }
+
+        Toastr::success('Banner created successfully.', 'Success');
         return redirect()->route('banners.index');
     }
     
@@ -54,25 +63,29 @@ class BannerController extends Controller
     public function update(Request $request)
     {
         $input = $this->validatedBanner($request, false);
-        $update_data = Banner::findOrFail($request->validate(['id' => 'required|integer|exists:banners,id'])['id']);
-        $oldImage = $update_data->image;
-        DB::transaction(function () use ($request, $input, $update_data) {
-            $this->assertPlacementAvailable((int) $input['category_id'], $input['status'], $update_data->id);
-            if ($request->hasFile('image')) {
-                $input['image'] = $this->storeImage($request);
-            }
-            $update_data->update($input);
-        });
+        $id = (int) $request->validate(['id' => 'required|integer|exists:banners,id'])['id'];
         if ($request->hasFile('image')) {
-            $oldFile = realpath(base_path((string) $oldImage));
-            $uploadRoot = realpath(base_path('public/uploads/banner'));
-            if ($oldFile && $uploadRoot && str_starts_with($oldFile, $uploadRoot.DIRECTORY_SEPARATOR)
-                && ! Banner::where('image', $oldImage)->exists()) {
-                File::delete($oldFile);
-            }
+            $input['image'] = BannerImage::store($request->file('image'));
         }
 
-        Toastr::success('Success','Data update successfully');
+        try {
+            DB::transaction(function () use ($id, $input) {
+                $this->assertPlacementAvailable((int) $input['category_id'], $input['status'], $id);
+                $banner = Banner::lockForUpdate()->findOrFail($id);
+                $previousImage = $banner->image;
+                if (! $banner->update($input)) {
+                    throw new \RuntimeException('Banner update was cancelled.');
+                }
+                $this->afterSave(isset($input['image']) ? $previousImage : null);
+            });
+        } catch (\Throwable $exception) {
+            if (isset($input['image'])) {
+                BannerImage::discard($input['image']);
+            }
+            throw $exception;
+        }
+
+        Toastr::success('Banner updated successfully.', 'Success');
         return redirect()->route('banners.index');
     }
  
@@ -91,6 +104,7 @@ class BannerController extends Controller
             $this->assertPlacementAvailable((int) $active->category_id, 1, $active->id);
             $active->status = 1;
             $active->save();
+            $this->afterSave();
         });
         Toastr::success('Success','Data active successfully');
         return redirect()->back();
@@ -109,7 +123,7 @@ class BannerController extends Controller
             'category_id' => 'required|integer|exists:banner_categories,id',
             'link' => 'required|string|max:255',
             'image_alt' => ($creating ? 'required' : 'nullable').'|string|max:255',
-            'image' => ($creating ? 'required' : 'nullable').'|image|mimes:jpeg,png,webp,gif|max:10240',
+            'image' => ($creating ? 'required' : 'nullable').'|'.BannerImage::RULES,
             'status' => 'sometimes|boolean',
             'title' => 'nullable|string|max:255',
             'highlight_text' => 'nullable|string|max:255',
@@ -117,6 +131,10 @@ class BannerController extends Controller
             'button_text' => 'nullable|string|max:255',
             'button_link' => 'nullable|string|max:255',
             'sort_order' => 'nullable|integer|min:0',
+        ], [
+            'image.dimensions' => 'The banner must be no larger than 6000 × 6000 pixels.',
+            'image.max' => 'The banner must be 10 MB or smaller.',
+            'image.uploaded' => 'The server did not receive the full image. Check the file size and try again.',
         ]);
         $link = trim($input['link']);
         $this->validateDestination($link, 'link');
@@ -131,8 +149,7 @@ class BannerController extends Controller
 
     private function validateDestination(string $link, string $field): void
     {
-        if ($link === '' || str_starts_with($link, '//') || preg_match('/[\x00-\x1F\x7F]/', $link)
-            || (preg_match('/^[a-z][a-z0-9+.-]*:/i', $link) && ! preg_match('#^https?://#i', $link))) {
+        if (! Banner::allowsDestination($link)) {
             throw ValidationException::withMessages([$field => 'Enter a safe website URL or local path.']);
         }
     }
@@ -151,13 +168,17 @@ class BannerController extends Controller
         }
     }
 
-    private function storeImage(Request $request): string
+    private function afterSave(?string $previousImage = null): void
     {
-        $directory = base_path('public/uploads/banner');
-        File::ensureDirectoryExists($directory);
-        $file = $request->file('image');
-        $name = Str::uuid().'.'.$file->extension();
-        $file->move($directory, $name);
-        return 'public/uploads/banner/'.$name;
+        DB::afterCommit(function () use ($previousImage) {
+            try {
+                Cache::forget(Banner::HOMEPAGE_CACHE_KEY);
+                if ($previousImage !== null) {
+                    BannerImage::removeUnused($previousImage);
+                }
+            } catch (\Throwable $exception) {
+                report($exception);
+            }
+        });
     }
 }

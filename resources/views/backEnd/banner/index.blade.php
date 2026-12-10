@@ -24,17 +24,20 @@
         color: #444;
         font-size: 14px;
     }
-    .banner-thumb {
+    .banner-thumb, .banner-thumb-empty {
         width: 80px;
         height: 45px;
-        object-fit: cover;
         border-radius: 6px;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        transition: transform 0.2s;
+        background: var(--spice-section);
     }
-    .banner-thumb:hover {
-        transform: scale(1.1);
+    .banner-thumb { display: block; object-fit: contain; }
+    .banner-thumb-empty {
+        display: grid;
+        place-items: center;
+        color: var(--spice-muted);
+        font-size: 11px;
     }
+    .banner-thumb[hidden], .banner-thumb-empty[hidden] { display: none; }
     .status-badge {
         padding: 5px 12px;
         border-radius: 30px;
@@ -97,10 +100,13 @@
                             <tr>
                                 <td>{{$loop->iteration}}</td>
                                 <td>
-                                    @if(\App\Support\ImageSize::of($value->image))
-                                        <img src="{{ asset($value->image) }}" class="banner-thumb" alt="{{ $value->image_alt ?: 'Banner preview' }}">
-                                    @else
-                                        <span class="text-danger small">Image missing</span>
+                                    @php
+                                        $image = $value->media();
+                                    @endphp
+                                    <span class="banner-thumb-empty" @if($image) hidden @endif>Unavailable</span>
+                                    @if($image)
+                                        <img src="{{ $image->url() }}" class="banner-thumb" width="80" height="45" alt="{{ $value->image_alt ?: 'Banner preview' }}"
+                                             onerror="this.hidden = true; this.previousElementSibling.hidden = false;">
                                     @endif
                                 </td>
                                 <td>

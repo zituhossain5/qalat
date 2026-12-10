@@ -199,6 +199,10 @@ Route::get('/sitemap.xml', function () {
     ]);
 })->name('sitemap.xml');
 
+Route::get('/media/banners/{key}', [PublicUploadImageController::class, 'banner'])
+    ->where('key', '[A-Za-z0-9_-]{1,384}')
+    ->name('banner.media');
+
 // Serve these images even when the web server has a separate document root.
 foreach (PublicUploadImageController::FOLDERS as $folder) {
     foreach (['/public/uploads/', '/uploads/'] as $prefix) {

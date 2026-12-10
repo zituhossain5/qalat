@@ -46,6 +46,8 @@
         /* Removed max-height restriction to allow full viewing of large banners, 
            or you can set it if you want to limit vertical scrolling */
     }
+    .real-view-image[hidden], .banner-preview-empty[hidden] { display: none; }
+    .banner-preview-empty { padding: 40px 16px 75px; color: var(--spice-muted); }
     
     /* Upload Button Overlay */
     .upload-overlay-btn {
@@ -167,13 +169,25 @@
                 <div class="studio-card">
                     
                     <div class="image-canvas-wrapper">
-                        <img id="realPreview" src="{{asset($edit_data->image)}}" class="real-view-image" alt="Banner Preview">
+                        @php
+                            $image = $edit_data->media();
+                        @endphp
+                        <div id="emptyState" class="banner-preview-empty" @if($image) hidden @endif>
+                            The current image is unavailable. Choose a replacement to update this banner.
+                        </div>
+                        <img id="realPreview" @if($image) src="{{ $image->url() }}" @else hidden @endif class="real-view-image"
+                             alt="{{ $edit_data->image_alt ?: 'Banner Preview' }}"
+                             onload="this.hidden = false; document.getElementById('emptyState').hidden = true;"
+                             onerror="this.hidden = true; document.getElementById('emptyState').hidden = false;">
                         
                         <label class="upload-overlay-btn" for="imageUpload">
                             <i class="fe-camera"></i> <span>Change Image</span>
                         </label>
                         <input type="file" name="image" id="imageUpload" class="d-none" accept="image/jpeg,image/png,image/webp,image/gif" onchange="updateCanvas(this)">
                     </div>
+                    @error('image')
+                        <div class="text-center bg-soft-danger text-danger p-2 small fw-bold" role="alert">{{ $message }}</div>
+                    @enderror
 
                     <div class="settings-area">
                         {{-- Every banner type (hero slide or ad) has its own alt text. --}}
@@ -288,7 +302,7 @@
         }
     }
 
-    var SLIDER_CATEGORY_ID = '1';
+    var SLIDER_CATEGORY_ID = @json((string) \App\Models\BannerCategory::SLIDER);
     function toggleSliderFields() {
         var selected = document.querySelector('input[name="category_id"]:checked');
         var fields = document.getElementById('sliderContentFields');

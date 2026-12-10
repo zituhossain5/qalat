@@ -66,6 +66,26 @@ class FrontendController extends Controller
         $data = Cache::remember($cacheKey, $cacheMinutes * 60, function () {
             return $this->getHomepageData();
         });
+        $data['sliders'] = Banner::where(['status' => 1, 'category_id' => BannerCategory::SLIDER])
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get(['id', 'image', 'link', 'title', 'image_alt'])
+            ->map(function (Banner $banner) {
+                $image = $banner->media();
+                if ($image !== null) {
+                    return ['banner' => $banner, 'image' => $image];
+                }
+
+                $key = 'missing-slider:'.sha1($banner->id.'|'.$banner->image);
+                if (Cache::add($key, true, now()->addHour())) {
+                    Log::warning('Active slider image is unavailable.', ['banner_id' => $banner->id, 'image' => $banner->image]);
+                }
+
+                return null;
+            })
+            ->filter()
+            ->values();
+
         return view('frontEnd.layouts.pages.index', $data);
     }
 
@@ -102,11 +122,6 @@ class FrontendController extends Controller
             ->get();
 
         // Banners
-        $sliders = Banner::where(['status' => 1, 'category_id' => 1])
-            ->select('id', 'image', 'link', 'title', 'highlight_text', 'description', 'button_text', 'button_link', 'sort_order', 'image_alt')
-            ->orderBy('sort_order', 'ASC')
-            ->orderBy('id', 'ASC')
-            ->get();
         $heroBanners = app(HeroBannerService::class);
         $heroTopBanner = $heroBanners->active(BannerCategory::HERO_TOP);
         $heroBottomBanner = $heroBanners->active(BannerCategory::HERO_BOTTOM);
@@ -267,7 +282,6 @@ $brands = Brand::where('status', 1)
             'seo',
             'generalsetting',
             'menucategories',
-            'sliders',
             'heroTopBanner',
             'heroBottomBanner',
             'brands',

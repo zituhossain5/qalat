@@ -182,7 +182,8 @@
                             <small>Upload a banner to see preview here</small>
                         </div>
 
-                        <img id="realPreview" src="#" class="real-view-image" alt="Banner Preview">
+                        <img id="realPreview" class="real-view-image" alt="Banner Preview"
+                             onerror="this.style.display = 'none'; document.getElementById('emptyState').style.display = '';">
                         
                         <label class="upload-overlay-btn" for="imageUpload">
                             <i class="fe-upload-cloud"></i> <span>Upload Image</span>
@@ -312,7 +313,7 @@
     }
 
     // Show slider content fields only when Hero Slider category is selected
-    var SLIDER_CATEGORY_ID = '1';
+    var SLIDER_CATEGORY_ID = @json((string) \App\Models\BannerCategory::SLIDER);
     function toggleSliderFields() {
         var selected = document.querySelector('input[name="category_id"]:checked');
         var fields = document.getElementById('sliderContentFields');
