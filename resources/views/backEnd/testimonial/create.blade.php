@@ -60,7 +60,7 @@
                         <div class="mb-3">
                             <label class="form-label">Image <span class="text-danger">*</span></label>
                             <div class="image-upload-box" onclick="document.getElementById('image').click()">
-                                <input type="file" name="image[]" id="image" class="d-none" accept="image/*" multiple onchange="readURL(this)" required>
+                                <input type="file" data-image-purpose="testimonial" name="image[]" id="image" class="d-none" accept="image/*" multiple onchange="readURL(this)" required>
                                 <div id="upload_placeholder" class="upload-placeholder">
                                     <i class="fe-upload-cloud"></i>
                                     <p>Click to upload review screenshots</p>

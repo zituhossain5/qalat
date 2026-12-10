@@ -28,7 +28,7 @@ class AdminUserProfileUpdateTest extends TestCase
                 'password_confirmation' => '',
                 'status' => 0,
                 'roles' => [],
-                'image' => UploadedFile::fake()->image('updated.png'),
+                'image' => UploadedFile::fake()->image('updated.png', 40, 40),
             ])->assertRedirect(route('users.index'))->assertSessionHasNoErrors();
 
             $user->refresh();
@@ -61,7 +61,7 @@ class AdminUserProfileUpdateTest extends TestCase
         try {
             $this->withoutExceptionHandling()->actingAs($user, 'admin')->post(route('users.update'), [
                 'hidden_id' => $user->id,
-                'image' => UploadedFile::fake()->image('updated.png'),
+                'image' => UploadedFile::fake()->image('updated.png', 40, 40),
             ]);
             $this->fail('The database error should propagate.');
         } catch (RuntimeException $exception) {

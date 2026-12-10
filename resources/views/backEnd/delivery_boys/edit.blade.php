@@ -13,7 +13,7 @@
             <div class="mb-3"><label class="form-label">Commission per delivery (৳) *</label><input type="number" name="commission_per_delivery" class="form-control" value="{{ old('commission_per_delivery', $edit_data->commission_per_delivery) }}" min="0" step="0.01" required></div>
             <div class="mb-3"><label class="form-label">Reference monthly salary (৳)</label><input type="number" name="monthly_salary_amount" class="form-control" value="{{ old('monthly_salary_amount', $edit_data->monthly_salary_amount) }}" min="0" step="0.01"></div>
             <div class="mb-3"><label class="form-label">Status</label><select name="status" class="form-control"><option value="1" @selected($edit_data->status==1)>Active</option><option value="0" @selected($edit_data->status==0)>Inactive</option></select></div>
-            <div class="mb-3"><label class="form-label">Photo</label><input type="file" name="image" class="form-control" accept="image/*"></div>
+            <div class="mb-3"><label class="form-label">Photo</label><input type="file" data-image-purpose="profile" name="image" class="form-control" accept="image/*"></div>
             <button class="btn btn-primary">Update</button>
             <a href="{{ route('admin.delivery-boys.index') }}" class="btn btn-light">Back</a>
         </form>

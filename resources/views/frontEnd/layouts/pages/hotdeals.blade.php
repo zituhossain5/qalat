@@ -60,7 +60,7 @@
                     <div class="product_item wist_item wow zoomIn" data-wow-duration="1.5s"
                             data-wow-delay="0.{{ $key }}s">
                         <div class="product_item_inner">
-                            @if($value->old_price)
+                            @if($value->old_price > $value->new_price)
                             <div class="sale-badge">
                                 <div class="sale-badge-inner">
                                     <div class="sale-badge-box">
@@ -78,7 +78,7 @@
 
                             <div class="pro_img">
                                 <a href="{{ route('product', $value->slug) }}">
-                                    <x-picture :src="$value->image ? $value->image->image : ''"
+                                    <x-picture product :src="$value->image ? $value->image->image : ''"
                                         alt="{{ optional($value->image)->image_alt ?: $value->name }}" />
                                 </a>
                             </div>

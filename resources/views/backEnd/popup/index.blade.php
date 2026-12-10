@@ -181,11 +181,10 @@
                         <label class="form-label fw-bold text-dark">পপআপ ইমেজ <span class="text-danger">*</span></label>
                         <p class="small text-muted mb-2">প্রমোশনাল ইমেজ আপলোড করুন - পুরো ইমেজটাই পপআপ হিসেবে দেখা যাবে (FABRILIFE/bKash স্টাইলে)</p>
                         <div class="upload-area" onclick="document.getElementById('imageInput').click()">
-                            <input type="file" name="image" id="imageInput" class="d-none" accept="image/*" onchange="previewImage(this)" required>
+                            <input type="file" data-image-purpose="popup" data-image-gif name="image" id="imageInput" class="d-none" accept="image/*" data-image-preview="imgPreview" data-image-empty="uploadPlaceholder" required>
                             <div id="uploadPlaceholder">
                                 <i class="fas fa-cloud-upload-alt upload-icon"></i>
                                 <p class="mb-1 text-dark fw-bold">ক্লিক করে ইমেজ আপলোড করুন</p>
-                                <small class="text-muted d-block" style="font-size: 11px;">JPG, PNG, GIF, WebP (max 5MB) • Recommended: 800x600px বা বড়</small>
                             </div>
                             <img id="imgPreview" class="preview-img" src="#" alt="Preview">
                         </div>
@@ -259,18 +258,6 @@
 {{-- 4. JavaScript --}}
 <script>
     // Image Preview Function
-    function previewImage(input) {
-        if (input.files && input.files[0]) {
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                document.getElementById('uploadPlaceholder').style.display = 'none';
-                var img = document.getElementById('imgPreview');
-                img.src = e.target.result;
-                img.style.display = 'block';
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
 
     // Auto Open Modal if Validation Fails
     @if($errors->any())

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\ImageUpload;
 use Illuminate\Http\Request;
 use App\Models\Popup;
 use App\Support\SafeUpload;
@@ -21,7 +22,7 @@ class PopupController extends Controller
     {
         // ভ্যালিডেশন - শুধু ইমেজ বাধ্যতামূলক
         $request->validate([
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
+            'image' => ImageUpload::rules('popup', true, gif: true),
             'image_alt' => 'required|string|max:255',
         ]);
 
@@ -64,18 +65,15 @@ class PopupController extends Controller
     {
         $request->validate([
             'hidden_id' => 'required|integer|exists:popups,id',
-            'image'     => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
+            'image'     => ImageUpload::rules('popup', gif: true),
             'image_alt' => 'nullable|string|max:255',
         ]);
 
         $popup = Popup::findOrFail($request->hidden_id);
 
+        $previous = $popup->image;
         if ($request->hasFile('image')) {
             $new_name = SafeUpload::move($request->file('image'), public_path('uploads/popup'), '', SafeUpload::IMAGES, 'image');
-
-            if ($popup->image && File::exists(public_path($popup->image))) {
-                File::delete(public_path($popup->image));
-            }
 
             $popup->image = 'uploads/popup/' . $new_name;
         }
@@ -88,6 +86,10 @@ class PopupController extends Controller
             $popup->link = $request->link;
             $popup->status = $request->has('status') ? 1 : 0;
         $popup->save();
+        if ($previous !== $popup->image && preg_match('~^uploads/popup/[^/\\\\]+$~D', (string) $previous)
+            && ! Popup::where('image', $previous)->exists()) {
+            File::delete(public_path($previous));
+        }
 
         if(function_exists('toastr')){
             \Toastr::success('Popup Updated Successfully');

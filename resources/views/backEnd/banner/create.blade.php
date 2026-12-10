@@ -188,8 +188,9 @@
                         <label class="upload-overlay-btn" for="imageUpload">
                             <i class="fe-upload-cloud"></i> <span>Upload Image</span>
                         </label>
-                        <input type="file" name="image" id="imageUpload" class="d-none" accept="image/jpeg,image/png,image/webp,image/gif" onchange="updateCanvas(this)" required>
+                        <input type="file" data-image-purpose="banner" data-image-gif data-image-hint="banner-image-feedback" data-image-preview="realPreview" data-image-empty="emptyState" name="image" id="imageUpload" class="d-none" accept="image/jpeg,image/png,image/webp,image/gif" required>
                     </div>
+                    <div id="banner-image-feedback" class="px-3 py-2"></div>
                     @error('image') 
                         <div class="text-center bg-soft-danger text-danger p-2 small fw-bold">
                             <i class="fe-alert-triangle me-1"></i> {{ $message }}
@@ -213,7 +214,7 @@
                                     @foreach($categories as $cat)
                                         <label>
                                             <input type="radio" 
-                                                   name="category_id" 
+                                                   name="category_id" data-image-category="{{ \App\Support\ImageUpload::bannerProfile((int) $cat->id, $cat->placement_key) }}"
                                                    class="radio-input" 
                                                    value="{{$cat->id}}"
                                                    {{ old('category_id') == $cat->id ? 'checked' : '' }}>
@@ -296,22 +297,6 @@
 
 @section('script')
 <script>
-    function updateCanvas(input) {
-        if (input.files && input.files[0]) {
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                var img = document.getElementById('realPreview');
-                var emptyState = document.getElementById('emptyState');
-                emptyState.style.display = 'none';
-                img.style.display = 'block';
-                img.src = e.target.result;
-                img.style.opacity = 0;
-                setTimeout(() => { img.style.opacity = 1; }, 100);
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
-
     // Show slider content fields only when Hero Slider category is selected
     var SLIDER_CATEGORY_ID = @json((string) \App\Models\BannerCategory::SLIDER);
     function toggleSliderFields() {

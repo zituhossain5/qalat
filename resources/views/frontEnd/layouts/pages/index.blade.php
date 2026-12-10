@@ -294,7 +294,7 @@
 
                 <div class="bilai-product-image">
                     <a href="{{ route('product', $value->slug) }}">
-                        <x-picture :src="$value->image ? $value->image->image : ''"
+                        <x-picture product :src="$value->image ? $value->image->image : ''"
                              alt="{{ optional($value->image)->image_alt ?: $value->name }}"
                              width="170" height="156" decoding="async"
                              loading="{{ $key === 0 ? 'eager' : 'lazy' }}" />
@@ -332,11 +332,11 @@
                     <div class="bilai-product-price">
                         <div class="bilai-price-row">
                             <span class="bilai-price-new">৳ {{ $value->new_price }}</span>
-                            @if($value->old_price)
+                            @if($value->old_price > $value->new_price)
                             <del class="bilai-price-old">৳ {{ $value->old_price }}</del>
                             @endif
                         </div>
-                        @if($value->old_price)
+                        @if($value->old_price > $value->new_price)
                         @php $discount = round((($value->old_price - $value->new_price) * 100) / $value->old_price); @endphp
                         <span class="bilai-discount-badge">{{ $discount }}% OFF</span>
                         @endif
@@ -394,7 +394,7 @@
 
                 <div class="bilai-product-image">
                     <a href="{{ route('product', $value->slug) }}">
-                        <x-picture :src="$value->image ? $value->image->image : ''"
+                        <x-picture product :src="$value->image ? $value->image->image : ''"
                              alt="{{ optional($value->image)->image_alt ?: $value->name }}"
                              width="170" height="156" decoding="async"
                              loading="{{ $key === 0 ? 'eager' : 'lazy' }}" />
@@ -435,11 +435,11 @@
                     <div class="bilai-product-price">
                         <div class="bilai-price-row">
                             <span class="bilai-price-new">৳ {{ $value->new_price }}</span>
-                            @if($value->old_price)
+                            @if($value->old_price > $value->new_price)
                             <del class="bilai-price-old">৳ {{ $value->old_price }}</del>
                             @endif
                         </div>
-                        @if($value->old_price)
+                        @if($value->old_price > $value->new_price)
                         @php $discount = round((($value->old_price - $value->new_price) * 100) / $value->old_price); @endphp
                         <span class="bilai-discount-badge">{{ $discount }}% OFF</span>
                         @endif
@@ -527,11 +527,7 @@
                         <i class="far fa-heart"></i>
                     </button>
                     <a href="{{ route('product', $value->slug) }}" class="bilai-na-img-wrap">
-                        @if($value->image)
-                        <x-picture :src="$value->image->image" alt="{{ optional($value->image)->image_alt ?: $value->name }}" width="140" height="180" decoding="async" loading="lazy" />
-                        @else
-                        <img src="{{ asset('public/no-image.png') }}" alt="{{ $value->name }}" width="140" height="180" decoding="async" loading="lazy">
-                        @endif
+                        <x-picture product :src="$value->image?->image" alt="{{ optional($value->image)->image_alt ?: $value->name }}" decoding="async" loading="lazy" />
                     </a>
                 </div>
 
@@ -688,7 +684,7 @@
 
                         <div class="bilai-product-image">
                             <a href="{{ route('product', $value->slug) }}">
-                                <x-picture :src="$value->image ? $value->image->image : ''"
+                                <x-picture product :src="$value->image ? $value->image->image : ''"
                                      alt="{{ optional($value->image)->image_alt ?: $value->name }}"
                                      width="170" height="156" decoding="async"
                                      loading="{{ $key === 0 ? 'eager' : 'lazy' }}" />
@@ -712,7 +708,7 @@
                             <div class="bilai-product-price">
                                 <div class="bilai-price-row">
                                     <span class="bilai-price-new">&#2547; {{ $value->new_price }}</span>
-                                    @if($value->old_price)
+                                    @if($value->old_price > $value->new_price)
                                     <del class="bilai-price-old">&#2547; {{ $value->old_price }}</del>
                                     @endif
                                 </div>
@@ -802,8 +798,8 @@
             </div>
         </div>
         <div class="bilai-why-photos">
-            <x-picture src="public/frontEnd/images/bilaiparaImg1.png" alt="Cat parent with cats" width="700" height="463" decoding="async" loading="lazy" />
-            <x-picture src="public/frontEnd/images/bilaiparaImg2.png" alt="Cat parent with cats" width="700" height="463" decoding="async" loading="lazy" />
+            <x-picture src="public/frontEnd/images/bottomBanner1.jpeg" alt="" width="700" height="463" decoding="async" loading="lazy" />
+            <x-picture src="public/frontEnd/images/bottomBanner2.jpeg" alt="" width="700" height="463" decoding="async" loading="lazy" />
         </div>
         <!-- <div class="bilai-why-cta">
             <a href="#" class="bilai-why-btn">Visit Our Bilai Para &rarr;</a>

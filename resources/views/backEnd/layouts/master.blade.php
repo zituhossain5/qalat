@@ -747,5 +747,6 @@
     @endauth
     <script src="{{ asset_v('public/backEnd/assets/js/admin-order-inline-status.js') }}"></script>
     @yield('script')
-  </body>
+    @include('backEnd.partials.image-uploads')
+</body>
 </html>

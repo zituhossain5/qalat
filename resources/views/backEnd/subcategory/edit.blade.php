@@ -260,7 +260,7 @@
                         </div>
                         @endif
                         <label class="form-label">Replace Image <small class="text-muted">(Square, ~300×300px)</small></label>
-                        <input type="file" name="image" class="form-control" accept="image/jpeg,image/png,image/webp">
+                        <input type="file" data-image-purpose="category" name="image" class="form-control" accept="image/jpeg,image/png,image/webp">
                         @error('image')
                             <div class="text-danger small">{{ $message }}</div>
                         @enderror

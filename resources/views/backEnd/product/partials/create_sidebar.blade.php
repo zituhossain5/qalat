@@ -33,7 +33,7 @@
                 <div class="control-group increment image-row">
                     <div class="row align-items-center g-1">
                         <div class="col-9">
-                            <input type="file" name="image[]" class="form-control form-control-sm" required accept="image/*">
+                            <input type="file" data-image-purpose="product" name="image[]" class="form-control form-control-sm" required accept="image/*">
                         </div>
                         <div class="col-3">
                             <button class="btn btn-success btn-increment btn-sm w-100" type="button"><i class="fa fa-plus"></i></button>
@@ -47,7 +47,7 @@
                 <div class="control-group image-row">
                     <div class="row align-items-center g-1">
                         <div class="col-9">
-                            <input type="file" name="image[]" class="form-control form-control-sm" accept="image/*">
+                            <input type="file" data-image-purpose="product" name="image[]" class="form-control form-control-sm" accept="image/*">
                         </div>
                         <div class="col-3">
                             <button class="btn btn-danger btn-remove-image btn-sm w-100" type="button"><i class="fa fa-trash"></i></button>
@@ -84,7 +84,7 @@
                     <video id="up_video_c" width="100%" height="100" controls style="border-radius:8px;background:#000;"></video>
                 </div>
                 <label class="form-label mt-2" for="video_poster_file_c">Video Thumbnail / Poster (Optional)</label>
-                <input type="file" name="video_poster_file" id="video_poster_file_c"
+                <input type="file" data-image-purpose="product" name="video_poster_file" id="video_poster_file_c"
                        class="form-control form-control-sm @error('video_poster_file') is-invalid @enderror"
                        accept="image/jpeg,image/png,image/webp">
                 <small class="text-muted d-block">Used as the preview image for uploaded videos. Recommended: clear product/video frame image. JPG, PNG or WebP; maximum 5 MB.</small>

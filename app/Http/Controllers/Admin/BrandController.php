@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\ImageUpload;
 use Illuminate\Http\Request;
 use App\Models\Brand;
-use Image;
 use File;
 use Toastr;
 class BrandController extends Controller
@@ -24,6 +24,7 @@ class BrandController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
+            'image' => ImageUpload::rules('brand'),
             'status' => 'required',
             'image_alt' => 'nullable|string|max:255',
             'seo_title' => 'nullable|string|max:255',
@@ -31,27 +32,9 @@ class BrandController extends Controller
             'meta_description' => 'nullable|string|max:500',
             'seo_content' => 'nullable|string',
         ]);
-        // image with intervention 
-        $image = $request->file('image');
-        if($image){
-            $name =  time().'-'.$image->getClientOriginalName();
-            $name = preg_replace('"\.(jpg|jpeg|png|webp)$"', '.webp',$name);
-            $name = strtolower(preg_replace('/\s+/', '-', $name));
-            $uploadpath = 'public/uploads/brand/';
-            $imageUrl = $uploadpath.$name; 
-            $img=Image::make($image->getRealPath());
-            $img->encode('webp', 90);
-            $width = 210;
-            $height = 210;
-            $img->height() > $img->width() ? $width=null : $height=null;
-            $img->resize($width, $height, function ($constraint) {
-                $constraint->aspectRatio();
-            });
-            $img->save($imageUrl); 
-        }else{
-            $imageUrl = NULL;
-        }
-       
+        $imageUrl = $request->hasFile('image')
+            ? 'public/'.ImageUpload::store($request->file('image'), 'uploads/brand', 'image', 600)
+            : null;
 
         $input = $request->all();
         $input['slug'] = strtolower(preg_replace('/\s+/u', '-', trim($request->name)));
@@ -71,6 +54,7 @@ class BrandController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
+            'image' => ImageUpload::rules('brand'),
             'image_alt' => 'nullable|string|max:255',
             'seo_title' => 'nullable|string|max:255',
             'seo_h1' => 'nullable|string|max:255',
@@ -79,30 +63,16 @@ class BrandController extends Controller
         ]);
         $update_data = Brand::find($request->id);
         $input = $request->all();
-        $image = $request->file('image');
-        if($image){
-            // image with intervention 
-            $name =  time().'-'.$image->getClientOriginalName();
-            $name = preg_replace('"\.(jpg|jpeg|png|webp)$"', '.webp',$name);
-            $name = strtolower(preg_replace('/\s+/', '-', $name));
-            $uploadpath = 'public/uploads/brand/';
-            $imageUrl = $uploadpath.$name; 
-            $img=Image::make($image->getRealPath());
-            $img->encode('webp', 90);
-            $width = 210;
-            $height = 210;
-            $img->height() > $img->width() ? $width=null : $height=null;
-            $img->resize($width, $height, function ($constraint) {
-                $constraint->aspectRatio();
-            });
-            $img->save($imageUrl);
-            $input['image'] = $imageUrl;
-            File::delete($update_data->image);
-        }else{
-            $input['image'] = $update_data->image;
-        }
+        $previous = $update_data->image;
+        $input['image'] = $request->hasFile('image')
+            ? 'public/'.ImageUpload::store($request->file('image'), 'uploads/brand', 'image', 600)
+            : $previous;
         $input['status'] = $request->status?1:0;
         $update_data->update($input);
+        if ($previous !== $update_data->image && preg_match('~^public/uploads/brand/[^/\\\\]+$~D', (string) $previous)
+            && ! Brand::where('image', $previous)->exists()) {
+            File::delete(base_path($previous));
+        }
 
         Toastr::success('Success','Data update successfully');
         return redirect()->route('brands.index');

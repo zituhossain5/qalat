@@ -227,7 +227,7 @@
                                 <div class="upload-hint">Click to change</div>
                             </div>
                             
-                            <input type="file" name="image" id="image" class="d-none" accept="image/*" onchange="readURL(this)">
+                            <input type="file" data-image-purpose="brand" name="image" id="image" class="d-none" accept="image/*" data-image-preview="preview_image">
                             
                             @error('image')
                                 <div class="text-danger small mt-2 text-center">{{ $message }}</div>
@@ -269,15 +269,5 @@
 </script>
 
 <script>
-    function readURL(input) {
-        if (input.files && input.files[0]) {
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                $('#preview_image').attr('src', e.target.result);
-                $('.upload-hint').text('Image Selected'); // Update hint text
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
 </script>
 @endsection

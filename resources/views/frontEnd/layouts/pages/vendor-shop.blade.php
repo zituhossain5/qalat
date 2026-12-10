@@ -138,7 +138,7 @@
 
                             <div class="pro_img">
                                 <a href="{{ route('product', $value->slug) }}">
-                                    <x-picture :src="$value->image ? $value->image->image : ''"
+                                    <x-picture product :src="$value->image ? $value->image->image : ''"
                                          alt="{{ optional($value->image)->image_alt ?: $value->name }}"
                                          class="img-fluid"
                                          loading="lazy" />
@@ -175,7 +175,7 @@
 
                         <div class="pro_price">
                             <p>
-                                @if($value->old_price)
+                                @if($value->old_price > $value->new_price)
                                     <del>৳ {{ $value->old_price }}</del>
                                 @endif
                                 ৳ {{ $value->new_price }}

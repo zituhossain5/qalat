@@ -156,7 +156,7 @@
                                     <div class="col-md-3 mb-2">
                                         <label class="form-label">Variant Image</label>
                                         <div class="variant-img-upload position-relative">
-                                            <input type="file" name="variant_image[0][image]" class="form-control form-control-sm variant-img-input" accept="image/*">
+                                            <input type="file" data-image-purpose="product" name="variant_image[0][image]" class="form-control form-control-sm variant-img-input" accept="image/*">
                                             <input type="text" name="variant_image[0][alt]" class="form-control form-control-sm mt-1" maxlength="255" aria-label="Image Alt Text" placeholder="Image Alt Text">
                                             <div class="variant-img-preview mt-1" style="display:none;">
                                                 <img src="" alt="Preview" class="rounded border" style="max-width:60px;max-height:60px;object-fit:cover;">
@@ -199,7 +199,7 @@
                             </div>
                             <div class="col-md-12">
                                 <label class="form-label">Meta Image</label>
-                                <input type="file" name="meta_image" class="form-control">
+                                <input type="file" data-image-purpose="social" name="meta_image" class="form-control">
                                 @include('backEnd.partials.image-alt-field', ['altField' => ['name' => 'meta_image_alt', 'label' => 'Meta Image Alt Text', 'wrapperClass' => 'mt-2']])
                             </div>
                         </div>

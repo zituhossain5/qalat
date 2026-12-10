@@ -58,7 +58,7 @@
                         <div class="mb-3">
                             <label class="form-label">Image</label>
                             <div class="image-upload-box" onclick="document.getElementById('image').click()">
-                                <input type="file" name="image" id="image" class="d-none" accept="image/*" onchange="readURL(this)">
+                                <input type="file" data-image-purpose="testimonial" name="image" id="image" class="d-none" accept="image/*" onchange="readURL(this)">
 
                                 @if($testimonial->image)
                                     <div id="current_image">
@@ -128,6 +128,11 @@
 @section('script')
 <script>
 function readURL(input) {
+    if (!input.files.length) {
+        $('#new_preview').addClass('d-none');
+        $('#current_image, #upload_placeholder').show();
+        return;
+    }
     if (input.files && input.files[0]) {
         var reader = new FileReader();
         reader.onload = function(e) {

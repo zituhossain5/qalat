@@ -37,7 +37,7 @@
         <span class="bilai-card-soldout">Sold out</span>
         @endif
         <a href="{{ route('product', $value->slug) }}">
-            <x-picture :src="$value->image ? $value->image->image : ''"
+            <x-picture product :src="$value->image ? $value->image->image : ''"
                  alt="{{ optional($value->image)->image_alt ?: $value->name }}"
                  loading="{{ $key === 0 ? 'eager' : 'lazy' }}" />
         </a>
@@ -62,7 +62,7 @@
         <div class="bilai-product-price">
             <div class="bilai-price-row">
                 <span class="bilai-price-new">&#2547;{{ $formatPrice($value->new_price) }}</span>
-                @if($value->old_price)
+                @if($value->old_price > $value->new_price)
                 <del class="bilai-price-old">&#2547;{{ $formatPrice($value->old_price) }}</del>
                 @endif
             </div>

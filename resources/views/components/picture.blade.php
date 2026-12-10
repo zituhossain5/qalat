@@ -7,8 +7,13 @@
     values are left out. The <picture> is display:contents (bilai-header-footer.css), so the
     layout is unchanged.
 --}}
-@props(['src', 'size' => null])
+@props(['src', 'size' => null, 'product' => false])
 @php
+    if ($product) {
+        $fallback = asset(\App\Support\CategoryImage::PLACEHOLDER);
+        $src = $src ?: \App\Support\CategoryImage::PLACEHOLDER;
+        $attributes = $attributes->merge(['onerror' => 'const source=this.parentElement.tagName==="PICTURE"&&this.parentElement.querySelector("source"); if(source){source.remove();return;} this.onerror=null; this.src='.json_encode($fallback).';']);
+    }
     $webp = \App\Support\WebpVariant::src($src);
     // srcset splits on whitespace and commas, so those must be percent-encoded (e.g. "Herro Banner.png").
     $webpUrl = $webp ? str_replace([' ', ','], ['%20', '%2C'], asset($webp)) : null;

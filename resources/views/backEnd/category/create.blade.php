@@ -239,7 +239,7 @@
                                 <i class="fe-upload-cloud upload-icon" id="icon_main"></i>
                                 <p class="upload-text mb-0" id="text_main">Click to upload image</p>
                                 <img id="preview_main" class="preview-img mt-2" src="#" alt="Preview">
-                                <input type="file" name="image" id="image" class="d-none" accept="image/jpeg,image/png,image/webp" onchange="readURL(this, 'preview_main', 'icon_main', 'text_main')" required>
+                                <input type="file" data-image-purpose="category" name="image" id="image" class="d-none" accept="image/jpeg,image/png,image/webp" data-image-preview="preview_main" data-image-empty="icon_main text_main" required>
                             </div>
                             @error('image')
                                 <span class="text-danger small">{{ $message }}</span>
@@ -253,7 +253,7 @@
                                 <i class="fe-image upload-icon" id="icon_sub"></i>
                                 <p class="upload-text mb-0" id="text_sub">Click to upload icon</p>
                                 <img id="preview_sub" class="preview-img mt-2" src="#" alt="Preview" style="max-height: 60px;">
-                                <input type="file" name="icon" id="icon" class="d-none" accept="image/jpeg,image/png,image/webp" onchange="readURL(this, 'preview_sub', 'icon_sub', 'text_sub')">
+                                <input type="file" data-image-purpose="icon" name="icon" id="icon" class="d-none" accept="image/jpeg,image/png,image/webp" data-image-preview="preview_sub" data-image-empty="icon_sub text_sub">
                             </div>
                             @error('icon')
                                 <span class="text-danger small">{{ $message }}</span>
@@ -296,16 +296,5 @@
     });
 
     // Image Preview Function
-    function readURL(input, previewId, iconId, textId) {
-        if (input.files && input.files[0]) {
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                $('#' + previewId).attr('src', e.target.result).show();
-                $('#' + iconId).hide();
-                $('#' + textId).hide();
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
 </script>
 @endsection

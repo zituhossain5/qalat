@@ -13,7 +13,6 @@ use Throwable;
 class UserProfileImage
 {
     private const DIRECTORY = 'uploads/users';
-    public const RULES = 'image|mimes:jpg,jpeg,png,webp|max:5120';
 
     public static function store(UploadedFile $file): string
     {

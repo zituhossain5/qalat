@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
+use App\Support\ImageUpload;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
 use Illuminate\Validation\Rule;
 use App\Support\UserProfileImage;
 use App\Models\User;
 use Toastr;
-use Image;
 use File;
 use DB;
 use Hash;
@@ -43,24 +43,10 @@ class UserController extends Controller
             'name' => 'required',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|same:confirm-password',
-            'roles' => 'required'
+            'roles' => 'required',
+            'image' => ImageUpload::rules('profile', true)
         ]);
-        // image with intervention 
-        $image = $request->file('image');
-        $name =  time().'-'.$image->getClientOriginalName();
-        $name = preg_replace('"\.(jpg|jpeg|png|webp)$"', '.webp',$name);
-        $name = strtolower(preg_replace('/\s+/', '-', $name));
-        $uploadpath = 'public/uploads/users/';
-        $imageUrl = $uploadpath.$name; 
-        $img=Image::make($image->getRealPath());
-        $img->encode('webp', 90);
-        $width = 100;
-        $height = 100;
-        $img->height() > $img->width() ? $width=null : $height=null;
-        $img->resize($width, $height, function ($constraint) {
-            $constraint->aspectRatio();
-        });
-        $img->save($imageUrl);
+        $imageUrl = UserProfileImage::store($request->file('image'));
 
         $input = $request->all();
         $input['password'] = Hash::make($input['password']);
@@ -97,7 +83,7 @@ class UserController extends Controller
             'email' => ['sometimes', 'required', 'email', 'max:255', Rule::unique('users')->ignore($user)],
             'password' => 'nullable|required_with:password_confirmation|string|min:8|max:72',
             'password_confirmation' => 'nullable|required_with:password|string|same:password',
-            'image' => 'nullable|'.UserProfileImage::RULES,
+            'image' => ImageUpload::rules('profile'),
         ];
         if (! $editingSelf) {
             $rules['status'] = 'sometimes|required|boolean';

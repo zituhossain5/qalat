@@ -330,7 +330,7 @@
                         <div class="bilai-product-price">
                             <div class="bilai-price-row">
                                 <span class="bilai-price-new">&#2547; {{ $value->new_price }}</span>
-                                @if($value->old_price)
+                                @if($value->old_price > $value->new_price)
                                 <del class="bilai-price-old">&#2547; {{ $value->old_price }}</del>
                                 @endif
                             </div>

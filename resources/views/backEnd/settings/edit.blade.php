@@ -105,9 +105,12 @@
         </div>
     </div>
 
-    <form action="{{route('settings.update')}}" method="POST" data-parsley-validate="" enctype="multipart/form-data">
+    <form action="{{ route($edit_data->exists ? 'settings.update' : 'settings.store') }}" method="POST" data-parsley-validate="" enctype="multipart/form-data">
         @csrf
         <input type="hidden" name="id" value="{{$edit_data->id}}">
+        @unless($edit_data->exists)
+            <input type="hidden" name="status" value="1">
+        @endunless
 
         <div class="row">
             <div class="col-lg-8">
@@ -124,6 +127,12 @@
                             <label class="form-label-pro">FB Page Username</label>
                             <input type="text" name="facebook_page_username" class="form-control custom-input" value="{{ $edit_data->facebook_page_username }}" required>
                         </div>
+                        @unless($edit_data->exists)
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label-pro" for="settings-fraud-key">Fraud API Key</label>
+                                <input type="password" name="fraud_api_key" id="settings-fraud-key" class="form-control custom-input" required>
+                            </div>
+                        @endunless
                         <div class="col-12 mb-3">
                             <label class="form-label-pro">Top Headline / Scrolling News</label>
                             <textarea name="top_headline" class="form-control custom-input" rows="2">{{ $edit_data->top_headline }}</textarea>
@@ -151,6 +160,7 @@
                         <i class="mdi mdi-palette text-success"></i> Theme Appearance
                     </div>
                     <div class="p-4">
+                        <h5 class="mb-3">Brand Colors</h5>
                         <div class="row g-3">
                             @foreach(\App\Support\StorefrontColors::SETTINGS as $key => [, $label, $default])
                             @php
@@ -176,27 +186,43 @@
                             @endforeach
                         </div>
 
-                        <div class="row mt-4 g-3">
+                        @include('backEnd.settings.button-appearance')
+
+                        <h5 class="mt-4 mb-3">Brand Logos</h5>
+                        <div class="row g-3">
                             @php
                                 $logos = [
                                     'white_logo' => 'White Logo (For Dark Bg)',
                                     'dark_logo' => 'Dark Logo (For Light Bg)',
+                                    'footer_logo' => 'Footer Logo',
                                     'favicon' => 'Favicon Icon',
                                     'og_baner' => 'Social Banner (OG)'
                                 ];
                             @endphp
                             @foreach($logos as $slug => $label)
+                            @if($slug === 'favicon')
+                                </div>
+                                <h5 class="mt-4 mb-3">Website Icons and Social Assets</h5>
+                                <div class="row g-3">
+                            @endif
                             <div class="col-md-6">
-                                <label class="form-label-pro">{{ $label }}</label>
+                                <label class="form-label-pro" for="setting-{{ $slug }}">{{ $label }}</label>
                                 <input type="file"
+                                       id="setting-{{ $slug }}"
                                        name="{{ $slug }}"
+                                       data-image-purpose="{{ ['favicon' => 'favicon', 'og_baner' => 'social'][$slug] ?? 'logo' }}"
+                                       data-image-preview="setting-preview-{{ $slug }}"
+                                       @required(!$edit_data->exists && $slug !== 'footer_logo')
                                        accept="image/jpeg,image/png,image/webp"
                                        class="form-control custom-input mb-2 @error($slug) is-invalid @enderror">
-                                @error($slug)
-                                    <div class="invalid-feedback d-block mb-2">{{ $message }}</div>
-                                @enderror
-                                <div class="logo-preview-box">
-                                    <img src="{{asset($edit_data->$slug)}}" class="edit-image-pro" alt="Preview">
+                                @if($slug === 'footer_logo')
+                                    <small class="text-muted d-block mb-2">Used only in the storefront footer.</small>
+                                @endif
+                                @php
+                                    $preview = $slug === 'footer_logo' ? \App\Support\SettingImage::footerUrl($edit_data) : \App\Support\SettingImage::url($edit_data->{$slug});
+                                @endphp
+                                <div class="logo-preview-box" @if($slug === 'footer_logo') id="footer-logo-preview" style="background-color: {{ \App\Support\StorefrontColors::tokens($edit_data)['footer'] }}" @endif>
+                                    <img id="setting-preview-{{ $slug }}" @if($preview) src="{{ $preview }}" @else hidden @endif class="edit-image-pro" alt="{{ $label }} preview">
                                 </div>
                                 @if($slug === 'og_baner')
                                     {{-- Shown by Facebook/WhatsApp as og:image:alt; logos use the site name. --}}

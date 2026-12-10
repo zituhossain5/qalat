@@ -23,7 +23,7 @@
 					</div>
 					<div class="search_content">
 						<p class="name">{{$value->name}} @if(!$value->is_digital && $value->stock <= 0)<span class="bilai-search-tag bilai-search-tag--soldout">Sold out</span>@endif</p>
-						<p  class="price">৳{{$value->new_price}} @if($value->old_price)<del>৳{{$value->old_price}}</del>@endif</p>
+						<p  class="price">৳{{$value->new_price}} @if($value->old_price > $value->new_price)<del>৳{{$value->old_price}}</del>@endif</p>
 					</div>
 			</li>
 		</a>

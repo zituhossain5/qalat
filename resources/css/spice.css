@@ -493,4 +493,75 @@
     color: var(--spice-on-primary);
 }
 .spice-campaign :is(.cam_order_now, .order_place):hover { background: var(--spice-hover); color: var(--spice-on-primary); }
+
+/* Keep the badge row and card height, and let the image use the rest of the media area. */
+html.spice-storefront body .bilai-product-card .bilai-product-image {
+    top: 64px;
+    inset-inline: 8px;
+    height: calc(var(--bilai-card-top-height, 252px) - 72px);
+    overflow: hidden;
+}
+html.spice-storefront body :is(.bilai-product-card .bilai-product-image, .bilai-na-img-wrap, .product_item .pro_img) img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain;
+    object-position: center;
+    margin: auto;
+    transform: none;
+}
+.spice-storefront .product_item .pro_img > a { display: grid; place-items: center; padding: 6px; }
+.spice-storefront .bilai-na-img-wrap { display: grid; place-items: center; overflow: hidden; }
+.spice-storefront body .bpd-main-img-col .dimage_item .block__pic {
+    height: auto !important;
+    width: auto;
+    max-width: 100%;
+    max-height: min(540px, 65vh);
+    object-fit: contain;
+    margin: auto;
+}
+@media (max-width: 575px) {
+    html.spice-storefront body .bilai-product-card .bilai-product-image {
+        top: 49px;
+        inset-inline: 6px;
+        height: calc(var(--bilai-card-top-height, 190px) - 55px);
+    }
+}
+
+.spice-storefront {
+    --action-bg: var(--spice-button-primary-bg);
+    --action-text: var(--spice-button-primary-text);
+    --action-hover: var(--spice-button-primary-hover);
+    --action-pressed: var(--spice-button-primary-pressed);
+}
+.spice-storefront :is(.btn-secondary, .bilai-situation-btn, .bilai-deal-view-all, .bilai-section-view-all,
+    .bilai-na-more-btn, .bilai-why-btn, .bilai-blog-more-btn, .bpd-view-all, .bilai-cart-continue-btn,
+    .bilai-wl-browse-btn, .bilai-rw-browse-btn, .bilai-addr-btn, .coupon-btn-modern, .button-storefront-secondary) {
+    --action-bg: var(--spice-button-secondary-bg);
+    --action-text: var(--spice-button-secondary-text);
+    --action-hover: var(--spice-button-secondary-hover);
+    --action-pressed: var(--spice-button-secondary-pressed);
+}
+.spice-storefront :is(.btn-primary, .ba-btn, .bilai-buy-btn, .bilai-cart-btn, .bilai-na-buy-btn, .bilai-na-cart-btn,
+    .bpd-btn-buy, .bpd-btn-cart, .btn-place-order, .sidebar-cart-checkout-btn, .bilai-cart-checkout-btn,
+    .order_place, .cam_order_now, .cart-icon-btn, .order-btn, .button-storefront-primary, .btn-secondary,
+    .bilai-situation-btn, .bilai-deal-view-all, .bilai-section-view-all, .bilai-na-more-btn, .bilai-why-btn,
+    .bilai-blog-more-btn, .bpd-view-all, .bilai-cart-continue-btn, .bilai-wl-browse-btn, .bilai-rw-browse-btn,
+    .bilai-addr-btn, .coupon-btn-modern, .button-storefront-secondary),
+.spice-storefront :is(.bilai-main-header__search, .bilai-mobile-search) button[type="submit"] {
+    background: var(--action-fill, var(--action-bg)) !important;
+    color: var(--action-text) !important;
+    border-color: var(--action-fill, var(--action-bg)) !important;
+    &:is(:hover, :focus-visible) { --action-fill: var(--action-hover); }
+    &:active { --action-fill: var(--action-pressed); }
+    &:is(:disabled, .disabled, [aria-disabled="true"]) {
+        --action-fill: var(--spice-disabled);
+        --action-text: var(--spice-muted);
+    }
+    & :is(i, .spinner-border, .spinner-grow) { color: inherit; }
+}
+.spice-storefront .bilai-situation-card:is(:hover, :focus-visible) .bilai-situation-btn { --action-fill: var(--action-hover); }
+.spice-storefront .bilai-footer__logo { width: min(100%, 280px); height: auto; }
+.spice-storefront .bilai-footer__logo img { width: 100%; height: auto; max-height: 96px; object-fit: contain; }
 .spice-campaign :is(.campaign-product-select, .campaign-product-variant-panel, .checkout-shipping) { border-color: var(--spice-border) !important; background-color: var(--spice-surface) !important; }

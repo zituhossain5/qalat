@@ -244,7 +244,7 @@
                             <label class="form-label">Main Image</label>
                             <div class="image-upload-box" onclick="document.getElementById('image').click()">
                                 @php($mainImage = \App\Support\CategoryImage::source($edit_data->image))
-                                <input type="file" name="image" id="image" class="d-none" accept="image/jpeg,image/png,image/webp" onchange="readURL(this, 'preview_main', 'placeholder_main')">
+                                <input type="file" data-image-purpose="category" name="image" id="image" class="d-none" accept="image/jpeg,image/png,image/webp" data-image-preview="preview_main" data-image-empty="placeholder_main">
                                 <img id="preview_main" class="preview-img" @if($mainImage) src="{{ asset($mainImage) }}" @endif
                                      alt="" style="{{ $mainImage ? 'display:block;' : 'display:none;' }}">
                                 <div id="placeholder_main" class="upload-placeholder"
@@ -263,7 +263,7 @@
                             <label class="form-label">Category Icon</label>
                             <div class="image-upload-box" onclick="document.getElementById('icon').click()">
                                 @php($categoryIcon = \App\Support\CategoryImage::source($edit_data->icon))
-                                <input type="file" name="icon" id="icon" class="d-none" accept="image/jpeg,image/png,image/webp" onchange="readURL(this, 'preview_icon', 'placeholder_icon')">
+                                <input type="file" data-image-purpose="icon" name="icon" id="icon" class="d-none" accept="image/jpeg,image/png,image/webp" data-image-preview="preview_icon" data-image-empty="placeholder_icon">
                                 <img id="preview_icon" class="preview-img" @if($categoryIcon) src="{{ asset($categoryIcon) }}" @endif
                                      alt="" style="max-height:60px; {{ $categoryIcon ? 'display:block;' : 'display:none;' }}">
                                 <div id="placeholder_icon" class="upload-placeholder"
@@ -316,15 +316,5 @@
     });
 
     // Smart Image Preview Function
-    function readURL(input, previewId, placeholderId) {
-        if (input.files && input.files[0]) {
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                $('#' + previewId).attr('src', e.target.result).show();
-                $('#' + placeholderId).hide();
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
 </script>
 @endsection

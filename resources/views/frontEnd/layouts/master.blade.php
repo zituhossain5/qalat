@@ -867,8 +867,15 @@
 
             {{-- Column 1: Brand / Opening Hours / Social --}}
             <div class="bilai-footer__brand">
+                @php
+                    $footerLogo = \App\Support\SettingImage::footerUrl($generalsetting ?? null);
+                @endphp
                 <a href="{{ url('/') }}" class="bilai-footer__logo">
-                    <img src="{{ asset('public/frontEnd/images/footer-figma/bilai-ghor-logo.png') }}" alt="{{ optional($generalsetting)->name ?? 'Bilai Ghor' }}" width="349" height="108" loading="lazy" decoding="async">
+                    @if($footerLogo)
+                        <img src="{{ $footerLogo }}" alt="{{ $generalsetting->name ?? config('app.name') }}" loading="lazy" decoding="async">
+                    @else
+                        {{ $generalsetting->name ?? config('app.name') }}
+                    @endif
                 </a>
 
                 @if(filled(optional($generalsetting)->opening_hours))

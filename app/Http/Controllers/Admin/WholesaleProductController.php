@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\ImageUpload;
 use App\Models\WholesaleProduct;
 use App\Models\WholesaleProductImage;
 use App\Models\Category;
@@ -60,7 +61,9 @@ class WholesaleProductController extends Controller
             'min_quantity' => 'required|integer|min:1',
             'stock' => 'required|integer|min:0',
             'unit' => 'nullable|string|max:50',
-            'image.*' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image' => 'nullable|array',
+            'image.*' => ImageUpload::rules('product', gif: true),
+            'meta_image' => ImageUpload::rules('social'),
         ]);
 
         $input = $request->except(['image', 'meta_image']);
@@ -85,11 +88,7 @@ class WholesaleProductController extends Controller
 
         // Meta image upload
         if ($request->hasFile('meta_image')) {
-            $metaImg = $request->file('meta_image');
-            $metaName = time() . '-meta-' . $metaImg->getClientOriginalName();
-            $metaPath = 'public/uploads/wholesale_products/meta/';
-            $metaImg->move($metaPath, $metaName);
-            $input['meta_image'] = $metaPath . $metaName;
+            $input['meta_image'] = 'public/'.ImageUpload::store($request->file('meta_image'), 'uploads/wholesale_products/meta', 'meta_image');
         }
 
         $product = WholesaleProduct::create($input);
@@ -98,14 +97,11 @@ class WholesaleProductController extends Controller
         if ($request->hasFile('image')) {
             $sortOrder = 0;
             foreach ($request->file('image') as $img) {
-                $name = time() . '-' . $sortOrder . '-' . $img->getClientOriginalName();
-                $name = strtolower(preg_replace('/\s+/', '-', $name));
-                $path = 'public/uploads/wholesale_products/';
-                $img->move($path, $name);
+                $image = 'public/'.ImageUpload::store($img, 'uploads/wholesale_products', "image.$sortOrder");
 
                 WholesaleProductImage::create([
                     'wholesale_product_id' => $product->id,
-                    'image' => $path . $name,
+                    'image' => $image,
                     'sort_order' => $sortOrder++,
                 ]);
             }
@@ -150,7 +146,9 @@ class WholesaleProductController extends Controller
             'min_quantity' => 'required|integer|min:1',
             'stock' => 'required|integer|min:0',
             'unit' => 'nullable|string|max:50',
-            'image.*' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image' => 'nullable|array',
+            'image.*' => ImageUpload::rules('product', gif: true),
+            'meta_image' => ImageUpload::rules('social'),
         ]);
 
         $product = WholesaleProduct::findOrFail($id);
@@ -177,11 +175,7 @@ class WholesaleProductController extends Controller
                 unlink(public_path($product->meta_image));
             }
 
-            $metaImg = $request->file('meta_image');
-            $metaName = time() . '-meta-' . $metaImg->getClientOriginalName();
-            $metaPath = 'public/uploads/wholesale_products/meta/';
-            $metaImg->move($metaPath, $metaName);
-            $input['meta_image'] = $metaPath . $metaName;
+            $input['meta_image'] = 'public/'.ImageUpload::store($request->file('meta_image'), 'uploads/wholesale_products/meta', 'meta_image');
         }
 
         $product->update($input);
@@ -192,14 +186,11 @@ class WholesaleProductController extends Controller
             $sortOrder = $maxSortOrder + 1;
 
             foreach ($request->file('image') as $img) {
-                $name = time() . '-' . $sortOrder . '-' . $img->getClientOriginalName();
-                $name = strtolower(preg_replace('/\s+/', '-', $name));
-                $path = 'public/uploads/wholesale_products/';
-                $img->move($path, $name);
+                $image = 'public/'.ImageUpload::store($img, 'uploads/wholesale_products', "image.$sortOrder");
 
                 WholesaleProductImage::create([
                     'wholesale_product_id' => $product->id,
-                    'image' => $path . $name,
+                    'image' => $image,
                     'sort_order' => $sortOrder++,
                 ]);
             }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\ImageUpload;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Product;
@@ -147,7 +148,7 @@ class ProductController extends Controller
             'pro_video_source'    => 'nullable|in:youtube,upload',
             'pro_video'           => 'nullable|string|max:512',
             'pro_video_file'      => 'nullable|file|mimetypes:video/mp4,video/webm,video/ogg,video/quicktime,video/x-m4v|max:51200',
-            'video_poster_file'   => 'nullable|file|mimetypes:image/jpeg,image/png,image/webp|max:5120',
+            'video_poster_file'   => ImageUpload::rules('product'),
             'download_limit'      => 'nullable|integer|min:1',
             'download_expire_days'=> 'nullable|integer|min:1',
             
@@ -157,6 +158,10 @@ class ProductController extends Controller
             'wholesale_price.*.min_quantity' => 'nullable|integer|min:1',
             'wholesale_price.*.max_quantity' => 'nullable|integer|min:1',
             'wholesale_price.*.wholesale_price' => 'nullable|numeric|min:0',
+            'image' => 'nullable|array',
+            'image.*' => ImageUpload::rules('product'),
+            'variant_image.*.image' => ImageUpload::rules('product'),
+            'meta_image' => ImageUpload::rules('social'),
             'meta_image_alt' => 'nullable|string|max:255',
             'image_alt' => 'nullable|array',
             'image_alt.*' => 'nullable|string|max:255',
@@ -165,6 +170,7 @@ class ProductController extends Controller
             'variant_image.*.alt' => 'nullable|string|max:255',
         ]);
         $this->requireGalleryImageAlts($request);
+        $uploadedImages = $this->stageProductImages($request);
 
         $last_id = Product::max('id') + 1;
 
@@ -244,12 +250,8 @@ class ProductController extends Controller
         $input['meta_keywords']    = $request->meta_keywords ?? '';
 
         // META IMAGE UPLOAD
-        if ($request->hasFile('meta_image')) {
-            $metaImg  = $request->file('meta_image');
-            $metaName = time().'-meta-'.$metaImg->getClientOriginalName();
-            $metaPath = public_path('uploads/product/meta/');
-            $metaImg->move($metaPath, $metaName);
-            $input['meta_image'] = 'uploads/product/meta/'.$metaName;
+        if (isset($uploadedImages['meta_image'])) {
+            $input['meta_image'] = $uploadedImages['meta_image'];
         }
 
         // DIGITAL FILE UPLOAD
@@ -290,17 +292,13 @@ class ProductController extends Controller
             $imageColors = $request->image_color ?? [];
             $imageSizes  = $request->image_size ?? [];
             foreach ($request->file('image') as $idx => $img) {
-                $name = time().'-'.$img->getClientOriginalName();
-                $name = strtolower(preg_replace('/\s+/', '-', $name));
-                $path = public_path('uploads/product/');
-                $img->move($path, $name);
 
                 $colorId = $imageColors[$idx] ?? null;
                 $sizeId  = $imageSizes[$idx] ?? null;
 
                 Productimage::create([
                     'product_id' => $product->id,
-                    'image'      => 'uploads/product/'.$name,
+                    'image'      => $uploadedImages["image.$idx"],
                     'image_alt'  => $request->input("image_alt.$idx") ?: null,
                     'color_id'   => $colorId ?: null,
                     'size_id'    => $sizeId ?: null,
@@ -333,7 +331,6 @@ class ProductController extends Controller
 
         // VARIANT IMAGES (from Product Variants - variant_image[row_index][image], image_row links to row)
         if ($request->variant_price && is_array($request->variant_price)) {
-            $savedFiles = [];
             $doneKeys = [];
             foreach ($request->variant_price as $idx => $vp) {
                 $imageRow = $vp['image_row'] ?? $idx;
@@ -345,16 +342,9 @@ class ProductController extends Controller
                 $key = $colorId . '_' . ($sizeId ?: '0');
                 if (isset($doneKeys[$key])) continue;
                 $doneKeys[$key] = true;
-                if (!isset($savedFiles[$imageRow])) {
-                    $name = time().'-'.uniqid().'-'.$file->getClientOriginalName();
-                    $name = strtolower(preg_replace('/\s+/', '-', $name));
-                    $path = public_path('uploads/product/');
-                    $file->move($path, $name);
-                    $savedFiles[$imageRow] = 'uploads/product/'.$name;
-                }
                 Productimage::create([
                     'product_id' => $product->id,
-                    'image'      => $savedFiles[$imageRow],
+                    'image'      => $uploadedImages["variant_image.$imageRow.image"],
                     'image_alt'  => $request->input("variant_image.{$imageRow}.alt") ?: null,
                     'color_id'   => $colorId,
                     'size_id'    => $sizeId ?: null,
@@ -448,7 +438,7 @@ class ProductController extends Controller
             'pro_video'           => 'nullable|string|max:512',
             'pro_video_file'      => 'nullable|file|mimetypes:video/mp4,video/webm,video/ogg,video/quicktime,video/x-m4v|max:51200',
             'pro_video_remove'    => 'nullable|boolean|prohibited_with:pro_video_file,video_poster_file',
-            'video_poster_file'   => 'nullable|file|mimetypes:image/jpeg,image/png,image/webp|max:5120',
+            'video_poster_file'   => ImageUpload::rules('product'),
             'video_poster_remove' => 'nullable|boolean|prohibited_with:video_poster_file',
             'download_limit'      => 'nullable|integer|min:1',
             'download_expire_days'=> 'nullable|integer|min:1',
@@ -459,6 +449,10 @@ class ProductController extends Controller
             'wholesale_price.*.min_quantity' => 'nullable|integer|min:1',
             'wholesale_price.*.max_quantity' => 'nullable|integer|min:1',
             'wholesale_price.*.wholesale_price' => 'nullable|numeric|min:0',
+            'image' => 'nullable|array',
+            'image.*' => ImageUpload::rules('product'),
+            'variant_image.*.image' => ImageUpload::rules('product'),
+            'meta_image' => ImageUpload::rules('social'),
             'meta_image_alt' => 'nullable|string|max:255',
             'image_alt' => 'nullable|array',
             'image_alt.*' => 'nullable|string|max:255',
@@ -468,6 +462,7 @@ class ProductController extends Controller
         ]);
 
         $product = Product::findOrFail($request->id);
+        $uploadedImages = $this->stageProductImages($request);
 
         $input = $request->except([
             'image',
@@ -541,15 +536,8 @@ class ProductController extends Controller
         $input['meta_keywords']    = $request->meta_keywords ?? '';
 
         // META IMAGE UPDATE
-        if ($request->hasFile('meta_image')) {
-            if ($product->meta_image && file_exists($product->meta_image)) {
-                @unlink($product->meta_image);
-            }
-            $metaImg  = $request->file('meta_image');
-            $metaName = time().'-meta-'.$metaImg->getClientOriginalName();
-            $metaPath = public_path('uploads/product/meta/');
-            $metaImg->move($metaPath, $metaName);
-            $input['meta_image'] = 'uploads/product/meta/'.$metaName;
+        if (isset($uploadedImages['meta_image'])) {
+            $input['meta_image'] = $uploadedImages['meta_image'];
         }
 
         // DIGITAL FILE UPDATE
@@ -609,17 +597,13 @@ class ProductController extends Controller
             $imageColors = $request->image_color ?? [];
             $imageSizes  = $request->image_size ?? [];
             foreach ($request->file('image') as $idx => $img) {
-                $name = time().'-'.$img->getClientOriginalName();
-                $name = strtolower(preg_replace('/\s+/', '-', $name));
-                $path = public_path('uploads/product/');
-                $img->move($path, $name);
 
                 $colorId = $imageColors[$idx] ?? null;
                 $sizeId  = $imageSizes[$idx] ?? null;
 
                 Productimage::create([
                     'product_id' => $product->id,
-                    'image'      => 'uploads/product/'.$name,
+                    'image'      => $uploadedImages["image.$idx"],
                     'image_alt'  => $request->input("image_alt.$idx") ?: null,
                     'color_id'   => $colorId ?: null,
                     'size_id'    => $sizeId ?: null,
@@ -629,7 +613,6 @@ class ProductController extends Controller
 
         // VARIANT IMAGES (from Product Variants - variant_image[row][image], image_row links to row)
         if ($request->variant_price && is_array($request->variant_price)) {
-            $savedFiles = [];
             $doneKeys = [];
             foreach ($request->variant_price as $idx => $vp) {
                 $imageRow = $vp['image_row'] ?? $idx;
@@ -641,16 +624,9 @@ class ProductController extends Controller
                 $key = $colorId . '_' . ($sizeId ?: '0');
                 if (isset($doneKeys[$key])) continue;
                 $doneKeys[$key] = true;
-                if (!isset($savedFiles[$imageRow])) {
-                    $name = time().'-'.uniqid().'-'.$file->getClientOriginalName();
-                    $name = strtolower(preg_replace('/\s+/', '-', $name));
-                    $path = public_path('uploads/product/');
-                    $file->move($path, $name);
-                    $savedFiles[$imageRow] = 'uploads/product/'.$name;
-                }
                 Productimage::create([
                     'product_id' => $product->id,
-                    'image'      => $savedFiles[$imageRow],
+                    'image'      => $uploadedImages["variant_image.$imageRow.image"],
                     'image_alt'  => $request->input("variant_image.{$imageRow}.alt") ?: null,
                     'color_id'   => $colorId,
                     'size_id'    => $sizeId ?: null,
@@ -701,6 +677,41 @@ class ProductController extends Controller
 
         Toastr::success('Product updated successfully!');
         return redirect()->route('products.index');
+    }
+
+    private function stageProductImages(Request $request): array
+    {
+        $files = [];
+        if ($request->hasFile('meta_image')) {
+            $files['meta_image'] = $request->file('meta_image');
+        }
+        foreach ($request->file('image', []) as $index => $file) {
+            if ($file) {
+                $files["image.$index"] = $file;
+            }
+        }
+        foreach ((array) $request->input('variant_price', []) as $index => $variant) {
+            $row = $variant['image_row'] ?? $index;
+            $key = "variant_image.$row.image";
+            if (!empty($variant['color_id']) && $request->hasFile($key)) {
+                $files[$key] = $request->file($key);
+            }
+        }
+
+        $paths = [];
+        try {
+            foreach ($files as $field => $file) {
+                $folder = $field === 'meta_image' ? 'uploads/product/meta' : 'uploads/product';
+                $paths[$field] = ImageUpload::store($file, $folder, $field);
+            }
+        } catch (\Throwable $exception) {
+            foreach ($paths as $path) {
+                \Illuminate\Support\Facades\File::delete(public_path($path));
+            }
+            throw $exception;
+        }
+
+        return $paths;
     }
 
     /** The gallery is required when creating a product, so each uploaded image needs alt text. */

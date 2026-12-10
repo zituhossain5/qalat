@@ -3,18 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\ImageUpload;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
 class TestimonialController extends Controller
 {
-    /** Max upload size in kilobytes. Change here to adjust the limit everywhere. */
-    private const MAX_IMAGE_KB = 2048;
-
-    /** Allowed image extensions. */
-    private const ALLOWED_MIMES = 'jpg,jpeg,png,webp';
-
     /** Upload folder, relative to public/. */
     private const UPLOAD_DIR = 'uploads/testimonials';
 
@@ -36,7 +31,7 @@ class TestimonialController extends Controller
     {
         $request->validate([
             'image'      => 'required|array|min:1',
-            'image.*'    => 'required|image|mimes:' . self::ALLOWED_MIMES . '|max:' . self::MAX_IMAGE_KB,
+            'image.*'    => ImageUpload::rules('testimonial', true),
             // One alt text per selected file, in the same order (image_alt[0] describes image[0]).
             'image_alt'   => 'required|array|size:' . count((array) $request->file('image')),
             'image_alt.*' => 'required|string|max:255',
@@ -44,7 +39,6 @@ class TestimonialController extends Controller
         ], [
             'image.required'       => 'Please select at least one image.',
             'image.*.required'     => 'Please select at least one image.',
-            'image.*.max'          => 'Each image must be ' . (self::MAX_IMAGE_KB / 1024) . 'MB or smaller.',
             'image_alt.required'   => 'Please add alt text for each image.',
             'image_alt.size'       => 'Please add alt text for each image.',
             'image_alt.*.required' => 'Please add alt text for each image.',
@@ -87,15 +81,14 @@ class TestimonialController extends Controller
         $testimonial = Testimonial::findOrFail($id);
 
         $request->validate([
-            'image'      => 'nullable|image|mimes:' . self::ALLOWED_MIMES . '|max:' . self::MAX_IMAGE_KB,
+            'image'      => ImageUpload::rules('testimonial'),
             'image_alt'  => 'nullable|string|max:255',
             'sort_order' => 'nullable|integer|min:0',
         ], [
-            'image.max' => 'The image must be ' . (self::MAX_IMAGE_KB / 1024) . 'MB or smaller.',
         ]);
 
+        $previous = $testimonial->image;
         if ($request->hasFile('image')) {
-            $this->deleteImage($testimonial->image);
             $testimonial->image = $this->storeImage($request->file('image'));
         }
 
@@ -103,6 +96,9 @@ class TestimonialController extends Controller
         $testimonial->status     = $request->status ? 1 : 0;
         $testimonial->sort_order = (int) ($request->sort_order ?? 0);
         $testimonial->save();
+        if ($previous !== $testimonial->image && ! Testimonial::where('image', $previous)->exists()) {
+            $this->deleteImage($previous);
+        }
 
         $this->flushHomepageCache();
 
@@ -131,23 +127,13 @@ class TestimonialController extends Controller
     /** Move an uploaded file into the public uploads folder, returning its relative path. */
     private function storeImage($image): string
     {
-        // uniqid() keeps a multi-file upload from overwriting itself within the same second.
-        $imageName = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
-        $uploadDir = public_path(self::UPLOAD_DIR);
-
-        if (!file_exists($uploadDir)) {
-            mkdir($uploadDir, 0777, true);
-        }
-
-        $image->move($uploadDir, $imageName);
-
-        return self::UPLOAD_DIR . '/' . $imageName;
+        return ImageUpload::store($image, self::UPLOAD_DIR, 'image');
     }
 
     /** Remove a previously uploaded file from disk. */
     private function deleteImage(?string $path): void
     {
-        if ($path && file_exists(public_path($path))) {
+        if (preg_match('~^uploads/testimonials/[^/\\\\]+$~D', (string) $path) && is_file(public_path($path))) {
             unlink(public_path($path));
         }
     }

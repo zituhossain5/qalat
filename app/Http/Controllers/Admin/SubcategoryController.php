@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\ImageUpload;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 use App\Models\Category;
@@ -53,7 +54,7 @@ class SubcategoryController extends Controller
             'seo_intro' => 'nullable|string|max:2000',
             'full_description' => ['nullable', 'string', new \App\Rules\RichTextImagesHaveAlt],
             'image_alt' => 'nullable|string|max:255',
-            'image' => CategoryImage::RULES,
+            'image' => ImageUpload::rules('category'),
         ]);
         $input = $request->all();
 
@@ -94,7 +95,7 @@ class SubcategoryController extends Controller
             'seo_intro' => 'nullable|string|max:2000',
             'full_description' => ['nullable', 'string', new \App\Rules\RichTextImagesHaveAlt],
             'image_alt' => 'nullable|string|max:255',
-            'image' => CategoryImage::RULES,
+            'image' => ImageUpload::rules('category'),
         ]);
         $update_data = Subcategory::findOrFail($request->id);
         $input = $request->all();

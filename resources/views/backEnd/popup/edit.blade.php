@@ -101,7 +101,7 @@
                                     <i class="fas fa-camera me-1"></i> ইমেজ চেঞ্জ করুন
                                 </span>
                             </div>
-                            <input type="file" name="image" id="editImageInput" class="d-none" accept="image/*" onchange="previewEditImage(this)">
+                            <input type="file" data-image-purpose="popup" data-image-gif name="image" id="editImageInput" class="d-none" accept="image/*" data-image-preview="editImgPreview">
                         </div>
                         @include('backEnd.partials.image-alt-field', ['altField' => [
                             'name'         => 'image_alt',
@@ -173,15 +173,6 @@
 
 {{-- JavaScript for Image Preview --}}
 <script>
-    function previewEditImage(input) {
-        if (input.files && input.files[0]) {
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                document.getElementById('editImgPreview').src = e.target.result;
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
 </script>
 
 @endsection

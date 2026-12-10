@@ -13,6 +13,37 @@ class StorefrontColors
         'copyright_color' => ['copyright', 'Copyright Color', '#226506'],
     ];
 
+    public const BUTTON_SETTINGS = [
+        'primary_button_bg' => 'Primary Button Background Color',
+        'primary_button_text' => 'Primary Button Text Color',
+        'secondary_button_bg' => 'Secondary Button Background Color',
+        'secondary_button_text' => 'Secondary Button Text Color',
+    ];
+
+    public static function contrastingText(string $color): string
+    {
+        return self::luminance($color) <= 0.179 ? '#ffffff' : '#000000';
+    }
+
+    public static function contrast(string $first, string $second): float
+    {
+        $a = self::luminance($first);
+        $b = self::luminance($second);
+
+        return (max($a, $b) + 0.05) / (min($a, $b) + 0.05);
+    }
+
+    public static function buttonColors(?object $settings, string $kind): array
+    {
+        $brandField = $kind === 'primary' ? 'primary_color' : 'secodery_color';
+        $background = self::normalize($settings?->{$kind.'_button_bg'})
+            ?? self::normalize($settings?->{$brandField})
+            ?? self::SETTINGS[$brandField][2];
+        $text = self::normalize($settings?->{$kind.'_button_text'}) ?? self::contrastingText($background);
+
+        return [$background, $text];
+    }
+
     public static function normalize(mixed $value): ?string
     {
         if (! is_string($value)) {
@@ -32,7 +63,7 @@ class StorefrontColors
         $tokens = [];
         foreach (self::SETTINGS as $field => [$token, , $default]) {
             $color = self::normalize($settings?->{$field}) ?? $default;
-            $onColor = self::luminance($color) <= 0.179 ? '#ffffff' : '#000000';
+            $onColor = self::contrastingText($color);
             $tokens[$token] = $color;
             $tokens['on-'.$token] = $onColor;
 
@@ -56,6 +87,19 @@ class StorefrontColors
         $tokens['pressed'] = self::mix($primary, $tokens['on-primary'] === '#ffffff' ? '#000000' : '#ffffff', 0.28);
         $tokens['selected'] = self::mix($tokens['primary-ink'], '#ffffff', 0.91);
         $tokens['secondary-subtle'] = self::mix($tokens['secondary-ink'], '#ffffff', 0.91);
+
+        foreach (['primary', 'secondary'] as $kind) {
+            [$background, $text] = self::buttonColors($settings, $kind);
+            if (self::contrast($background, $text) < 4.5) {
+                $text = self::contrastingText($background);
+            }
+            $direction = self::luminance($background) < self::luminance($text) ? '#000000' : '#ffffff';
+            $prefix = 'button-'.$kind;
+            $tokens[$prefix.'-bg'] = $background;
+            $tokens[$prefix.'-text'] = $text;
+            $tokens[$prefix.'-hover'] = self::mix($background, $direction, 0.14);
+            $tokens[$prefix.'-pressed'] = self::mix($background, $direction, 0.25);
+        }
 
         return $tokens;
     }

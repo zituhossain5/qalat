@@ -14,7 +14,6 @@ use Throwable;
 
 class CategoryImage
 {
-    public const RULES = 'nullable|image|mimes:jpeg,png,webp';
     public const PLACEHOLDER = 'public/uploads/default/no-image.png';
 
     public static function source(?string $path): ?string

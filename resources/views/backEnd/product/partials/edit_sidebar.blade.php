@@ -89,7 +89,7 @@
                 <div class="control-group increment image-row">
                     <div class="row align-items-center g-1">
                         <div class="col-9">
-                            <input type="file" name="image[]" class="form-control form-control-sm @error('image') is-invalid @enderror" accept="image/*" />
+                            <input type="file" data-image-purpose="product" name="image[]" class="form-control form-control-sm @error('image') is-invalid @enderror" accept="image/*" />
                         </div>
                         <div class="col-3">
                             <button class="btn btn-success btn-increment btn-sm w-100" type="button"><i class="fa fa-plus"></i></button>
@@ -104,7 +104,7 @@
                 <div class="control-group image-row">
                     <div class="row align-items-center g-1">
                         <div class="col-9">
-                            <input type="file" name="image[]" class="form-control form-control-sm" accept="image/*" />
+                            <input type="file" data-image-purpose="product" name="image[]" class="form-control form-control-sm" accept="image/*" />
                         </div>
                         <div class="col-3">
                             <button class="btn btn-danger btn-remove-image btn-sm w-100" type="button"><i class="fa fa-trash"></i></button>
@@ -197,7 +197,7 @@
                     <img src="{{ asset($existingPosterPath) }}" alt="Current video poster"
                          class="d-block mb-2 rounded" style="width:120px;height:80px;object-fit:cover;">
                 @endif
-                <input type="file" name="video_poster_file" id="video_poster_file_e"
+                <input type="file" data-image-purpose="product" name="video_poster_file" id="video_poster_file_e"
                        class="form-control form-control-sm @error('video_poster_file') is-invalid @enderror"
                        accept="image/jpeg,image/png,image/webp">
                 <small class="text-muted d-block">Used as the preview image for uploaded videos. Recommended: clear product/video frame image. JPG, PNG or WebP; maximum 5 MB. Leave blank to keep the current poster.</small>

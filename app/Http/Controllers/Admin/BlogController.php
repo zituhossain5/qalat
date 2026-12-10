@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\ImageUpload;
 use App\Models\Blog;
 use App\Rules\RichTextImagesHaveAlt;
 use App\Support\BlogSlug;
@@ -37,25 +38,14 @@ class BlogController extends Controller
             'slug'              => 'nullable|string|max:191',
             'short_description' => 'nullable|string|max:500',
             'description'       => ['required', new RichTextImagesHaveAlt],
-            'image'             => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'image'             => ImageUpload::rules('blog'),
             'image_alt'         => 'nullable|string|max:255',
             'status'            => 'nullable|in:0,1',
         ]);
 
-        $imagePath = null;
-
-        if ($request->hasFile('image')) {
-            $image     = $request->file('image');
-            $imageName = time().'.'.$image->getClientOriginalExtension();
-            $uploadDir = public_path('uploads/blogs');
-
-            if (!file_exists($uploadDir)) {
-                mkdir($uploadDir, 0777, true);
-            }
-
-            $image->move($uploadDir, $imageName);
-            $imagePath = 'uploads/blogs/'.$imageName;
-        }
+        $imagePath = $request->hasFile('image')
+            ? ImageUpload::store($request->file('image'), 'uploads/blogs', 'image')
+            : null;
 
         Blog::create([
             'title'             => $request->title,
@@ -93,28 +83,14 @@ class BlogController extends Controller
             'slug'              => 'nullable|string|max:191',
             'short_description' => 'nullable|string|max:500',
             'description'       => ['required', new RichTextImagesHaveAlt],
-            'image'             => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'image'             => ImageUpload::rules('blog'),
             'image_alt'         => 'nullable|string|max:255',
             'status'            => 'nullable|in:0,1',
         ]);
 
+        $previous = $blog->image;
         if ($request->hasFile('image')) {
-
-            // delete old image
-            if ($blog->image && file_exists(public_path($blog->image))) {
-                unlink(public_path($blog->image));
-            }
-
-            $image     = $request->file('image');
-            $imageName = time().'.'.$image->getClientOriginalExtension();
-            $uploadDir = public_path('uploads/blogs');
-
-            if (!file_exists($uploadDir)) {
-                mkdir($uploadDir, 0777, true);
-            }
-
-            $image->move($uploadDir, $imageName);
-            $blog->image = 'uploads/blogs/'.$imageName;
+            $blog->image = ImageUpload::store($request->file('image'), 'uploads/blogs', 'image');
         }
 
         // The URL only changes when the slug field is edited; the old slug keeps 301-redirecting.
@@ -131,6 +107,11 @@ class BlogController extends Controller
             'image_alt'         => $request->image_alt,
             'status'            => $request->status ?? 1,
         ]);
+
+        if ($previous !== $blog->image && preg_match('~^uploads/blogs/[^/\\\\]+$~D', (string) $previous)
+            && ! Blog::where('image', $previous)->exists()) {
+            \Illuminate\Support\Facades\File::delete(public_path($previous));
+        }
 
         return redirect()
             ->route('admin.blog.index')

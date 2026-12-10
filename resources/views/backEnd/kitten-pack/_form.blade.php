@@ -209,7 +209,7 @@
             </div>
             <div class="card-body">
                 <div class="image-upload-box" onclick="document.getElementById('image').click()">
-                    <input type="file" name="image" id="image" class="d-none" accept="image/*" onchange="readURL(this)">
+                    <input type="file" data-image-purpose="bundle" name="image" id="image" class="d-none" accept="image/*" onchange="readURL(this)">
 
                     @if($pack && $pack->image)
                         <div id="current_image">

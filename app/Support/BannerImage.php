@@ -8,14 +8,10 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Intervention\Image\Facades\Image;
 
 class BannerImage
 {
     public const DIRECTORY = 'uploads/banner';
-    public const RULES = 'image|mimes:jpg,jpeg,png,webp,gif|dimensions:max_width=6000,max_height=6000|max:10240';
-
-    private const EXTENSIONS = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'];
 
     private function __construct(
         public readonly string $path,
@@ -63,7 +59,7 @@ class BannerImage
             }
 
             $dimensions = @getimagesize($path);
-            if (! isset(self::EXTENSIONS[$dimensions['mime'] ?? '']) || $dimensions[0] < 1 || $dimensions[1] < 1) {
+            if (! isset(ImageUpload::EXTENSIONS[$dimensions['mime'] ?? '']) || $dimensions[0] < 1 || $dimensions[1] < 1) {
                 continue;
             }
 
@@ -74,7 +70,7 @@ class BannerImage
             }
 
             $cacheKey = 'banner-image-v1:'.sha1($path.'|'.$modified.'|'.$size);
-            if (Cache::remember($cacheKey, now()->addDay(), fn () => self::decodes($path))) {
+            if (Cache::remember($cacheKey, now()->addDay(), fn () => ImageUpload::decodes($path))) {
                 return new self($path, $dimensions['mime'], $dimensions[0], $dimensions[1]);
             }
         }
@@ -86,13 +82,13 @@ class BannerImage
     {
         $path = $file->getRealPath();
         $info = $path ? @getimagesize($path) : false;
-        $extension = self::EXTENSIONS[$info['mime'] ?? ''] ?? null;
+        $extension = ImageUpload::EXTENSIONS[$info['mime'] ?? ''] ?? null;
 
         if ($extension && $info[0] * $info[1] > 20_000_000) {
             throw ValidationException::withMessages(['image' => 'The banner must be no larger than 20 megapixels.']);
         }
 
-        if (! $extension || ! self::decodes($path)) {
+        if (! $extension || ! ImageUpload::decodes($path)) {
             throw ValidationException::withMessages(['image' => 'The banner could not be read. Upload a valid JPG, PNG, WebP, or GIF image.']);
         }
 
@@ -145,19 +141,4 @@ class BannerImage
             : null;
     }
 
-    private static function decodes(string $path): bool
-    {
-        try {
-            Image::make($path)->destroy();
-
-            return true;
-        } catch (\Throwable $exception) {
-            if ($exception instanceof \Intervention\Image\Exception\NotReadableException) {
-                return WebpAnimation::decodes($path);
-            }
-            report($exception);
-
-            return false;
-        }
-    }
 }

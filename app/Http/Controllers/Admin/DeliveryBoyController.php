@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\ImageUpload;
 use App\Models\DeliveryBoy;
 use App\Models\DeliveryBoySalaryPayment;
 use App\Models\DeliveryBoyWithdrawal;
@@ -35,7 +36,7 @@ class DeliveryBoyController extends Controller
             'commission_per_delivery' => 'required|numeric|min:0',
             'monthly_salary_amount'   => 'nullable|numeric|min:0',
             'status'                  => 'required|in:0,1',
-            'image'                   => 'nullable|image|max:2048',
+            'image'                   => ImageUpload::rules('profile'),
         ]);
 
         $payload = [
@@ -58,14 +59,7 @@ class DeliveryBoyController extends Controller
 
     private function uploadImage($file): string
     {
-        $name = 'delivery_'.time().'_'.uniqid().'.'.$file->getClientOriginalExtension();
-        $path = 'public/uploads/delivery_boys';
-        if (! is_dir(base_path($path))) {
-            mkdir(base_path($path), 0755, true);
-        }
-        $file->move(base_path($path), $name);
-
-        return 'public/uploads/delivery_boys/'.$name;
+        return 'public/'.ImageUpload::store($file, 'uploads/delivery_boys', 'image');
     }
 
     public function edit(int $id)
@@ -86,7 +80,7 @@ class DeliveryBoyController extends Controller
             'commission_per_delivery' => 'required|numeric|min:0',
             'monthly_salary_amount'   => 'nullable|numeric|min:0',
             'status'                  => 'required|in:0,1',
-            'image'                   => 'nullable|image|max:2048',
+            'image'                   => ImageUpload::rules('profile'),
         ]);
 
         $row->name = $request->name;

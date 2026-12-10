@@ -1,6 +1,11 @@
 <script src="{{ asset('public/backEnd/') }}/assets/libs/select2/js/select2.min.js"></script>
 <script>
 function readURL(input) {
+    if (!input.files.length) {
+        $('#new_preview').addClass('d-none');
+        $('#current_image, #upload_placeholder').show();
+        return;
+    }
     if (input.files && input.files[0]) {
         var reader = new FileReader();
         reader.onload = function(e) {

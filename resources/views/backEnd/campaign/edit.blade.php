@@ -47,7 +47,7 @@
                     <div class="col-sm-12 mb-3">
                         <div class="form-group">
                             <label for="banner" class="form-label">Banner Image</label>
-                            <input type="file" class="form-control @error('banner') is-invalid @enderror" name="banner" value="{{ $edit_data->banner }}"  id="banner" >
+                            <input type="file" data-image-purpose="campaign" class="form-control @error('banner') is-invalid @enderror" name="banner" value="{{ $edit_data->banner }}"  id="banner" >
                             <img src="{{asset($edit_data->banner)}}" alt="" class="edit-image">
                             @error('banner')
                                 <span class="invalid-feedback" role="alert">
@@ -254,7 +254,7 @@
                     <div class="col-sm-6 mb-3">
                         <div class="form-group">
                             <label for="image_one" class="form-label">Image One</label>
-                            <input type="file" class="form-control @error('image_one') is-invalid @enderror" name="image_one" value="{{ $edit_data->image_one }}"  id="image_one" >
+                            <input type="file" data-image-purpose="campaign" class="form-control @error('image_one') is-invalid @enderror" name="image_one" value="{{ $edit_data->image_one }}"  id="image_one" >
                             <img src="{{asset($edit_data->image_one)}}" alt="" class="edit-image">
                             @error('image_one')
                                 <span class="invalid-feedback" role="alert">
@@ -267,7 +267,7 @@
                     <div class="col-sm-6 mb-3">
                         <div class="form-group">
                             <label for="image_two" class="form-label">Image Two</label>
-                            <input type="file" class="form-control @error('image_two') is-invalid @enderror" name="image_two" value="{{ $edit_data->image_two }}"  id="image_two" >
+                            <input type="file" data-image-purpose="campaign" class="form-control @error('image_two') is-invalid @enderror" name="image_two" value="{{ $edit_data->image_two }}"  id="image_two" >
                             <img src="{{asset($edit_data->image_two)}}" alt="" class="edit-image">
                             @error('image_two')
                                 <span class="invalid-feedback" role="alert">
@@ -280,7 +280,7 @@
                       <div class="col-sm-6 mb-3">
                         <div class="form-group">
                             <label for="image_three" class="form-label">Image Three</label>
-                            <input type="file" class="form-control @error('image_three') is-invalid @enderror" name="image_three" value="{{ $edit_data->image_three }}"  id="image_three" >
+                            <input type="file" data-image-purpose="campaign" class="form-control @error('image_three') is-invalid @enderror" name="image_three" value="{{ $edit_data->image_three }}"  id="image_three" >
                             <img src="{{asset($edit_data->image_three)}}" alt="" class="edit-image">
                             @error('image_three')
                                 <span class="invalid-feedback" role="alert">
@@ -294,7 +294,7 @@
                     <div class="col-sm-6 mb-3">
                         <label for="image">Review Image *</label>
                         <div class="input-group control-group increment">
-                            <input type="file" name="image[0]" class="form-control @error('image') is-invalid @enderror" />
+                            <input type="file" data-image-purpose="campaign" name="image[0]" class="form-control @error('image') is-invalid @enderror" />
                             <input type="text" name="image_alt[0]" value="{{ old('image_alt.0') }}" class="form-control" maxlength="255" aria-label="Image Alt Text" placeholder="Image Alt Text — describe this image (e.g. 'Orange tabby kitten eating from a bowl')" />
                             <div class="input-group-btn">
                                 <button class="btn btn-success btn-increment" type="button"><i class="fa fa-plus"></i></button>
@@ -307,7 +307,7 @@
                         </div>
                         <div class="clone hide" style="display: none;">
                             <div class="control-group input-group">
-                                <input type="file" name="image[__ROW__]" class="form-control" disabled />
+                                <input type="file" data-image-purpose="campaign" name="image[__ROW__]" class="form-control" disabled />
                                 <input type="text" name="image_alt[__ROW__]" class="form-control" maxlength="255" aria-label="Image Alt Text" placeholder="Image Alt Text — describe this image (e.g. 'Orange tabby kitten eating from a bowl')" disabled />
                                 <div class="input-group-btn">
                                     <button class="btn btn-danger" type="button"><i class="fa fa-trash"></i></button>

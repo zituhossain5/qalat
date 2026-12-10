@@ -238,7 +238,7 @@
                     </div>
                     <div class="card-body">
                         <div class="image-upload-box" onclick="document.getElementById('image').click()">
-                            <input type="file" name="image" id="image" class="d-none" accept="image/*" onchange="readURL(this)">
+                            <input type="file" data-image-purpose="blog" name="image" id="image" class="d-none" accept="image/*" data-image-preview="preview_image" data-image-empty="upload_placeholder">
                             
                             <div id="upload_placeholder" class="upload-placeholder">
                                 <i class="fe-upload-cloud"></i>
@@ -287,15 +287,5 @@
     });
 
     // Image Upload Preview Function
-    function readURL(input) {
-        if (input.files && input.files[0]) {
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                $('#preview_image').attr('src', e.target.result).show();
-                $('#upload_placeholder').hide();
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
 </script>
 @endsection

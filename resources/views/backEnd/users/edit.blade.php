@@ -99,8 +99,7 @@
                     <div class="col-sm-6 mb-3">
                         <div class="form-group">
                             <label for="image" class="form-label">Profile image</label>
-                            <input type="file" class="form-control @error('image') is-invalid @enderror" name="image" id="image" accept="image/jpeg,image/png,image/webp" aria-describedby="profile-image-help">
-                            <small id="profile-image-help" class="form-text d-block">JPG, PNG, or WebP, up to 5 MB. Leave blank to keep your current image.</small>
+                            <input type="file" data-image-purpose="profile" class="form-control @error('image') is-invalid @enderror" name="image" id="image" accept="image/jpeg,image/png,image/webp">
                             <img src="{{ $edit_data->profileImageUrl() }}" alt="Current profile image" class="rounded mt-2" width="70" height="70" style="object-fit: cover">
                             @error('image')
                                 <span class="invalid-feedback" role="alert">

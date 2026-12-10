@@ -1124,10 +1124,13 @@ input.bpd-btn { cursor: pointer; }
                 <span class="bpd-main-discount-badge">{{ $discountPct }}% OFF</span>
                 @endif
                 <div class="details_slider owl-carousel" id="details_slider_main">
+                    @if($details->images->isEmpty() && !$hasVideo)
+                        <div class="dimage_item"><x-picture product :src="null" :alt="$details->name" class="block__pic" /></div>
+                    @endif
                     @foreach ($details->images as $value)
                     <div class="dimage_item" data-color-id="{{ $value->color_id ?? '' }}">
                         {{-- The zoom (imagezoomsl) reads the <img> src, i.e. the full-size original. --}}
-                        <x-picture :src="$value->image" alt="{{ $value->image_alt ?: $details->name }}" class="block__pic" />
+                        <x-picture product :src="$value->image" alt="{{ $value->image_alt ?: $details->name }}" class="block__pic" />
                     </div>
                     @endforeach
                     @if($hasVideo)
@@ -1619,7 +1622,7 @@ input.bpd-btn { cursor: pointer; }
                 </div>
                 <div class="bilai-product-image">
                     <a href="{{ route('product', $value->slug) }}">
-                        <x-picture :src="$value->image ? $value->image->image : ''"
+                        <x-picture product :src="$value->image ? $value->image->image : ''"
                              alt="{{ optional($value->image)->image_alt ?: $value->name }}"
                              loading="{{ $loop->first ? 'eager' : 'lazy' }}" />
                     </a>
@@ -1644,7 +1647,7 @@ input.bpd-btn { cursor: pointer; }
                     <div class="bilai-product-price">
                         <div class="bilai-price-row">
                             <span class="bilai-price-new">&#2547; {{ $value->new_price }}</span>
-                            @if($value->old_price)
+                            @if($value->old_price > $value->new_price)
                             <del class="bilai-price-old">&#2547; {{ $value->old_price }}</del>
                             @endif
                         </div>

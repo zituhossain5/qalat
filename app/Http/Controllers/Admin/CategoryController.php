@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\ImageUpload;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use Toastr;
@@ -43,8 +44,8 @@ class CategoryController extends Controller
             'meta_description' => 'nullable|string',
             'full_description' => ['nullable', 'string', new \App\Rules\RichTextImagesHaveAlt],
             'image_alt' => 'required|string|max:255',
-            'image' => CategoryImage::RULES,
-            'icon' => CategoryImage::RULES,
+            'image' => ImageUpload::rules('category'),
+            'icon' => ImageUpload::rules('icon'),
         ]);
 
         $input = $request->all();
@@ -82,8 +83,8 @@ class CategoryController extends Controller
             'meta_description' => 'nullable|string',
             'full_description' => ['nullable', 'string', new \App\Rules\RichTextImagesHaveAlt],
             'image_alt' => 'nullable|string|max:255',
-            'image' => CategoryImage::RULES,
-            'icon' => CategoryImage::RULES,
+            'image' => ImageUpload::rules('category'),
+            'icon' => ImageUpload::rules('icon'),
         ]);
 
         // Fix: Use hidden_id instead of id (form may send hidden_id)

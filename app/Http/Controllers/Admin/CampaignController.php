@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\ImageUpload;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\CampaignReview;
 use App\Models\Campaign;
-use Image;
 use Toastr;
 use Str;
 use File;
@@ -31,12 +31,12 @@ class CampaignController extends Controller
             'name' => 'required',
             'short_description' => ['nullable', new \App\Rules\RichTextImagesHaveAlt],
             'description' => ['nullable', new \App\Rules\RichTextImagesHaveAlt],
-            'banner' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'image_one' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'image_two' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'image_three' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'banner' => ImageUpload::rules('campaign'),
+            'image_one' => ImageUpload::rules('campaign'),
+            'image_two' => ImageUpload::rules('campaign'),
+            'image_three' => ImageUpload::rules('campaign'),
             'product_id' => 'required|array|min:1|exists:products,id',
-            'image.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'image.*' => ImageUpload::rules('campaign'),
             'review' => 'required',
             'deadline' => 'nullable|date|after:now', // Ensure deadline is a future date
             'top_title_1' => 'nullable|string|max:255',
@@ -67,58 +67,12 @@ class CampaignController extends Controller
         $firstProductId = $request->product_id[0];
         $input['product_id'] = $firstProductId;
     
-        // Handle Banner Image
-        if ($request->hasFile('banner')) {
-            $banner = $request->file('banner');
-            $bannerName = time() . '-' . strtolower(preg_replace('/\s+/', '-', $banner->getClientOriginalName()));
-            $uploadPath = 'public/uploads/campaign/';
-            $bannerUrl = $uploadPath . $bannerName;
-            $banner->move($uploadPath, $bannerName);
-            $input['banner'] = $bannerUrl;
+        foreach (['banner', 'image_one', 'image_two', 'image_three'] as $field) {
+            if ($request->hasFile($field)) {
+                $input[$field] = 'public/'.ImageUpload::store($request->file($field), 'uploads/campaign', $field);
+            }
         }
-    
-        // Handle Image One
-        if ($request->hasFile('image_one')) {
-            $image_one = $request->file('image_one');
-            $name1 = time() . '-' . strtolower(preg_replace('/\s+/', '-', $image_one->getClientOriginalName()));
-            $name1 = preg_replace('"\.(jpg|jpeg|png|webp)$"', '.webp', $name1);
-            $uploadPath1 = 'public/uploads/campaign/';
-            $imageUrl1 = $uploadPath1 . $name1;
-    
-            $img1 = Image::make($image_one->getRealPath());
-            $img1->encode('webp', 90);
-            $img1->save($imageUrl1);
-            $input['image_one'] = $imageUrl1;
-        }
-    
-        // Handle Image Two
-        if ($request->hasFile('image_two')) {
-            $image_two = $request->file('image_two');
-            $name2 = time() . '-' . strtolower(preg_replace('/\s+/', '-', $image_two->getClientOriginalName()));
-            $name2 = preg_replace('"\.(jpg|jpeg|png|webp)$"', '.webp', $name2);
-            $uploadPath2 = 'public/uploads/campaign/';
-            $imageUrl2 = $uploadPath2 . $name2;
-    
-            $img2 = Image::make($image_two->getRealPath());
-            $img2->encode('webp', 90);
-            $img2->save($imageUrl2);
-            $input['image_two'] = $imageUrl2;
-        }
-    
-        // Handle Image Three
-        if ($request->hasFile('image_three')) {
-            $image_three = $request->file('image_three');
-            $name3 = time() . '-' . strtolower(preg_replace('/\s+/', '-', $image_three->getClientOriginalName()));
-            $name3 = preg_replace('"\.(jpg|jpeg|png|webp)$"', '.webp', $name3);
-            $uploadPath3 = 'public/uploads/campaign/';
-            $imageUrl3 = $uploadPath3 . $name3;
-    
-            $img3 = Image::make($image_three->getRealPath());
-            $img3->encode('webp', 90);
-            $img3->save($imageUrl3);
-            $input['image_three'] = $imageUrl3;
-        }
-    
+
         // Create slug
         $input['slug'] = strtolower(Str::slug($request->name));
         $input['video'] = $this->getYouTubeVideoId($request->video);
@@ -137,10 +91,7 @@ class CampaignController extends Controller
                 if (!$image) {
                     continue; // empty row
                 }
-                $name = time() . '-' . strtolower(preg_replace('/\s+/', '-', $image->getClientOriginalName()));
-                $uploadPath = 'public/uploads/campaign/';
-                $image->move($uploadPath, $name);
-                $imageUrl = $uploadPath . $name;
+                $imageUrl = 'public/'.ImageUpload::store($image, 'uploads/campaign', "image.$key");
 
                 $pimage = new CampaignReview();
                 $pimage->campaign_id = $campaign->id;
@@ -183,12 +134,12 @@ class CampaignController extends Controller
             'name' => 'required',
             'short_description' => ['nullable', new \App\Rules\RichTextImagesHaveAlt],
             'description' => ['nullable', new \App\Rules\RichTextImagesHaveAlt],
-            'banner' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'image_one' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'image_two' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'image_three' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'banner' => ImageUpload::rules('campaign'),
+            'image_one' => ImageUpload::rules('campaign'),
+            'image_two' => ImageUpload::rules('campaign'),
+            'image_three' => ImageUpload::rules('campaign'),
             'product_id' => 'required|array|min:1|exists:products,id',
-            'image.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'image.*' => ImageUpload::rules('campaign'),
             'review' => 'required',
             'deadline' => 'nullable|date',
             'top_title_1' => 'nullable|string|max:255',
@@ -218,90 +169,12 @@ class CampaignController extends Controller
         $input['video'] = $this->getYouTubeVideoId($request->video);
         $input['product_id'] = $request->product_id[0];
         
-          // Handle Banner Image
-        if ($request->hasFile('banner')) {
-            $banner = $request->file('banner');
-            $bannerName = time() . '-' . $banner->getClientOriginalName();
-            $bannerName = strtolower(preg_replace('/\s+/', '-', $bannerName));
-            $uploadPath = 'public/uploads/campaign/';
-            $bannerUrl = $uploadPath . $bannerName;
-            $banner->move($uploadPath, $bannerName);
-            $input['banner'] = $bannerUrl;
-            File::delete($update_data->banner);
-        } else {
-            $input['banner'] = $update_data->banner;
+        foreach (['banner', 'image_one', 'image_two', 'image_three'] as $field) {
+            if ($request->hasFile($field)) {
+                $input[$field] = 'public/'.ImageUpload::store($request->file($field), 'uploads/campaign', $field);
+            }
         }
-        $image_one = $request->file('image_one');
-        if($image_one){
-            // image with intervention 
-            $image_one = $request->file('image_one');
-            $name1 =  time().'-'.$image_one->getClientOriginalName();
-            $name1 = preg_replace('"\.(jpg|jpeg|png|webp)$"', '.webp', $name1);
-            $name1 = strtolower(preg_replace('/\s+/', '-', $name1));
-            $uploadpath1 = 'public/uploads/campaign/';
-            $imageUrl1 = $uploadpath1.$name1; 
-            $img1 = Image::make($image_one->getRealPath());
-            $img1->encode('webp', 90);
-            $width1 = '';
-            $height1 = '';
-            $img1->height() > $img1->width() ? $width1=null : $height1=null;
-            $img1->resize($width1, $height1, function ($constraint) {
-                $constraint->aspectRatio();
-            });
-            $img1->save($imageUrl1);
-            $input['image_one'] = $imageUrl1;
-            File::delete($update_data->image_one);
-        }else{
-            $input['image_one'] = $update_data->image_one;
-        }
-        // image two
-        $image_two = $request->file('image_two');
-        if($image_two){
-            // image with intervention 
-            $image_two = $request->file('image_two');
-            $name2 =  time().'-'.$image_two->getClientOriginalName();
-            $name2 = preg_replace('"\.(jpg|jpeg|png|webp)$"', '.webp',$name2);
-            $name2 = strtolower(preg_replace('/\s+/', '-', $name2));
-            $uploadpath2 = 'public/uploads/campaign/';
-            $imageUrl2 = $uploadpath2.$name2; 
-            $img2=Image::make($image_two->getRealPath());
-            $img2->encode('webp', 90);
-            $width2 = '';
-            $height2 = '';
-            $img2->height() > $img2->width() ? $width2=null : $height2=null;
-            $img2->resize($width2, $height2, function ($constraint) {
-                $constraint->aspectRatio();
-            });
-            $img2->save($imageUrl2);
-            $input['image_two'] = $imageUrl2;
-            File::delete($update_data->image_two);
-        }else{
-            $input['image_two'] = $update_data->image_two;
-        }
-        // image three
-        $image_three = $request->file('image_three');
-        if($image_three){
-            // image with intervention 
-            $image_three = $request->file('image_three');
-            $name3 =  time().'-'.$image_three->getClientOriginalName();
-            $name3 = preg_replace('"\.(jpg|jpeg|png|webp)$"', '.webp',$name3);
-            $name3 = strtolower(preg_replace('/\s+/', '-', $name3));
-            $uploadpath3 = 'public/uploads/campaign/';
-            $imageUrl3 = $uploadpath3.$name3; 
-            $img3 = Image::make($image_three->getRealPath());
-            $img3->encode('webp', 90);
-            $width3 = '';
-            $height3 = '';
-            $img3->height() > $img3->width() ? $width3=null : $height3=null;
-            $img3->resize($width3, $height3, function ($constraint) {
-                $constraint->aspectRatio();
-            });
-            $img3->save($imageUrl3);
-            $input['image_three'] = $imageUrl3;
-            File::delete($update_data->image_three);
-        }else{
-            $input['image_three'] = $update_data->image_three;
-        }
+
         // image four
         $input['slug'] = strtolower(Str::slug($request->name));
         $input['video'] = $this->getYouTubeVideoId($request->video);
@@ -325,11 +198,7 @@ class CampaignController extends Controller
                 if (!$image) {
                     continue; // empty row
                 }
-                $name =  time().'-'.$image->getClientOriginalName();
-                $name = strtolower(preg_replace('/\s+/', '-', $name));
-                $uploadPath = 'public/uploads/campaign/';
-                $image->move($uploadPath,$name);
-                $imageUrl =$uploadPath.$name;
+                $imageUrl = 'public/'.ImageUpload::store($image, 'uploads/campaign', "image.$key");
 
                 $pimage             = new CampaignReview();
                 $pimage->campaign_id = $update_data->id;

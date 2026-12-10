@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\ImageUpload;
 use App\Models\KittenPack;
 use App\Models\KittenPackAddon;
 use App\Models\OrderDetails;
@@ -15,12 +16,6 @@ use Illuminate\Validation\ValidationException;
 
 class KittenPackController extends Controller
 {
-    /** Max upload size in kilobytes. Change here to adjust the limit everywhere. */
-    private const MAX_IMAGE_KB = 2048;
-
-    /** Allowed image extensions. */
-    private const ALLOWED_MIMES = 'jpg,jpeg,png,webp';
-
     /** Upload folder, relative to public/. */
     private const UPLOAD_DIR = 'uploads/kitten-packs';
 
@@ -88,7 +83,6 @@ class KittenPackController extends Controller
         $data = $this->validatePack($request, false);
 
         if ($request->hasFile('image')) {
-            $this->deleteImage($pack->image);
             $pack->image = $this->storeImage($request->file('image'));
         }
 
@@ -167,7 +161,7 @@ class KittenPackController extends Controller
             'price'              => 'required|numeric|min:0',
             'old_price'          => 'nullable|numeric|min:0|gte:price',
             'sort_order'         => 'nullable|integer|min:0',
-            'image'              => ($imageRequired ? 'required' : 'nullable') . '|image|mimes:' . self::ALLOWED_MIMES . '|max:' . self::MAX_IMAGE_KB,
+            'image'              => ImageUpload::rules('bundle', $imageRequired),
             'image_alt'          => ($imageRequired ? 'required' : 'nullable') . '|string|max:255',
             'items'              => 'nullable|array',
             'items.*.product_id' => 'nullable|integer|exists:products,id',
@@ -176,7 +170,6 @@ class KittenPackController extends Controller
             'items.*.quantity'   => 'required|integer|min:1|max:' . self::MAX_ITEM_QTY,
         ], [
             'old_price.gte'                  => 'The old price must be greater than or equal to the price.',
-            'image.max'                      => 'The image must be ' . (self::MAX_IMAGE_KB / 1024) . 'MB or smaller.',
             'items.*.name.required_without'  => 'Every pack item needs a product.',
             'items.*.quantity.required'      => 'Every pack item needs a quantity.',
             'items.*.quantity.min'           => 'Item quantities must be at least 1.',
@@ -250,16 +243,7 @@ class KittenPackController extends Controller
 
     private function storeImage($image): string
     {
-        $imageName = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
-        $uploadDir = public_path(self::UPLOAD_DIR);
-
-        if (!file_exists($uploadDir)) {
-            mkdir($uploadDir, 0777, true);
-        }
-
-        $image->move($uploadDir, $imageName);
-
-        return self::UPLOAD_DIR . '/' . $imageName;
+        return ImageUpload::store($image, self::UPLOAD_DIR, 'image');
     }
 
     private function deleteImage(?string $path): void

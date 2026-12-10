@@ -183,8 +183,9 @@
                         <label class="upload-overlay-btn" for="imageUpload">
                             <i class="fe-camera"></i> <span>Change Image</span>
                         </label>
-                        <input type="file" name="image" id="imageUpload" class="d-none" accept="image/jpeg,image/png,image/webp,image/gif" onchange="updateCanvas(this)">
+                        <input type="file" data-image-purpose="banner" data-image-gif data-image-hint="banner-image-feedback" data-image-preview="realPreview" data-image-empty="emptyState" name="image" id="imageUpload" class="d-none" accept="image/jpeg,image/png,image/webp,image/gif">
                     </div>
+                    <div id="banner-image-feedback" class="px-3 py-2"></div>
                     @error('image')
                         <div class="text-center bg-soft-danger text-danger p-2 small fw-bold" role="alert">{{ $message }}</div>
                     @enderror
@@ -206,7 +207,7 @@
                                     @foreach($categories as $cat)
                                         <label>
                                             <input type="radio" 
-                                                   name="category_id" 
+                                                   name="category_id" data-image-category="{{ \App\Support\ImageUpload::bannerProfile((int) $cat->id, $cat->placement_key) }}"
                                                    class="radio-input" 
                                                    value="{{$cat->id}}"
                                                    @if(old('category_id', $edit_data->category_id) == $cat->id) checked @endif>
@@ -289,19 +290,6 @@
 
 @section('script')
 <script>
-    function updateCanvas(input) {
-        if (input.files && input.files[0]) {
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                var img = document.getElementById('realPreview');
-                img.src = e.target.result;
-                img.style.opacity = 0.5;
-                setTimeout(() => { img.style.opacity = 1; }, 200);
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
-
     var SLIDER_CATEGORY_ID = @json((string) \App\Models\BannerCategory::SLIDER);
     function toggleSliderFields() {
         var selected = document.querySelector('input[name="category_id"]:checked');

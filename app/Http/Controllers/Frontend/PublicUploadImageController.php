@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Support\BannerImage;
+use App\Support\SettingImage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class PublicUploadImageController
@@ -15,6 +16,17 @@ class PublicUploadImageController
         abort_if($filename === false, 404);
 
         return $this->bannerFile($filename);
+    }
+
+    public function setting(string $key): BinaryFileResponse
+    {
+        $filename = base64_decode(strtr($key, '-_', '+/'), true);
+        $path = $filename === false ? null : SettingImage::file($filename);
+        abort_if($path === null, 404);
+        $mime = @getimagesize($path)['mime'] ?? null;
+        abort_if($mime === null, 404);
+
+        return $this->imageResponse($path, $mime);
     }
 
     public function __invoke(string $filename, string $folder): BinaryFileResponse

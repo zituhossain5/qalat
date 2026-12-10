@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\ImageUpload;
 use Illuminate\Http\Request;
 use App\Models\BannerCategory;
 use App\Models\Banner;
@@ -28,7 +29,7 @@ class BannerController extends Controller
     }
     public function create()
     {
-        $categories = BannerCategory::orderBy('id','DESC')->select('id','name')->get();
+        $categories = BannerCategory::orderBy('id','DESC')->get();
         return view('backEnd.banner.create',compact('categories'));
     }
     public function store(Request $request)
@@ -56,7 +57,7 @@ class BannerController extends Controller
     public function edit($id)
     {
         $edit_data = Banner::findOrFail($id);
-        $categories = BannerCategory::select('id','name')->get();
+        $categories = BannerCategory::all();
         return view('backEnd.banner.edit',compact('edit_data','categories'));
     }
     
@@ -119,11 +120,13 @@ class BannerController extends Controller
 
     private function validatedBanner(Request $request, bool $creating): array
     {
+        $category = BannerCategory::find($request->integer('category_id'));
+        $profile = ImageUpload::bannerProfile($category?->id, $category?->placement_key);
         $input = $request->validate([
             'category_id' => 'required|integer|exists:banner_categories,id',
             'link' => 'required|string|max:255',
             'image_alt' => ($creating ? 'required' : 'nullable').'|string|max:255',
-            'image' => ($creating ? 'required' : 'nullable').'|'.BannerImage::RULES,
+            'image' => ImageUpload::rules($profile, $creating, gif: true),
             'status' => 'sometimes|boolean',
             'title' => 'nullable|string|max:255',
             'highlight_text' => 'nullable|string|max:255',
@@ -133,7 +136,6 @@ class BannerController extends Controller
             'sort_order' => 'nullable|integer|min:0',
         ], [
             'image.dimensions' => 'The banner must be no larger than 6000 × 6000 pixels.',
-            'image.max' => 'The banner must be 10 MB or smaller.',
             'image.uploaded' => 'The server did not receive the full image. Check the file size and try again.',
         ]);
         $link = trim($input['link']);

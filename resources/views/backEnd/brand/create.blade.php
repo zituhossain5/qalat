@@ -201,7 +201,7 @@
                     </div>
                     <div class="card-body">
                         <div class="logo-upload-box" onclick="document.getElementById('image').click()">
-                            <input type="file" name="image" id="image" class="d-none" accept="image/*" onchange="readURL(this)">
+                            <input type="file" data-image-purpose="brand" name="image" id="image" class="d-none" accept="image/*" data-image-preview="preview_image" data-image-empty="upload_placeholder">
                             
                             <img id="preview_image" class="preview-img" src="#" alt="Preview">
                             
@@ -244,15 +244,5 @@
 </script>
 
 <script>
-    function readURL(input) {
-        if (input.files && input.files[0]) {
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                $('#preview_image').attr('src', e.target.result).show();
-                $('#upload_placeholder').hide();
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
 </script>
 @endsection

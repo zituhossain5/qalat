@@ -4,11 +4,14 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\GeneralSetting;
+use App\Support\ImageUpload;
+use App\Support\SettingImage;
 use App\Support\StorefrontColors;
 use File;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Image;
@@ -16,6 +19,8 @@ use Toastr;
 
 class GeneralSettingController extends Controller
 {
+    private const IMAGES = ['white_logo' => 'logo', 'dark_logo' => 'logo', 'footer_logo' => 'logo', 'favicon' => 'favicon', 'og_baner' => 'social'];
+
     public function __construct()
     {
         $this->middleware('permission:setting-list|setting-create|setting-edit|setting-delete', ['only' => ['index', 'store']]);
@@ -38,7 +43,7 @@ class GeneralSettingController extends Controller
 
     public function create()
     {
-        return view('backEnd.settings.create');
+        return view('backEnd.settings.edit', ['edit_data' => new GeneralSetting]);
     }
 
     public function store(Request $request)
@@ -48,25 +53,18 @@ class GeneralSettingController extends Controller
             'fraud_api_key' => 'required',
             ...$this->colorRules(),
             'facebook_page_username' => 'required',
-            'white_logo' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
-            'dark_logo' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
-            'og_baner' => 'required|image|mimes:jpg,jpeg,png,webp|max:10240',
+            ...$this->imageRules(true),
             'og_baner_alt' => 'nullable|string|max:255',
-            'favicon' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
             'status' => 'required',
         ]);
 
-        $input = $request->except(['_token', 'white_logo', 'dark_logo', 'favicon', 'og_baner']);
-        $input['white_logo'] = $this->storeSettingImage($request->file('white_logo'), 'white_logo');
-        $input['dark_logo'] = $this->storeSettingImage($request->file('dark_logo'), 'dark_logo');
-        $input['og_baner'] = $this->storeSettingImage($request->file('og_baner'), 'og_baner');
-        $input['favicon'] = $this->storeSettingImage($request->file('favicon'), 'favicon', 'png', 32, 32);
+        $input = $request->except(['_token', 'id', ...array_keys(self::IMAGES)]);
 
         $input['vendor_enabled'] = 0;
         $input['reseller_enabled'] = 0;
         $input['checkout_otp_enabled'] = $request->has('checkout_otp_enabled') ? 1 : 0;
 
-        GeneralSetting::create($input);
+        $this->saveSettings($request, $input);
 
         // APP_NAME sync
         if (! empty($input['name'])) {
@@ -80,7 +78,7 @@ class GeneralSettingController extends Controller
 
     public function edit($id)
     {
-        $edit_data = GeneralSetting::find($id);
+        $edit_data = GeneralSetting::findOrFail($id);
 
         return view('backEnd.settings.edit', compact('edit_data'));
     }
@@ -90,25 +88,11 @@ class GeneralSettingController extends Controller
         $this->validate($request, [
             'name' => 'required',
             ...$this->colorRules(partial: true),
-            'white_logo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
-            'dark_logo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
-            'og_baner' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
+            ...$this->imageRules(),
             'og_baner_alt' => 'nullable|string|max:255',
-            'favicon' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'receipt_dense_after' => 'nullable|integer|min:1|max:200',
         ]);
-        $update_data = GeneralSetting::findOrFail($request->id);
-        $input = $request->except(['_token', 'white_logo', 'dark_logo', 'favicon', 'og_baner']);
-
-        foreach (['white_logo', 'dark_logo', 'og_baner'] as $field) {
-            $input[$field] = $request->hasFile($field)
-                ? $this->storeSettingImage($request->file($field), $field)
-                : $update_data->{$field};
-        }
-
-        $input['favicon'] = $request->hasFile('favicon')
-            ? $this->storeSettingImage($request->file('favicon'), 'favicon', 'webp', 32, 32)
-            : $update_data->favicon;
+        $input = $request->except(['_token', 'id', ...array_keys(self::IMAGES)]);
         $input['status'] = 1;
 
         $input['vendor_enabled'] = 0;
@@ -117,14 +101,12 @@ class GeneralSettingController extends Controller
         $input['receipt_dense_after'] = (int) ($request->input('receipt_dense_after') ?: 12);
         $input['receipt_comma_list'] = $request->has('receipt_comma_list') ? 1 : 0;
 
-        $update_data->update($input);
+        $update_data = $this->saveSettings($request, $input, (int) $request->id);
 
         // APP_NAME sync: site title পরিবর্তন হলে .env আপডেট করো
         if ($update_data->wasChanged('name')) {
             $this->updateEnvAppName($input['name']);
         }
-
-        Cache::forget('general_setting');
 
         Toastr::success('Settings updated successfully!', 'Success');
 
@@ -165,7 +147,95 @@ class GeneralSettingController extends Controller
     {
         $rules = ['required', 'string', StorefrontColors::RULE];
 
-        return array_fill_keys(array_keys(StorefrontColors::SETTINGS), $partial ? ['sometimes', ...$rules] : $rules);
+        return array_fill_keys(array_keys(StorefrontColors::SETTINGS), $partial ? ['sometimes', ...$rules] : $rules)
+            + array_fill_keys(array_keys(StorefrontColors::BUTTON_SETTINGS), ['sometimes', 'nullable', 'string', StorefrontColors::RULE]);
+    }
+
+    private function imageRules(bool $creating = false): array
+    {
+        $rules = [];
+        foreach (self::IMAGES as $field => $profile) {
+            $rules[$field] = ImageUpload::rules($profile, $creating && $field !== 'footer_logo');
+        }
+
+        return $rules;
+    }
+
+    private function saveSettings(Request $request, array $input, ?int $id = null): GeneralSetting
+    {
+        $staged = [];
+        try {
+            return DB::transaction(function () use ($request, $input, $id, &$staged) {
+                $settings = $id === null ? new GeneralSetting : GeneralSetting::lockForUpdate()->findOrFail($id);
+                $before = $settings->getAttributes();
+                foreach (array_keys(StorefrontColors::BUTTON_SETTINGS) as $field) {
+                    if (array_key_exists($field, $input)) {
+                        $input[$field] = StorefrontColors::normalize($input[$field]);
+                    }
+                }
+
+                $candidate = (object) array_replace($before, $input);
+                foreach (['primary', 'secondary'] as $kind) {
+                    [$background, $text] = StorefrontColors::buttonColors($candidate, $kind);
+                    if (StorefrontColors::contrast($background, $text) < 4.5) {
+                        throw ValidationException::withMessages([
+                            $kind.'_button_text' => 'Choose a button text and background combination with at least 4.5:1 contrast, or leave the text color blank for an automatic choice.',
+                        ]);
+                    }
+                }
+
+                foreach (self::IMAGES as $field => $profile) {
+                    if (! $request->hasFile($field)) {
+                        continue;
+                    }
+                    $file = $request->file($field);
+                    $staged[$field] = match ($field) {
+                        'footer_logo' => 'public/'.ImageUpload::store($file, SettingImage::DIRECTORY, $field, 1200),
+                        'favicon' => $this->storeSettingImage($file, $field, $id === null ? 'png' : 'webp', 32, 32),
+                        default => $this->storeSettingImage($file, $field),
+                    };
+                }
+
+                if (! $settings->fill(array_replace($input, $staged))->save()) {
+                    throw new \RuntimeException('Settings were not saved.');
+                }
+
+                DB::afterCommit(function () use ($before, $staged) {
+                    try {
+                        Cache::forget('general_setting');
+                        if (isset($staged['footer_logo'])) {
+                            $this->removeUnusedFooterLogo($before['footer_logo'] ?? null);
+                        }
+                    } catch (\Throwable $exception) {
+                        report($exception);
+                    }
+                });
+
+                return $settings;
+            });
+        } catch (\Throwable $exception) {
+            foreach ($staged as $reference) {
+                File::delete(public_path(SettingImage::DIRECTORY.'/'.basename($reference)));
+            }
+            throw $exception;
+        }
+    }
+
+    private function removeUnusedFooterLogo(?string $reference): void
+    {
+        $name = SettingImage::name($reference);
+        if (! $name || ! Str::isUuid(pathinfo($name, PATHINFO_FILENAME))) {
+            return;
+        }
+
+        foreach (GeneralSetting::get(array_keys(self::IMAGES)) as $settings) {
+            foreach (self::IMAGES as $field => $profile) {
+                if (SettingImage::name($settings->{$field}) === $name) {
+                    return;
+                }
+            }
+        }
+        File::delete(public_path(SettingImage::DIRECTORY.'/'.$name));
     }
 
     private function storeSettingImage(
@@ -201,14 +271,18 @@ class GeneralSettingController extends Controller
         $absolutePath = $directory.DIRECTORY_SEPARATOR.$filename;
 
         try {
-            $image = Image::make($file->getRealPath())->encode($format, 90);
+            $image = Image::make($file->getRealPath());
+            if ($image->mime() === 'image/jpeg' && function_exists('exif_read_data')) {
+                $image->orientate();
+            }
 
             if ($width !== null || $height !== null) {
                 $image->resize($width, $height);
             }
 
-            $image->save($absolutePath);
+            $image->save($absolutePath, 90, $format);
         } catch (\Throwable $exception) {
+            File::delete($absolutePath);
             report($exception);
 
             throw ValidationException::withMessages([
