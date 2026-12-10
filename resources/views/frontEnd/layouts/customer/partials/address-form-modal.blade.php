@@ -66,7 +66,7 @@
 }
 .bilai-afm-field input::placeholder, .bilai-afm-field textarea::placeholder { color: #b6ab9c; }
 .bilai-afm-field input:focus, .bilai-afm-field select:focus, .bilai-afm-field textarea:focus {
-    outline: none; border-color: var(--bilai-afm-primary); box-shadow: 0 0 0 3px rgba(242,140,0,0.10);
+    outline: none; border-color: var(--bilai-afm-primary); box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), 0.10);
 }
 .bilai-afm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .bilai-afm-half { width: calc(50% - 7px); }

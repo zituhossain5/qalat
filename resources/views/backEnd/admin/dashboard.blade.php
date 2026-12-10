@@ -9,7 +9,7 @@
 /* ─── Page heading ─── */
 .db-heading { margin-bottom: 24px; }
 .db-heading h1 { font-size: 20px; font-weight: 700; color: var(--spice-text); margin: 0 0 2px; letter-spacing: -.3px; }
-.db-heading p  { font-size: 13px; color: #9ca3af; margin: 0; }
+.db-heading p  { font-size: 13px; color: var(--spice-muted); margin: 0; }
 
 /* Top row: SMS + BD Courier + Steadfast */
 .dash-top-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 16px; }
@@ -33,14 +33,14 @@
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0; font-size: 18px;
 }
-.sc-label { font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: #9ca3af; }
+.sc-label { font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--spice-muted); }
 .sc-val   { font-size: 24px; font-weight: 700; color: var(--spice-text); line-height: 1.15; margin: 3px 0 1px; letter-spacing: -.5px; }
-.sc-note  { font-size: 12px; color: #9ca3af; }
+.sc-note  { font-size: 12px; color: var(--spice-muted); }
 
 /* ─── Section label ─── */
 .section-label {
     font-size: 11px; font-weight: 600; letter-spacing: 1px;
-    text-transform: uppercase; color: #6b7280;
+    text-transform: uppercase; color: var(--spice-muted);
     margin: 24px 0 12px;
 }
 
@@ -53,10 +53,10 @@
     padding: 16px 18px;
 }
 .sn-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.sn-name { font-size: 12px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: .6px; }
+.sn-name { font-size: 12px; font-weight: 600; color: var(--spice-muted); text-transform: uppercase; letter-spacing: .6px; }
 .sn-badge { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; }
 .sn-val  { font-size: 22px; font-weight: 700; color: var(--spice-text); letter-spacing: -.4px; }
-.sn-sub  { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+.sn-sub  { font-size: 12px; color: var(--spice-muted); margin-top: 2px; }
 
 /* ─── Quick actions ─── */
 .qa-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 20px; }
@@ -65,13 +65,13 @@
 .qa {
     background: var(--spice-surface); border: 1px solid var(--spice-border); border-radius: 10px;
     padding: 13px 10px; text-align: center; text-decoration: none;
-    color: #374151; font-size: 13px; font-weight: 500;
+    color: var(--spice-text-secondary); font-size: 13px; font-weight: 500;
     display: flex; flex-direction: column; align-items: center; gap: 5px;
     transition: border-color .15s, background .15s;
 }
-.qa:hover { border-color: #243b22; background: #f6fbf6; color: #243b22; text-decoration: none; }
-.qa svg { width: 18px; height: 18px; stroke: #6b7280; transition: stroke .15s; }
-.qa:hover svg { stroke: #243b22; }
+.qa:hover { border-color: var(--spice-primary); background: var(--spice-selected); color: var(--spice-primary); text-decoration: none; }
+.qa svg { width: 18px; height: 18px; stroke: var(--spice-muted); transition: stroke .15s; }
+.qa:hover svg { stroke: var(--spice-primary); }
 
 /* ─── Charts ─── */
 .chart-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-bottom: 20px; }
@@ -83,31 +83,31 @@
 .chart-box-title {
     font-size: 14px; font-weight: 600; color: var(--spice-text); margin-bottom: 4px;
 }
-.chart-box-sub { font-size: 12px; color: #9ca3af; margin-bottom: 16px; }
+.chart-box-sub { font-size: 12px; color: var(--spice-muted); margin-bottom: 16px; }
 
 /* ─── Table cards ─── */
 .tbl-card { background: var(--spice-surface); border: 1px solid var(--spice-border); border-radius: 12px; overflow: hidden; }
 .tbl-card-head {
     padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid var(--spice-border);
 }
 .tbl-card-head h4 { font-size: 14px; font-weight: 600; color: var(--spice-text); margin: 0; }
-.tbl-card-head a  { font-size: 12px; font-weight: 500; color: #243b22; text-decoration: none; }
+.tbl-card-head a  { font-size: 12px; font-weight: 500; color: var(--spice-primary); text-decoration: none; }
 .tbl-card-head a:hover { text-decoration: underline; }
 .tbl-card-body { padding: 0; }
 
 table.clean th {
     font-size: 11px; font-weight: 600; text-transform: uppercase;
-    letter-spacing: .5px; color: #9ca3af;
-    background: #fafafa; padding: 10px 18px;
-    border-bottom: 1px solid #f3f4f6; white-space: nowrap;
+    letter-spacing: .5px; color: var(--spice-muted);
+    background: var(--spice-section); padding: 10px 18px;
+    border-bottom: 1px solid var(--spice-border); white-space: nowrap;
 }
 table.clean td {
-    padding: 11px 18px; font-size: 13px; color: #374151;
-    border-bottom: 1px solid #f9fafb; vertical-align: middle;
+    padding: 11px 18px; font-size: 13px; color: var(--spice-text-secondary);
+    border-bottom: 1px solid var(--spice-section); vertical-align: middle;
 }
 table.clean tbody tr:last-child td { border-bottom: none; }
-table.clean tbody tr:hover td { background: #fafafa; }
+table.clean tbody tr:hover td { background: var(--spice-section); }
 
 /* Status badges */
 .sb {
@@ -125,23 +125,23 @@ table.clean tbody tr:hover td { background: #fafafa; }
 /* Product thumbnail */
 .p-thumb {
     width: 36px; height: 36px; border-radius: 8px;
-    object-fit: cover; border: 1px solid #f3f4f6; flex-shrink: 0;
+    object-fit: cover; border: 1px solid var(--spice-border); flex-shrink: 0;
 }
 .p-thumb-ph {
     width: 36px; height: 36px; border-radius: 8px;
-    background: #f3f4f6; display: inline-flex; align-items: center;
-    justify-content: center; color: #9ca3af; font-size: 15px; flex-shrink: 0;
+    background: var(--spice-border); display: inline-flex; align-items: center;
+    justify-content: center; color: var(--spice-muted); font-size: 15px; flex-shrink: 0;
 }
 
 /* ─── Category list ─── */
 .cat-item {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 11px 18px; border-bottom: 1px solid #f9fafb;
-    font-size: 13px; color: #374151;
+    padding: 11px 18px; border-bottom: 1px solid var(--spice-section);
+    font-size: 13px; color: var(--spice-text-secondary);
 }
 .cat-item:last-child { border-bottom: none; }
 .cat-item-left { display: flex; align-items: center; gap: 10px; }
-.cat-dot { width: 7px; height: 7px; border-radius: 50%; background: #243b22; }
+.cat-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--spice-primary); }
 .cat-pill {
     background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0;
     font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 20px;
@@ -156,7 +156,7 @@ table.clean tbody tr:hover td { background: #fafafa; }
     background: var(--spice-surface); border: 1px solid var(--spice-border); border-radius: 10px;
     padding: 14px 16px;
 }
-.fin-item-label { font-size: 11px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: .6px; }
+.fin-item-label { font-size: 11px; font-weight: 600; color: var(--spice-muted); text-transform: uppercase; letter-spacing: .6px; }
 .fin-item-val   { font-size: 18px; font-weight: 700; color: var(--spice-text); margin-top: 4px; letter-spacing: -.3px; }
 
 /* ─── Two col layout ─── */
@@ -177,60 +177,60 @@ table.clean tbody tr:hover td { background: #fafafa; }
     <div class="dash-top-row">
 
     {{-- ── SMS Balance Strip ── --}}
-    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+    <div style="background:var(--spice-surface);border:1px solid var(--spice-border);border-radius:12px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
             <div style="width:38px;height:38px;border-radius:9px;background:#eff6ff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.35 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 5.49 5.49l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 15.42z"/></svg>
             </div>
     <div>
-                <span style="font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#9ca3af;">BulkSMSBD Balance</span>
+                <span style="font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--spice-muted);">BulkSMSBD Balance</span>
                 <div style="display:flex;align-items:baseline;gap:8px;">
-                    <span id="sms-bal-val" style="font-size:20px;font-weight:700;color:#111827;letter-spacing:-.3px;">—</span>
-                    <span id="sms-bal-msg" style="font-size:12px;color:#9ca3af;">Click to check</span>
+                    <span id="sms-bal-val" style="font-size:20px;font-weight:700;color:var(--spice-text);letter-spacing:-.3px;">—</span>
+                    <span id="sms-bal-msg" style="font-size:12px;color:var(--spice-muted);">Click to check</span>
                 </div>
             </div>
         </div>
         <button onclick="fetchSmsBalance()" id="sms-bal-btn"
-            style="display:inline-flex;align-items:center;gap:6px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:500;color:#374151;cursor:pointer;transition:all .15s;white-space:nowrap;"
-            onmouseover="this.style.borderColor='#243b22';this.style.color='#243b22';this.style.background='#f0f7f0'"
-            onmouseout="this.style.borderColor='#e5e7eb';this.style.color='#374151';this.style.background='#f9fafb'">
+            style="display:inline-flex;align-items:center;gap:6px;background:var(--spice-section);border:1px solid var(--spice-border);border-radius:8px;padding:7px 14px;font-size:12px;font-weight:500;color:var(--spice-text-secondary);cursor:pointer;transition:all .15s;white-space:nowrap;"
+            onmouseover="this.style.borderColor='var(--spice-primary)';this.style.color='var(--spice-primary)';this.style.background='var(--spice-selected)'"
+            onmouseout="this.style.borderColor='var(--spice-border)';this.style.color='var(--spice-text-secondary)';this.style.background='var(--spice-section)'">
             <svg id="sms-bal-ico" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.48-3.44"/></svg>
             Refresh
         </button>
     </div>
 
     {{-- ── BD Courier My Plan ── --}}
-    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 20px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+    <div style="background:var(--spice-surface);border:1px solid var(--spice-border);border-radius:12px;padding:14px 20px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;">
         <div style="display:flex;align-items:flex-start;gap:12px;flex:1;min-width:0;">
-            <div style="width:38px;height:38px;border-radius:9px;background:#f0f7f0;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#243b22" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <div style="width:38px;height:38px;border-radius:9px;background:var(--spice-selected);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--spice-primary)" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
             </div>
             <div style="min-width:0;">
-                <span style="font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#9ca3af;">BD Courier · My Plan</span>
-                <div id="bd-plan-main" style="font-size:17px;font-weight:700;color:#111827;margin-top:2px;line-height:1.25;">—</div>
-                <div id="bd-plan-detail" style="font-size:12px;color:#6b7280;margin-top:6px;line-height:1.45;white-space:pre-line;"></div>
+                <span style="font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--spice-muted);">BD Courier · My Plan</span>
+                <div id="bd-plan-main" style="font-size:17px;font-weight:700;color:var(--spice-text);margin-top:2px;line-height:1.25;">—</div>
+                <div id="bd-plan-detail" style="font-size:12px;color:var(--spice-muted);margin-top:6px;line-height:1.45;white-space:pre-line;"></div>
                 <span id="bd-plan-msg" style="font-size:11px;display:block;margin-top:4px;"></span>
             </div>
         </div>
         <button type="button" onclick="fetchBdCourierPlan()" id="bd-plan-btn"
-            style="display:inline-flex;align-items:center;gap:6px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:500;color:#374151;cursor:pointer;transition:all .15s;white-space:nowrap;align-self:center;"
-            onmouseover="this.style.borderColor='#243b22';this.style.color='#243b22';this.style.background='#f0f7f0'"
-            onmouseout="this.style.borderColor='#e5e7eb';this.style.color='#374151';this.style.background='#f9fafb'">
+            style="display:inline-flex;align-items:center;gap:6px;background:var(--spice-section);border:1px solid var(--spice-border);border-radius:8px;padding:7px 14px;font-size:12px;font-weight:500;color:var(--spice-text-secondary);cursor:pointer;transition:all .15s;white-space:nowrap;align-self:center;"
+            onmouseover="this.style.borderColor='var(--spice-primary)';this.style.color='var(--spice-primary)';this.style.background='var(--spice-selected)'"
+            onmouseout="this.style.borderColor='var(--spice-border)';this.style.color='var(--spice-text-secondary)';this.style.background='var(--spice-section)'">
             <svg id="bd-plan-ico" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.48-3.44"/></svg>
             Refresh
         </button>
     </div>
 
     {{-- ── Steadfast balance + ইন রিভিউ (নিকট অর্ডার API চেক) ── --}}
-    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 20px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+    <div style="background:var(--spice-surface);border:1px solid var(--spice-border);border-radius:12px;padding:14px 20px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;">
         <div style="display:flex;align-items:flex-start;gap:12px;flex:1;min-width:0;">
             <div style="width:38px;height:38px;border-radius:9px;background:#faf5ff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             </div>
             <div style="min-width:0;">
-                <span style="font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#9ca3af;">Steadfast Courier</span>
-                <div id="sf-main" style="font-size:17px;font-weight:700;color:#111827;margin-top:2px;line-height:1.25;">—</div>
-                <div id="sf-detail" style="font-size:12px;color:#6b7280;margin-top:6px;line-height:1.45;white-space:pre-line;"></div>
+                <span style="font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--spice-muted);">Steadfast Courier</span>
+                <div id="sf-main" style="font-size:17px;font-weight:700;color:var(--spice-text);margin-top:2px;line-height:1.25;">—</div>
+                <div id="sf-detail" style="font-size:12px;color:var(--spice-muted);margin-top:6px;line-height:1.45;white-space:pre-line;"></div>
                 <span id="sf-msg" style="font-size:11px;display:block;margin-top:4px;"></span>
                 @php $sfPickup = rescue(fn () => \App\Support\SteadfastPickup::reminder(), null, false); @endphp
                 @if($sfPickup && !$sfPickup['done'])
@@ -267,9 +267,9 @@ table.clean tbody tr:hover td { background: #fafafa; }
             </div>
         </div>
         <button type="button" onclick="fetchSteadfastWidget()" id="sf-btn"
-            style="display:inline-flex;align-items:center;gap:6px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:500;color:#374151;cursor:pointer;transition:all .15s;white-space:nowrap;align-self:center;"
+            style="display:inline-flex;align-items:center;gap:6px;background:var(--spice-section);border:1px solid var(--spice-border);border-radius:8px;padding:7px 14px;font-size:12px;font-weight:500;color:var(--spice-text-secondary);cursor:pointer;transition:all .15s;white-space:nowrap;align-self:center;"
             onmouseover="this.style.borderColor='#7c3aed';this.style.color='#7c3aed';this.style.background='#faf5ff'"
-            onmouseout="this.style.borderColor='#e5e7eb';this.style.color='#374151';this.style.background='#f9fafb'">
+            onmouseout="this.style.borderColor='var(--spice-border)';this.style.color='var(--spice-text-secondary)';this.style.background='var(--spice-section)'">
             <svg id="sf-ico" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.48-3.44"/></svg>
             Refresh
         </button>
@@ -278,17 +278,17 @@ table.clean tbody tr:hover td { background: #fafafa; }
     </div>
 
     {{-- ── Traffic Source Widget ── --}}
-    <div style="background:#fff;border:1px solid #eaecf0;border-radius:12px;padding:18px 20px;margin-bottom:16px;">
+    <div style="background:var(--spice-surface);border:1px solid #eaecf0;border-radius:12px;padding:18px 20px;margin-bottom:16px;">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
             <div>
                 <h4 style="font-size:14px;font-weight:700;color:#1a1f2e;margin:0;">Traffic Source</h4>
-                <p style="font-size:11px;color:#9ca3af;margin:2px 0 0;">অর্ডার কোথা থেকে এসেছে &bull; মোট {{ $trafficTotal }} অর্ডার</p>
+                <p style="font-size:11px;color:var(--spice-muted);margin:2px 0 0;">অর্ডার কোথা থেকে এসেছে &bull; মোট {{ $trafficTotal }} অর্ডার</p>
             </div>
-            <span style="font-size:11px;color:#6b7280;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:4px 10px;">Auto-tracked</span>
+            <span style="font-size:11px;color:var(--spice-muted);background:var(--spice-section);border:1px solid var(--spice-border);border-radius:6px;padding:4px 10px;">Auto-tracked</span>
         </div>
 
         @if($trafficSources->isEmpty())
-        <div style="text-align:center;padding:24px;color:#9ca3af;font-size:13px;">
+        <div style="text-align:center;padding:24px;color:var(--spice-muted);font-size:13px;">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5" style="display:block;margin:0 auto 8px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             নতুন অর্ডার আসলে এখানে দেখা যাবে
         </div>
@@ -296,7 +296,7 @@ table.clean tbody tr:hover td { background: #fafafa; }
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;">
             @foreach($trafficSources as $src)
             @php $pct = $trafficTotal > 0 ? round(($src['count'] / $trafficTotal) * 100, 1) : 0; @endphp
-            <div style="background:#f9fafb;border:1px solid #eaecf0;border-radius:10px;padding:12px 14px;">
+            <div style="background:var(--spice-section);border:1px solid #eaecf0;border-radius:10px;padding:12px 14px;">
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
                     <div style="display:flex;align-items:center;gap:7px;">
                         @if($src['source'] === 'facebook')
@@ -318,18 +318,18 @@ table.clean tbody tr:hover td { background: #fafafa; }
                                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
                             </div>
                         @else
-                            <div style="width:18px;height:18px;border-radius:50%;background:#9ca3af;display:flex;align-items:center;justify-content:center;">
+                            <div style="width:18px;height:18px;border-radius:50%;background:var(--spice-muted);display:flex;align-items:center;justify-content:center;">
                                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
                             </div>
                         @endif
                         <span style="font-size:12px;font-weight:600;color:#1a1f2e;">{{ $src['label'] }}</span>
                     </div>
-                    <span style="font-size:13px;font-weight:700;color:#111827;">{{ number_format($src['count']) }}</span>
+                    <span style="font-size:13px;font-weight:700;color:var(--spice-text);">{{ number_format($src['count']) }}</span>
                 </div>
-                <div style="background:#e5e7eb;border-radius:4px;height:5px;overflow:hidden;">
+                <div style="background:var(--spice-border);border-radius:4px;height:5px;overflow:hidden;">
                     <div style="height:100%;width:{{ $pct }}%;background:{{ $src['color'] }};border-radius:4px;"></div>
                 </div>
-                <span style="font-size:10px;color:#9ca3af;margin-top:4px;display:block;">{{ $pct }}%</span>
+                <span style="font-size:10px;color:var(--spice-muted);margin-top:4px;display:block;">{{ $pct }}%</span>
             </div>
             @endforeach
       </div>
@@ -339,8 +339,8 @@ table.clean tbody tr:hover td { background: #fafafa; }
     {{-- ── Stat Cards ── --}}
     <div class="stat-grid">
         <div class="sc">
-            <div class="sc-ico" style="background:#eff6ff;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <div class="sc-ico" style="background:var(--spice-info-bg);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--spice-info)" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
             </div>
             <div>
                 <div class="sc-label">Total Orders</div>
@@ -350,8 +350,8 @@ table.clean tbody tr:hover td { background: #fafafa; }
         </div>
 
         <div class="sc">
-            <div class="sc-ico" style="background:#f0fdf4;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <div class="sc-ico" style="background:var(--spice-success-bg);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--spice-success)" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
             </div>
             <div>
                 <div class="sc-label">Total Revenue</div>
@@ -361,8 +361,8 @@ table.clean tbody tr:hover td { background: #fafafa; }
         </div>
 
         <div class="sc">
-            <div class="sc-ico" style="background:#eef2ff;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <div class="sc-ico" style="background:var(--spice-secondary-subtle);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--spice-secondary)" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
             </div>
             <div>
                 <div class="sc-label">Total Delivery Charge</div>
@@ -372,8 +372,8 @@ table.clean tbody tr:hover td { background: #fafafa; }
         </div>
 
         <div class="sc">
-            <div class="sc-ico" style="background:#ecfdf5;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+            <div class="sc-ico" style="background:var(--spice-selected);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--spice-primary)" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
             </div>
             <div>
                 <div class="sc-label">Net Revenue (excl. Delivery)</div>
@@ -383,8 +383,8 @@ table.clean tbody tr:hover td { background: #fafafa; }
         </div>
 
         <div class="sc">
-            <div class="sc-ico" style="background:#fffbeb;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <div class="sc-ico" style="background:var(--spice-warning-bg);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--spice-warning)" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
             </div>
             <div>
                 <div class="sc-label">Pending Orders</div>
@@ -394,8 +394,8 @@ table.clean tbody tr:hover td { background: #fafafa; }
     </div>
 
         <div class="sc">
-            <div class="sc-ico" style="background:#fff1f2;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div class="sc-ico" style="background:var(--spice-danger-bg);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--spice-danger)" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             </div>
             <div>
                 <div class="sc-label">Low Stock</div>
@@ -411,8 +411,8 @@ table.clean tbody tr:hover td { background: #fafafa; }
         <div class="sn">
             <div class="sn-top">
                 <span class="sn-name">Orders</span>
-                <span class="sn-badge" style="background:#eff6ff;">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="sn-badge" style="background:var(--spice-info-bg);">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--spice-info)" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
                 </span>
             </div>
             <div class="sn-val">{{ $today_order }}</div>
@@ -422,8 +422,8 @@ table.clean tbody tr:hover td { background: #fafafa; }
         <div class="sn">
             <div class="sn-top">
                 <span class="sn-name">Revenue</span>
-                <span class="sn-badge" style="background:#f0fdf4;">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <span class="sn-badge" style="background:var(--spice-success-bg);">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--spice-success)" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                 </span>
             </div>
             <div class="sn-val">৳{{ number_format($today_revenue) }}</div>
@@ -433,8 +433,8 @@ table.clean tbody tr:hover td { background: #fafafa; }
         <div class="sn">
             <div class="sn-top">
                 <span class="sn-name">Delivered</span>
-                <span class="sn-badge" style="background:#f0fdf4;">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="sn-badge" style="background:var(--spice-success-bg);">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--spice-success)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                 </span>
             </div>
             <div class="sn-val">৳{{ number_format($today_delivered_revenue) }}</div>
@@ -489,7 +489,7 @@ table.clean tbody tr:hover td { background: #fafafa; }
     <div class="two-col">
         <div class="tbl-card">
             <div class="tbl-card-head">
-                <h4>Products <span style="font-weight:400;color:#9ca3af;font-size:12px;">({{ $total_product }})</span></h4>
+                <h4>Products <span style="font-weight:400;color:var(--spice-muted);font-size:12px;">({{ $total_product }})</span></h4>
                 @can('product-list')
                 <a href="{{ route('inhouse.products.index') }}">View all</a>
                 @endcan
@@ -517,7 +517,7 @@ table.clean tbody tr:hover td { background: #fafafa; }
                                 <span style="font-weight:500;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;">{{ $prod->name }}</span>
                             </div>
                         </td>
-                        <td style="color:#6b7280;">{{ $prod->category->name ?? '—' }}</td>
+                        <td style="color:var(--spice-muted);">{{ $prod->category->name ?? '—' }}</td>
                         <td style="font-weight:600;">৳{{ number_format($prod->new_price ?? $prod->old_price ?? 0) }}</td>
                         <td>
                             <span class="sb {{ ($prod->stock ?? 0) < 10 ? 'sb-7' : 'sb-6' }}">
@@ -577,7 +577,7 @@ table.clean tbody tr:hover td { background: #fafafa; }
                 @forelse($latest_order as $order)
                 <tr>
                     <td style="font-weight:500;">{{ $order->customer->name ?? 'Guest' }}</td>
-                    <td style="color:#9ca3af;">#{{ $order->invoice_id ?? '—' }}</td>
+                    <td style="color:var(--spice-muted);">#{{ $order->invoice_id ?? '—' }}</td>
                     <td style="font-weight:600;">৳{{ number_format($order->amount ?? 0) }}</td>
                     <td>
                         @php $s = (int)($order->order_status ?? 0); @endphp
@@ -594,7 +594,7 @@ table.clean tbody tr:hover td { background: #fafafa; }
                             @endswitch
                         </span>
                 </td>
-                    <td style="color:#9ca3af;white-space:nowrap;">{{ optional($order->created_at)->format('d M Y') }}</td>
+                    <td style="color:var(--spice-muted);white-space:nowrap;">{{ optional($order->created_at)->format('d M Y') }}</td>
               </tr>
             @empty
                 <tr><td colspan="5" class="text-center text-muted py-3">No orders yet</td></tr>
@@ -639,8 +639,9 @@ table.clean tbody tr:hover td { background: #fafafa; }
 <script>
 const dashboardStyles = getComputedStyle(document.documentElement);
 const dashboardColor = token => dashboardStyles.getPropertyValue('--spice-' + token).trim();
+const statusPalette = () => ['chart-gold', 'info', 'chart-neutral', 'cinnamon', 'olive', 'success', 'danger'].map(dashboardColor);
 // ── 7-Day Trend ──
-new ApexCharts(document.querySelector("#trendChart"), {
+const trendChart = new ApexCharts(document.querySelector("#trendChart"), {
     chart: {
         type: 'area', height: 200,
         toolbar: { show: false },
@@ -670,17 +671,18 @@ new ApexCharts(document.querySelector("#trendChart"), {
         style: { fontSize: '12px' },
         y: { formatter: v => v + ' orders' }
     },
-}).render();
+});
+trendChart.render();
 
 // ── Status Donut ──
-new ApexCharts(document.querySelector("#statusChart"), {
+const statusChart = new ApexCharts(document.querySelector("#statusChart"), {
     chart: {
         type: 'donut', height: 220,
         fontFamily: 'Inter, sans-serif'
     },
     labels: @json($statusLabels),
     series: @json($statusData),
-    colors: ['gold', 'info', 'chart-neutral', 'cinnamon', 'olive', 'success', 'danger'].map(dashboardColor),
+    colors: statusPalette(),
     legend: {
         position: 'bottom', fontSize: '12px',
         markers: { width: 8, height: 8, radius: 8 },
@@ -706,7 +708,13 @@ new ApexCharts(document.querySelector("#statusChart"), {
     },
     stroke: { width: 2, colors: [dashboardColor('surface')] },
     tooltip: { style: { fontSize: '12px' }, y: { formatter: v => v + ' orders' } },
-}).render();
+});
+statusChart.render();
+
+new MutationObserver(() => {
+    trendChart.updateOptions({ colors: [dashboardColor('primary')] });
+    statusChart.updateOptions({ colors: statusPalette(), stroke: { colors: [dashboardColor('surface')] } });
+}).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
 
 // ── SMS Balance ──
 const SMS_BAL_URL = "{{ route('smsgeteway.balance') }}";
@@ -733,7 +741,7 @@ function fetchSmsBalance() {
 
     if (btn) btn.disabled = true;
     if (ico) ico.style.animation = 'spin .7s linear infinite';
-    val.innerHTML = '<span style="font-size:13px;color:#9ca3af;font-weight:500;">Loading...</span>';
+    val.innerHTML = '<span style="font-size:13px;color:var(--spice-muted);font-weight:500;">Loading...</span>';
     msg.textContent = '';
 
     fetchJsonWithTimeout(SMS_BAL_URL, {
@@ -762,12 +770,12 @@ function fetchSmsBalance() {
             val.textContent = num
                 ? parseFloat(num[0]).toLocaleString('en-BD', { minimumFractionDigits: 2 }) + ' tk'
                 : raw;
-            val.style.color = '#111827';
+            val.style.color = 'var(--spice-text)';
             msg.textContent = 'Updated ' + new Date().toLocaleTimeString('en-BD');
             msg.style.color = '#22c55e';
         } else {
             val.textContent = '—';
-            val.style.color = '#9ca3af';
+            val.style.color = 'var(--spice-muted)';
             msg.textContent = d.message || 'SMS balance unavailable';
             msg.style.color = '#ef4444';
         }
@@ -775,7 +783,7 @@ function fetchSmsBalance() {
     .catch(function(err) {
         if (btn) { btn.disabled = false; btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.48-3.44"/></svg> Retry'; }
         val.textContent = '—';
-        val.style.color = '#9ca3af';
+        val.style.color = 'var(--spice-muted)';
         const errTxt = err && err.message ? err.message : 'Request failed';
         if (errTxt === 'The user aborted a request.') {
             msg.textContent = 'SMS balance unavailable';
@@ -831,12 +839,12 @@ function fetchSteadfastWidget() {
         if (ico) ico.style.animation = '';
 
         if (!d.success) {
-            if (main) { main.textContent = '—'; main.style.color = '#9ca3af'; }
+            if (main) { main.textContent = '—'; main.style.color = 'var(--spice-muted)'; }
             if (msgEl){ msgEl.textContent = d.message || 'Courier dashboard unavailable'; msgEl.style.color = '#ef4444'; }
             return;
         }
 
-        if (main) main.style.color = '#111827';
+        if (main) main.style.color = 'var(--spice-text)';
         if (main) main.textContent = d.balance_display != null && d.balance_display !== '' ? d.balance_display : '৳—';
 
         var invLine = 'ইন রিভিউতে: ' + (d.in_review_count != null ? d.in_review_count : '—') + ' টি পার্সেল';
@@ -897,13 +905,13 @@ function fetchBdCourierPlan() {
         if (ico) ico.style.animation = '';
 
         if (!d.success) {
-            if (main) { main.textContent = '—'; main.style.color = '#9ca3af'; }
+            if (main) { main.textContent = '—'; main.style.color = 'var(--spice-muted)'; }
             if (msg) { msg.textContent = d.message || 'Plan info unavailable'; msg.style.color = '#ef4444'; }
             return;
         }
 
         var p = d.data || {};
-        if (main) main.style.color = '#111827';
+        if (main) main.style.color = 'var(--spice-text)';
 
         var apiLine = 'API কল (ব্যবহার): ' + (p.api_calls != null && p.api_calls !== '' ? p.api_calls : '—');
         // API: data.next_due_date / expires_at — সার্ভার next_due_display আগে

@@ -4767,7 +4767,7 @@ td.tfoot_bg {
 
 li.all__category__list {
     padding: 1px 0px 0px 9px;
-    background: var(--spice-custom-secondary, var(--spice-olive));
+    background: var(--spice-custom-secondary, var(--spice-secondary));
     width: 289px;
     font-size: 19px;
     font-weight: 400;

@@ -47,7 +47,7 @@
 .bilai-auth-field input::placeholder { color: #b6ab9c; }
 .bilai-auth-field input:focus {
     outline: none; border-color: var(--bilai-auth-primary);
-    box-shadow: 0 0 0 3px rgba(242,140,0,0.10);
+    box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), 0.10);
 }
 .bilai-auth-err { font-size: 12px; color: #e04b4b; margin: 6px 0 0; }
 .bilai-auth-btn {

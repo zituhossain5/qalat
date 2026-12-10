@@ -152,23 +152,18 @@
                     </div>
                     <div class="p-4">
                         <div class="row g-3">
+                            @foreach(\App\Support\StorefrontColors::SETTINGS as $key => [, $label, $default, $previousColors])
                             @php
-                                $colors = [
-                                    'primary_color' => ['label' => 'Primary Color', 'default' => '#8f3023'],
-                                    'secodery_color' => ['label' => 'Secondary Color', 'default' => '#56643b'],
-                                    'footer_color' => ['label' => 'Footer Color', 'default' => '#32221e'],
-                                    'copyright_color' => ['label' => 'Copyright Color', 'default' => '#281a17']
-                                ];
+                                $color = old($key, \App\Support\StorefrontColors::custom($edit_data->$key, $previousColors) ?? $default);
                             @endphp
-                            @foreach($colors as $key => $color)
                             <div class="col-md-6 col-xl-3">
-                                <label class="form-label-pro">{{ $color['label'] }}</label>
+                                <label class="form-label-pro" for="{{ $key }}_cp">{{ $label }}</label>
                                 <div class="color-box-pro">
                                     <input type="color" name="{{ $key }}" id="{{ $key }}_cp" 
-                                           value="{{ old($key, $edit_data->$key ?? $color['default']) }}"
+                                           value="{{ $color }}"
                                            class="form-control-color border-0 bg-transparent" 
                                            oninput="document.getElementById('{{ $key }}_txt').value=this.value;">
-                                    <input type="text" id="{{ $key }}_txt" value="{{ old($key, $edit_data->$key ?? $color['default']) }}" 
+                                    <input type="text" id="{{ $key }}_txt" value="{{ $color }}" aria-label="{{ $label }} hex value"
                                            class="form-control border-0 p-0 small text-uppercase fw-bold" 
                                            style="font-size: 11px;"
                                            oninput="document.getElementById('{{ $key }}_cp').value=this.value;">

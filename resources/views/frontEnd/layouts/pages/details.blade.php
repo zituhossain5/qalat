@@ -323,7 +323,7 @@ input.bpd-btn { cursor: pointer; }
     padding: 14px 18px; background: transparent; border: none; cursor: pointer;
     font-size: 14px; font-weight: 600; color: var(--bilai-text); font-family: inherit;
 }
-.bpd-accordion-btn:hover { background: rgba(242,140,0,0.06); }
+.bpd-accordion-btn:hover { background: rgba(var(--spice-primary-rgb), 0.06); }
 .bpd-accordion-ico { display: flex; align-items: center; gap: 10px; }
 .bpd-accordion-ico i.bpd-acc-icon { color: var(--bilai-primary); font-size: 15px; }
 .bpd-accordion-ico svg.bpd-acc-icon { color: var(--bilai-primary); flex-shrink: 0; }

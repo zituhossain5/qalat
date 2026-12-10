@@ -6,7 +6,7 @@
     .pi-tips li { margin-bottom: 4px; }
     .pi-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
     .pi-mode { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid #e8dccb; border-radius: 10px; cursor: pointer; background: #fffaf3; }
-    .pi-mode:has(input:checked) { border-color: var(--spice-primary); box-shadow: 0 0 0 3px rgba(232, 134, 26, 0.15); background: var(--spice-surface); }
+    .pi-mode:has(input:checked) { border-color: var(--spice-primary); box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), 0.15); background: var(--spice-surface); }
     .pi-mode.is-disabled { opacity: .55; cursor: not-allowed; }
     .pi-mode input { margin-top: 4px; }
     .pi-mode small { display: block; color: var(--spice-muted); margin-top: 2px; }

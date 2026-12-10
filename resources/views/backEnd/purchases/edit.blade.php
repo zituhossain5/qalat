@@ -30,7 +30,7 @@
     }
     .form-control:focus {
         border-color: var(--bilai-admin-orange, var(--spice-primary));
-        box-shadow: 0 0 0 3px rgba(232, 134, 26, 0.14);
+        box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), 0.14);
     }
     .form-control[readonly] {
         background-color: var(--spice-page);

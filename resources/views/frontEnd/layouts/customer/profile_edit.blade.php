@@ -119,7 +119,7 @@ $selectedThana    = old('thana_id', $profile_edit->thana_id);
 .bilai-prof-field input::placeholder { color: #b6ab9c; }
 .bilai-prof-field input:focus,
 .bilai-prof-field select:focus,
-.bilai-prof-field textarea:focus { outline: none; border-color: var(--bilai-prof-primary); box-shadow: 0 0 0 3px rgba(242,140,0,0.10); }
+.bilai-prof-field textarea:focus { outline: none; border-color: var(--bilai-prof-primary); box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), 0.10); }
 .bilai-prof-field input.is-invalid, .bilai-prof-field select.is-invalid { border-color: #e04b4b; }
 .bilai-prof-err { font-size: 11.5px; color: #e04b4b; margin: 5px 0 0; }
 

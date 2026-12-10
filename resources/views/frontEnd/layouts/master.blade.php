@@ -1161,7 +1161,7 @@ button.nav_item {
     align-items: center;
     color: #fff;
     font-size: 21px;
-    box-shadow: 0 8px 15px rgba(255, 102, 0, 0.4);
+    box-shadow: 0 8px 15px rgba(var(--spice-primary-rgb), 0.4);
     border: 4px solid #fff; /* সাদা বর্ডার */
     transition: transform 0.3s ease;
 }

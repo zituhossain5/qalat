@@ -42,7 +42,7 @@
 .bilai-otp-box::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .bilai-otp-box:focus {
     outline: none; border-color: var(--bilai-otp-primary);
-    box-shadow: 0 0 0 3px rgba(242,140,0,0.10);
+    box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), 0.10);
 }
 .bilai-otp-err { font-size: 12px; color: #e04b4b; margin: 8px 0 0; }
 

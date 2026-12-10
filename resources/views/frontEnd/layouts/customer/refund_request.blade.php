@@ -58,7 +58,7 @@
             border-radius: 12px; font: inherit; font-size: 16px; line-height: 24px; outline: none;
         }
         textarea.bilai-refund-control { min-height: 128px; resize: vertical; }
-        .bilai-refund-control:focus { border-color: var(--account-primary); box-shadow: 0 0 0 3px rgba(232, 134, 26, .12); }
+        .bilai-refund-control:focus { border-color: var(--account-primary); box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), .12); }
         .bilai-refund-control.is-invalid { border-color: #c4552a; }
         .bilai-refund-help { display: block; margin-top: 6px; color: var(--account-muted); font-size: 13px; line-height: 20px; }
         .bilai-refund-error { margin-top: 6px; color: #c4552a; font-size: 13px; line-height: 20px; }

@@ -116,7 +116,7 @@ $filter       = $filter ?? 'all';
     display: flex; align-items: center; justify-content: center;
     background: var(--spice-surface); border: 2px solid #ddd2c2; color: #b9ac99; font-size: 14px;
 }
-.bilai-rw-stage.active .bilai-rw-stage-ic { border-color: var(--bilai-rw-primary); color: var(--bilai-rw-primary); box-shadow: 0 0 0 3px rgba(242,140,0,0.15); }
+.bilai-rw-stage.active .bilai-rw-stage-ic { border-color: var(--bilai-rw-primary); color: var(--bilai-rw-primary); box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), 0.15); }
 .bilai-rw-stage-name { font-size: 12.5px; font-weight: 600; color: var(--bilai-rw-muted); margin: 0 0 2px; }
 .bilai-rw-stage.active .bilai-rw-stage-name { color: var(--bilai-rw-primary); }
 .bilai-rw-stage-here { font-size: 10.5px; color: #c4b8a6; margin: 0; }

@@ -48,7 +48,7 @@
 .bilai-rst-field input::placeholder { color: #b6ab9c; }
 .bilai-rst-field input:focus {
     outline: none; border-color: var(--bilai-rst-primary);
-    box-shadow: 0 0 0 3px rgba(242,140,0,0.10);
+    box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), 0.10);
 }
 .bilai-rst-eye {
     position: absolute; top: 50%; right: 12px; transform: translateY(-50%);

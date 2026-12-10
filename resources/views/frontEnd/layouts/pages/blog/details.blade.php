@@ -291,7 +291,7 @@
 .blog-comment-form .form-control:focus {
     border-color: var(--bilai-primary-dark, var(--spice-hover));
     outline: 0;
-    box-shadow: 0 0 0 3px rgba(232, 134, 26, .35) !important;
+    box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), .35) !important;
 }
 .blog-comment-form .form-control.is-invalid {
     border-color: #b42318;

@@ -84,7 +84,7 @@
 .form-control-custom::placeholder { color: #b6ab9c; }
 .form-control-custom:focus {
     border-color: var(--co-primary);
-    box-shadow: 0 0 0 3px rgba(242,140,0,0.10);
+    box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), 0.10);
     outline: none;
 }
 select.form-control-custom { cursor: pointer; appearance: none; -webkit-appearance: none;
@@ -172,7 +172,7 @@ textarea.form-control-custom { height: auto; padding: 12px 14px; line-height: 1.
     border: 1px solid var(--co-border); border-radius: var(--co-radius-sm);
     overflow: hidden; background: var(--spice-surface);
 }
-.coupon-group-modern:focus-within { border-color: var(--co-primary); box-shadow: 0 0 0 3px rgba(242,140,0,0.08); }
+.coupon-group-modern:focus-within { border-color: var(--co-primary); box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), 0.08); }
 .coupon-input-modern { flex-grow: 1; border: none; padding: 0 14px; font-size: 14px; color: var(--co-text); outline: none; background: transparent; }
 .coupon-input-modern::placeholder { color: #b6ab9c; }
 .coupon-btn-modern {
@@ -454,7 +454,7 @@ textarea.form-control-custom { height: auto; padding: 12px 14px; line-height: 1.
 .checkout-location-fields .select2-container--default.select2-container--focus .select2-selection--single,
 .checkout-location-fields .select2-container--default.select2-container--open .select2-selection--single {
     border-color: var(--co-primary) !important;
-    box-shadow: 0 0 0 3px rgba(242, 140, 0, 0.10);
+    box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), 0.10);
 }
 .checkout-location-fields .select2-container--default.select2-container--disabled .select2-selection--single {
     background-color: #f7f2ea;

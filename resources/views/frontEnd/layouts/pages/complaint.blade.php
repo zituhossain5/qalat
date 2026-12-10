@@ -286,7 +286,7 @@
 
     .support-ticket-control:focus {
         border-color: var(--st-orange);
-        box-shadow: 0 0 0 3px rgba(232, 134, 26, .14);
+        box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), .14);
     }
 
     textarea.support-ticket-control {

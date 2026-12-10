@@ -21,7 +21,7 @@
     .fc-search h5 { color: #fff; font-weight: 700; margin: 0 0 12px; font-size: 17px; }
     .fc-search-form { display: flex; gap: 8px; max-width: 520px; }
     .fc-search-form input { flex: 1; min-width: 0; font-size: 17px; letter-spacing: .5px; padding: 10px 14px; border-radius: 10px; border: 2px solid transparent; background: var(--spice-surface); }
-    .fc-search-form input:focus { border-color: var(--fc-orange); outline: 0; box-shadow: 0 0 0 3px rgba(232, 134, 26, .3); }
+    .fc-search-form input:focus { border-color: var(--fc-orange); outline: 0; box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), .3); }
     .fc-btn { background: var(--fc-orange); border: 0; color: #fff; font-weight: 700; border-radius: 10px; padding: 10px 18px; white-space: nowrap; }
     .fc-btn:hover, .fc-btn:focus { background: var(--bilai-admin-orange-dark, var(--spice-hover)); color: #fff; }
     .fc-btn:disabled { opacity: .7; }
@@ -29,7 +29,7 @@
     .fc-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; font-size: 12.5px; }
     .fc-chips form { margin: 0; }
     .fc-chip { border: 1px solid rgba(240, 230, 216, .35); background: rgba(255, 255, 255, .08); color: #fff; border-radius: 999px; padding: 3px 12px; font-size: 13px; letter-spacing: .3px; }
-    .fc-chip:hover { background: rgba(232, 134, 26, .35); border-color: var(--fc-orange); }
+    .fc-chip:hover { background: rgba(var(--spice-primary-rgb), .35); border-color: var(--fc-orange); }
 
     .fc-alert { border-radius: 10px; padding: 10px 14px; font-size: 13.5px; margin-bottom: 14px; display: flex; gap: 10px; align-items: flex-start; }
     .fc-search .fc-alert { margin: 12px 0 0; }

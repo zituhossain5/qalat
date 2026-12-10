@@ -1,28 +1,35 @@
-/* Shared palette for the first-party storefront, back office and sign-in. */
+/* Eco Earth BD palette, derived from the storefront hero. */
 .spice-theme {
-    --spice-primary: #8f3023;
-    --spice-hover: #713022;
-    --spice-pressed: #5a251b;
-    --spice-primary-rgb: 143, 48, 35;
+    --spice-primary: #0b661c;
+    --spice-hover: #084b15;
+    --spice-pressed: #053510;
+    --spice-primary-rgb: 11, 102, 28;
     --spice-on-primary: #fff;
-    --spice-olive: #56643b;
-    --spice-gold: #d69c2d;
-    --spice-cinnamon: #b75b35;
-    --spice-page: #fff9f0;
-    --spice-section: #f6ebdd;
+    --spice-secondary: #8b4513;
+    --spice-secondary-hover: #63320f;
+    --spice-secondary-subtle: #f7eee3;
+    --spice-olive: #446a24;
+    --spice-leaf: #65a30d;
+    --spice-gold: #e8a317;
+    --spice-sale: #b83227;
+    --spice-cinnamon: var(--spice-secondary);
+    --spice-page: #fffdf4;
+    --spice-section: #f1f6e9;
     --spice-surface: #fff;
-    --spice-text: #29241e;
-    --spice-muted: #665d50;
-    --spice-border: #e4d5c1;
-    --spice-control-border: #93836e;
-    --spice-selected: #f8e8e2;
-    --spice-olive-subtle: #edf0e5;
-    --spice-disabled: #eee7dd;
-    --spice-focus: #8f3023;
+    --spice-text: #243024;
+    --spice-text-secondary: #5c6657;
+    --spice-muted: #667060;
+    --spice-border: #dce6d5;
+    --spice-control-border: #74816d;
+    --spice-selected: #e8f3e5;
+    --spice-olive-subtle: var(--spice-section);
+    --spice-disabled: #e8ece4;
+    --spice-loading: #e0e9da;
+    --spice-focus: var(--spice-primary);
     --spice-checked: var(--spice-primary);
-    --spice-footer: #32221e;
-    --spice-footer-deep: #281a17;
-    --spice-on-footer: #fff4e8;
+    --spice-footer: #084b15;
+    --spice-footer-deep: #053510;
+    --spice-on-footer: #f1f6e9;
     --spice-success: #236548;
     --spice-success-bg: #e7f3eb;
     --spice-warning: #76500d;
@@ -31,6 +38,7 @@
     --spice-danger-bg: #fbe9e9;
     --spice-info: #295c73;
     --spice-info-bg: #e6f1f5;
+    --spice-chart-gold: #91620b;
     --spice-chart-neutral: #726579;
     --spice-radius: .5rem;
 }
@@ -39,26 +47,32 @@
 .spice-admin[data-theme="dark"],
 .spice-auth-dark {
     color-scheme: dark;
-    --spice-primary: #ffae98;
-    --spice-hover: #ffd1c3;
-    --spice-pressed: #ff9e83;
-    --spice-primary-rgb: 255, 174, 152;
-    --spice-on-primary: #302018;
-    --spice-olive: #c6d3a3;
-    --spice-gold: #eabb61;
-    --spice-cinnamon: #e8956f;
-    --spice-page: #211c18;
-    --spice-section: #332923;
-    --spice-surface: #2b231e;
-    --spice-text: #fff3e6;
-    --spice-muted: #cfc0af;
-    --spice-border: #56483c;
-    --spice-control-border: #a38f7e;
-    --spice-selected: #4b2c25;
-    --spice-olive-subtle: #333b28;
-    --spice-disabled: #40352d;
-    --spice-focus: #ffae98;
-    --spice-checked: #a44634;
+    --spice-primary: #a3d99e;
+    --spice-hover: #c0e8b8;
+    --spice-pressed: #8bc586;
+    --spice-primary-rgb: 163, 217, 158;
+    --spice-on-primary: #112016;
+    --spice-secondary: #e4b58c;
+    --spice-secondary-hover: #f3cea9;
+    --spice-secondary-subtle: #342a20;
+    --spice-olive: #bdcd9c;
+    --spice-leaf: #a3c765;
+    --spice-gold: #f0be5b;
+    --spice-sale: #ff9b90;
+    --spice-page: #152019;
+    --spice-section: #202f24;
+    --spice-surface: #1c291f;
+    --spice-text: #eff5ec;
+    --spice-text-secondary: #c7d4c4;
+    --spice-muted: #abbba7;
+    --spice-border: #3d5140;
+    --spice-control-border: #819680;
+    --spice-selected: #293f2c;
+    --spice-olive-subtle: #2d3928;
+    --spice-disabled: #303d32;
+    --spice-loading: #354a38;
+    --spice-focus: var(--spice-primary);
+    --spice-checked: #49794a;
     --spice-success: #a2dec0;
     --spice-success-bg: #23392e;
     --spice-warning: #f4cf82;
@@ -67,6 +81,7 @@
     --spice-danger-bg: #482a2c;
     --spice-info: #a6d8e9;
     --spice-info-bg: #253a44;
+    --spice-chart-gold: var(--spice-gold);
     --spice-chart-neutral: #c9b1cc;
 }
 
@@ -127,7 +142,7 @@
     --bilai-admin-muted: var(--spice-muted);
     --bilai-admin-heading: var(--spice-text);
     --bilai-admin-stat-primary: var(--spice-primary);
-    --bilai-admin-stat-secondary: var(--spice-olive);
+    --bilai-admin-stat-secondary: var(--spice-secondary);
     --bilai-admin-stat-success: var(--spice-success);
     --bilai-admin-stat-info: var(--spice-info);
     --bilai-admin-stat-warning: var(--spice-warning);
@@ -215,7 +230,32 @@
 .spice-theme :is(.alert-danger, .badge.bg-danger, .badge-soft-danger) { color: var(--spice-danger) !important; background: var(--spice-danger-bg) !important; }
 .spice-theme :is(.alert-info, .badge.bg-info, .badge-soft-info) { color: var(--spice-info) !important; background: var(--spice-info-bg) !important; }
 
-.spice-storefront :is(.bilai-nav, .bilai-main-header, .bilai-mobile-header, .bilai-mobile-search, .bilai-mobile-bottom-nav) {
+.spice-theme .btn-secondary {
+    background-color: var(--spice-secondary-subtle);
+    border-color: var(--spice-secondary);
+    color: var(--spice-secondary);
+}
+.spice-theme .btn-secondary:is(:hover, :active) { color: var(--spice-on-primary); background-color: var(--spice-secondary-hover); border-color: var(--spice-secondary-hover); }
+.spice-theme .nav-tabs .nav-link.active { color: var(--spice-primary); border-bottom-color: var(--spice-primary); }
+.spice-theme .tooltip { --bs-tooltip-bg: var(--spice-footer); --bs-tooltip-color: var(--spice-on-footer); }
+.spice-theme .swal2-popup { background: var(--spice-surface); color: var(--spice-text); }
+.spice-theme .swal2-confirm { background-color: var(--spice-primary) !important; color: var(--spice-on-primary) !important; }
+.spice-theme .placeholder { background-color: var(--spice-loading); }
+.spice-theme .spinner-border:not([class*="text-"]) { color: var(--spice-primary); }
+.spice-theme .btn-primary .spinner-border:not([class*="text-"]) { color: inherit; }
+.spice-theme #toast-container .toast-success { background-color: var(--spice-success); }
+.spice-theme #toast-container .toast-warning { background-color: var(--spice-warning); }
+.spice-theme #toast-container .toast-error { background-color: var(--spice-danger); }
+.spice-theme #toast-container .toast-info { background-color: var(--spice-info); }
+.spice-auth-dark #toast-container .toast,
+.spice-admin:has(body[data-theme="dark"]) #toast-container .toast { color: var(--spice-on-primary); }
+
+.spice-storefront .bilai-topbar { background-color: var(--spice-footer); color: var(--spice-on-footer); }
+.spice-storefront .bilai-topbar a { color: var(--spice-on-footer); }
+.spice-storefront .bilai-topbar a:hover { color: var(--spice-gold); }
+.spice-storefront .bilai-topbar a:focus-visible { outline-color: var(--spice-gold) !important; }
+
+.spice-storefront :is(.bilai-nav, .bilai-main-header, .bilai-mobile-header, .bilai-mobile-search, .mobile_bottom_nav) {
     background: var(--spice-page);
     border-color: var(--spice-border);
 }
@@ -223,6 +263,13 @@
 .spice-storefront :is(.bilai-nav__links, .bilai-nav__right-links) > li > a { color: var(--spice-text); border-radius: var(--spice-radius); }
 .spice-storefront :is(.bilai-nav__links, .bilai-nav__right-links) > li > a:is(:hover, :focus-visible, .active),
 .spice-storefront .bilai-mega-active > a { background: var(--spice-selected); color: var(--spice-primary); opacity: 1; }
+.spice-storefront :is(.bilai-h-btn--user i, .bilai-mobile-header__icon-btn, .mobile_bottom_nav .nav_item.active) { color: var(--spice-primary) !important; }
+.spice-storefront .bilai-nav__cart-pill { background: var(--spice-primary); color: var(--spice-on-primary); }
+.spice-storefront .bilai-nav__cart-pill:hover { background: var(--spice-hover); }
+.spice-storefront .bilai-nav__cart-count { color: var(--spice-primary); }
+.spice-storefront :is(.bilai-main-header__search, .bilai-mobile-search) input::placeholder { color: var(--spice-muted); }
+.spice-storefront :is(.bilai-nav__subnav a, .bilai-mega-link):is(:hover, :focus-visible) { background: var(--spice-selected); color: var(--spice-primary); }
+.spice-storefront :is(.bilai-hero-section, .bilai-hero-slide, .bilai-hero-image) { background-color: var(--spice-page); }
 .spice-storefront :is(.bilai-product-card, .bilai-cat-img, .product_item, .sidebar-cart, .checkout-shipping-card) { background-color: var(--spice-surface); border-color: var(--spice-border); }
 .spice-storefront .bilai-price-new { color: var(--spice-primary); }
 .spice-storefront .bilai-price-old { color: var(--spice-muted); }
@@ -230,17 +277,32 @@
     background: var(--spice-gold);
     color: var(--spice-text);
 }
-.spice-storefront .bilai-cart-btn { background: var(--spice-olive-subtle); border-color: var(--spice-olive); color: var(--spice-olive); }
-.spice-storefront .bilai-cart-btn:hover { background: var(--spice-olive); color: var(--spice-surface); }
-.spice-storefront :is(.bilai-buy-btn, .btn-place-order) { background: var(--spice-primary); border-color: var(--spice-primary); color: var(--spice-on-primary); }
-.spice-storefront :is(.bilai-buy-btn, .btn-place-order):hover { background: var(--spice-hover); }
-.spice-storefront .btn-place-order:disabled { background: var(--spice-disabled); color: var(--spice-muted); }
+.spice-storefront .bpd-main-discount-badge { background: var(--spice-sale); color: var(--spice-on-primary); }
+.spice-storefront :is(.bilai-product-rating, .bpd-stars-sm) .fa-star { color: var(--spice-secondary); }
+.spice-storefront :is(.bilai-wishlist-btn, .bilai-na-wishlist, .bpd-wishlist)[aria-pressed="true"] { background: var(--spice-selected); color: var(--spice-primary); }
+.spice-storefront :is(.bilai-cart-btn, .bpd-btn-cart) {
+    background: var(--spice-selected);
+    border-color: var(--spice-primary) !important;
+    color: var(--spice-primary);
+}
+.spice-storefront :is(.bilai-cart-btn, .bpd-btn-cart):hover { background: var(--spice-primary); color: var(--spice-on-primary); }
+.spice-storefront :is(.bilai-buy-btn, .bpd-btn-buy, .btn-place-order, .sidebar-cart-checkout-btn) { background: var(--spice-primary); border-color: var(--spice-primary); color: var(--spice-on-primary); }
+.spice-storefront :is(.bilai-buy-btn, .bpd-btn-buy, .btn-place-order, .sidebar-cart-checkout-btn):hover { background: var(--spice-hover); }
+.spice-storefront :is(.bpd-btn-buy, .bpd-btn-cart, .btn-place-order):disabled { background: var(--spice-disabled); color: var(--spice-muted); }
+.spice-storefront .bpd-btn-wa { background: var(--spice-olive); color: var(--spice-on-primary) !important; }
+.spice-storefront :is(.sidebar-cart-body, .bpd-info-card, .bpd-tabs-section) { background-color: var(--spice-section); }
+.spice-storefront .sidebar-cart-header { background: var(--spice-primary); color: var(--spice-on-primary); }
+.spice-storefront :is(.sidebar-cart-empty, .sidebar-cart-total-label) { color: var(--spice-muted); }
+.spice-storefront .sidebar-cart-total-amount { color: var(--spice-text); }
 .spice-storefront :is(.checkout-card, .form-control-custom) { background-color: var(--spice-surface); }
 .spice-storefront .form-control-custom { border-color: var(--spice-control-border); }
 .spice-storefront .form-control-custom:focus { border-color: var(--spice-focus); }
 .spice-storefront :is(.form-control-custom, .coupon-input-modern)::placeholder { color: var(--spice-muted); opacity: 1; }
+.spice-storefront :is(.bilai-addr-btn, .coupon-btn-modern) { background: var(--spice-secondary); color: var(--spice-on-primary); }
+.spice-storefront :is(.bilai-addr-btn, .coupon-btn-modern):hover { background: var(--spice-secondary-hover); }
 .spice-storefront :is(.bilai-promo-strip, .bilai-weekly-deals) { background-color: var(--spice-section); }
 .spice-storefront :is(.bilai-promo-icon, .bilai-promo-text) { color: var(--spice-olive); }
+.spice-storefront .bilai-promo-icon { border-color: var(--spice-leaf); }
 .spice-storefront :is(.floating-cart-widget, .home_fab) {
     background: var(--spice-primary) !important;
     color: var(--spice-on-primary) !important;
@@ -280,6 +342,7 @@
 .spice-admin #sidebar-menu :is(a:hover, a:focus-visible, a.active, a.mm-active, .menuitem-active > a) :is(svg, i) { color: inherit !important; }
 .spice-admin .left-side-menu :is(input, .user-box h5, .user-box p) { color: var(--spice-text) !important; }
 .spice-admin .left-side-menu input { background: var(--spice-surface) !important; border-color: var(--spice-control-border) !important; }
+.spice-admin #sidebar-menu .bg-menu-search input:focus { background: var(--spice-surface) !important; }
 .spice-admin #sidebar-menu .bg-menu-search input::placeholder,
 .spice-admin #sidebar-menu .bg-menu-search kbd,
 .spice-admin #sidebar-menu .bg-menu-empty,
@@ -308,7 +371,19 @@
 .spice-admin :is(.form-control, .admin-date-input)::placeholder { color: var(--spice-muted) !important; }
 .spice-admin :is(.form-control, .form-select):disabled { background-color: var(--spice-disabled) !important; }
 .spice-admin :is(.badge.bg-primary, .badge-soft-primary) { background: var(--spice-selected) !important; color: var(--spice-primary) !important; }
+.spice-admin .qa { background: var(--spice-surface) !important; color: var(--spice-text) !important; }
+.spice-admin .qa:is(:hover, :focus-visible) { background: var(--spice-selected) !important; color: var(--spice-primary) !important; }
+.spice-admin .qa svg { stroke: currentColor; }
 .spice-admin .apexcharts-gridline { stroke: var(--spice-border); }
+.spice-admin :is(.apexcharts-xaxis-label, .apexcharts-yaxis-label, .apexcharts-datalabel-label) { fill: var(--spice-muted); }
+.spice-admin .apexcharts-datalabel-value { fill: var(--spice-text); }
+.spice-admin .apexcharts-legend-text { color: var(--spice-text) !important; }
+.spice-admin :is(.apexcharts-tooltip, .apexcharts-tooltip-title) { background: var(--spice-surface); color: var(--spice-text); border-color: var(--spice-border); }
+.spice-admin :is(.flatpickr-calendar, .select2-dropdown) { background: var(--spice-surface); color: var(--spice-text); border-color: var(--spice-border); }
+.spice-admin .flatpickr-day { color: var(--spice-text); }
+.spice-admin .flatpickr-day:is(.flatpickr-disabled, .prevMonthDay, .nextMonthDay) { color: var(--spice-muted); }
+.spice-admin .flatpickr-day:is(:hover, :focus, .inRange) { background: var(--spice-selected); border-color: var(--spice-selected); color: var(--spice-primary); }
+.spice-admin .flatpickr-day:is(.selected, .startRange, .endRange) { background: var(--spice-primary) !important; border-color: var(--spice-primary) !important; color: var(--spice-on-primary); }
 
 .spice-auth :is(.navbar, .card, .card-header) { background: var(--spice-surface); border-color: var(--spice-border); }
 .spice-auth :is(.card-header, .navbar-brand) { color: var(--spice-text); }

@@ -140,7 +140,7 @@ $defaultAddressId    = optional($addresses->firstWhere('is_default', true))->id;
     width: 100%; border: 1px solid var(--bilai-adr-border); border-radius: 8px;
     padding: 10px 13px; font-size: 13.5px; color: var(--bilai-adr-text); background: var(--spice-surface);
 }
-.bilai-adr-field input:focus, .bilai-adr-field select:focus, .bilai-adr-field textarea:focus { outline: none; border-color: var(--bilai-adr-primary); box-shadow: 0 0 0 3px rgba(242,140,0,0.10); }
+.bilai-adr-field input:focus, .bilai-adr-field select:focus, .bilai-adr-field textarea:focus { outline: none; border-color: var(--bilai-adr-primary); box-shadow: 0 0 0 3px rgba(var(--spice-primary-rgb), 0.10); }
 .bilai-adr-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .bilai-adr-dialog-foot { display: flex; justify-content: flex-end; gap: 10px; padding-top: 6px; }
 
