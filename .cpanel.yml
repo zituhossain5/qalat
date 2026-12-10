@@ -14,4 +14,5 @@ deployment:
       ':(exclude)bootstrap/cache' ':(exclude)node_modules' ':(exclude,glob)**/error_log'
       | tar -xm --no-overwrite-dir -f - -C "$live" &&
       cd "$live" &&
+      php artisan route:clear &&
       php artisan view:clear

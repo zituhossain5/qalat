@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
 use App\Http\Controllers\Frontend\FrontendController;
+use App\Http\Controllers\Frontend\BannerImageController;
 use App\Http\Controllers\Frontend\ShoppingController;
 use App\Http\Controllers\Frontend\CustomerController;
 use App\Http\Controllers\Frontend\CustomerPasswordResetController;
@@ -197,6 +198,12 @@ Route::get('/sitemap.xml', function () {
         'Content-Type' => 'application/xml; charset=UTF-8',
     ]);
 })->name('sitemap.xml');
+
+// The web server handles files in its document root and forwards missing banner assets here.
+foreach (['/public/uploads/banner/{filename}', '/uploads/banner/{filename}'] as $path) {
+    Route::get($path, BannerImageController::class)
+        ->where('filename', '[^/\\\\]+\.(?i:jpe?g|png|gif|webp)');
+}
 
 // RedX Webhook (CSRF excluded)
 Route::post('/api/redx/webhook', [\App\Http\Controllers\Admin\RedXWebhookController::class, 'handleWebhook'])
