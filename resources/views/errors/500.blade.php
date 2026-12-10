@@ -14,8 +14,8 @@
         
         body {
             font-family: 'Nunito', sans-serif;
-            background-color: #f8f9fa;
-            color: #333;
+            background-color: #fffdf4;
+            color: #243024;
             height: 100vh;
             display: flex;
             align-items: center;
@@ -42,26 +42,26 @@
         .error-code {
             font-size: 6rem;
             font-weight: 800;
-            color: #e5e7eb;
+            color: #446a24;
             line-height: 1;
             margin-bottom: 10px;
             position: relative;
         }
         
         .error-code span {
-            color: #6366f1; /* আপনার ব্র্যান্ড কালার */
+            color: #0b661c; /* আপনার ব্র্যান্ড কালার */
         }
 
         /* টেক্সট */
         h2 {
             font-size: 1.8rem;
             margin-bottom: 15px;
-            color: #1f2937;
+            color: #243024;
         }
 
         p {
             font-size: 1rem;
-            color: #6b7280;
+            color: #5c6657;
             margin-bottom: 30px;
             line-height: 1.6;
         }
@@ -69,7 +69,7 @@
         /* বাটন */
         .btn-home {
             display: inline-block;
-            background-color: #6366f1; /* আপনার ব্র্যান্ড কালার */
+            background-color: #0b661c; /* আপনার ব্র্যান্ড কালার */
             color: #fff;
             padding: 12px 30px;
             border-radius: 50px;
@@ -79,7 +79,7 @@
         }
 
         .btn-home:hover {
-            background-color: #4f46e5;
+            background-color: #084b15;
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
         }
@@ -90,7 +90,7 @@
     <div class="error-container">
         <div class="illustration">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-7v2h2v-2h-2zm0-8v6h2V7h-2z" fill="#6366f1"/>
+                <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-7v2h2v-2h-2zm0-8v6h2V7h-2z" fill="#0b661c"/>
             </svg>
         </div>
 

@@ -119,9 +119,7 @@
                             {{-- Name --}}
                             <td>
                                 <div class="d-flex align-items-center">
-                                    <div class="user-avatar-circle">
-                                        {{ substr($value->name, 0, 1) }}
-                                    </div>
+                                    <img class="user-avatar-circle admin-profile-image" src="{{ $value->profileImageUrl() }}" alt="" width="38" height="38" loading="lazy">
                                     <span class="fw-bold text-dark">{{ $value->name }}</span>
                                 </div>
                             </td>

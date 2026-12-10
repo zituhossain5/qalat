@@ -351,7 +351,7 @@ body {
     .product_item .pro_btn button{
         width:100%;
         border-radius:4px;
-        background: var(--spice-custom-primary, var(--spice-primary));
+        background: var(--spice-primary);
     }
 /*==== COMMON CSS START ====*/
 @font-face {
@@ -407,7 +407,7 @@ a:hover,
 a,
 a:hover,
 a:focus {
-    color: var(--spice-custom-primary, var(--spice-primary));
+    color: var(--spice-primary-ink);
     text-decoration: none;
     outline-offset: 0;
     outline: 0;
@@ -489,7 +489,7 @@ svg {
 
 footer {
     padding: 0 0;
-    background: var(--spice-custom-footer, var(--spice-footer));
+    background: var(--spice-footer);
 }
 
 .footer-widgets {
@@ -708,7 +708,7 @@ li.Newsletter i {
     border: 1px solid;
     height: 39px;
     background: #f7f7f7;
-    border-color: var(--spice-custom-primary, var(--spice-primary));
+    border-color: var(--spice-primary);
     width: 100%;
     margin: 0 auto;
     border-radius: 5px;
@@ -727,7 +727,7 @@ li.Newsletter i {
 .main-search form button {
     height: 100%;
     outline: 0;
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
     width: 10%;
     float: left;
 }
@@ -839,7 +839,7 @@ li.Newsletter i {
     position: absolute;
     top: -8px;
     right: -12px;
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
     color: #fff;
     height: 18px;
     width: 18px;
@@ -919,7 +919,7 @@ li.Newsletter i {
 }
 
 .submit-btn {
-    background: var(--spice-custom-primary, var(--spice-primary)) !important;
+    background: var(--spice-primary) !important;
     display: block;
     width: 100%;
     border: 0;
@@ -967,7 +967,7 @@ li.Newsletter i {
 
 .go_cart,
 .go_cart:hover {
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
     width: 100%;
     color: #fff;
     border-radius: 5px;
@@ -1035,7 +1035,7 @@ li.Newsletter i {
 }
 
 .menu-area {
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
     border-top: 1px solid #ddd;
     border-bottom: 1px solid #ddd;
 }
@@ -1104,7 +1104,7 @@ li.Newsletter i {
 }
 
 .categories ul li a:hover {
-    color: var(--spice-custom-primary, var(--spice-primary));
+    color: var(--spice-primary-ink);
 }
 
 .sub-category {
@@ -1287,7 +1287,7 @@ section.slider-section {
 }
 
 .sidebar_item h2.accordion-header button.accordion-button {
-    background-color: var(--spice-custom-primary, var(--spice-primary));
+    background-color: var(--spice-primary);
     color: #fff;
     text-transform: uppercase;
     font-size: 14px;
@@ -1582,7 +1582,7 @@ section.slider-section {
 }
 
 .footer-bottom {
-    background: var(--spice-custom-copyright, var(--spice-footer-deep));
+    background: var(--spice-copyright);
     padding: 10px 0;
 }
 
@@ -1663,13 +1663,13 @@ section.slider-section {
 .details-price {
     font-size: 24px;
     font-weight: 600;
-    color: var(--spice-custom-primary, var(--spice-primary));
+    color: var(--spice-primary-ink);
     margin: 10px 0;
 }
 
 .product-code p {
     display: inline-block;
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
     color: #fff;
     padding: 0px 10px;
     border-top: 15px solid transparent;
@@ -1742,7 +1742,7 @@ section.slider-section {
 .order_now_btn {
     font-size: 18px;
     color: #fff;
-    background-color: var(--spice-custom-primary, var(--spice-primary));
+    background-color: var(--spice-primary);
     border: 1px solid #000000;
     border-radius: 3px;
     width: 50%;
@@ -1760,16 +1760,16 @@ section.slider-section {
 .order_now_btn:hover,
 .order_now_btn:active {
     color: white !important;
-    background-color: var(--spice-custom-primary, var(--spice-primary)) !important;
-    border-color: var(--spice-custom-primary, var(--spice-primary)) !important;
+    background-color: var(--spice-primary) !important;
+    border-color: var(--spice-primary) !important;
     outline: 0;
     color: #fff !important;
 }
 
 .add_cart_btn {
     color: #fff;
-    background-color: var(--spice-custom-primary, var(--spice-primary));
-    border: 1px solid var(--spice-custom-primary, var(--spice-primary));
+    background-color: var(--spice-primary);
+    border: 1px solid var(--spice-primary);
     border-radius: 0;
     width: 50%;
     height: 45px;
@@ -1925,12 +1925,12 @@ section.slider-section {
 .details-action-box .section-head .action .details-action-btn {
     padding: 5px 20px;
     background-color: var(--spice-surface);
-    border: 2px solid var(--spice-custom-primary, var(--spice-primary));
+    border: 2px solid var(--spice-primary);
     border-radius: 5px;
     color: #fff;
     font-size: 1rem;
     transition: all 0.3s ease;
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
     cursor: pointer;
 }
 
@@ -1960,7 +1960,7 @@ section.slider-section {
     line-height: 80px;
     background-color: #2748f652;
     border-radius: 50%;
-    color: var(--spice-custom-primary, var(--spice-primary));
+    color: var(--spice-primary-ink);
 }
 
 p.empty-text {
@@ -2073,7 +2073,7 @@ button.details-review-button {
 
 .subcategory-filter-label input {
     position: relative;
-    border: 2px solid var(--spice-custom-primary, var(--spice-primary));
+    border: 2px solid var(--spice-primary);
     border-radius: 2px;
     background: none;
     cursor: pointer;
@@ -2122,7 +2122,7 @@ p.max-price input {
 }
 
 .ui-slider-horizontal .ui-slider-range {
-    background-color: var(--spice-custom-primary, var(--spice-primary));
+    background-color: var(--spice-primary);
 }
 
 .ui-state-default,
@@ -2543,7 +2543,7 @@ li.recent_pro {
   text-align: center;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg,var(--spice-custom-primary, var(--spice-primary)),#3b4fb5);
+  background: linear-gradient(135deg,var(--spice-primary),#3b4fb5);
   padding: 12px 16px;
   border-radius: 8px 8px 6px 6px;
   margin: -28px -24px 20px;
@@ -2625,7 +2625,7 @@ textarea:-webkit-autofill {
 }
 
 .register-now.no-account a:hover {
-  background: var(--spice-custom-primary, var(--spice-primary));
+  background: var(--spice-primary);
   color: #ffffff;   
 }
 
@@ -2796,7 +2796,7 @@ textarea:-webkit-autofill {
 
 .checkout-shipping h6 {
     font-weight: 600;
-    color: var(--spice-custom-primary, var(--spice-primary));
+    color: var(--spice-primary-ink);
 }
 .checkout-shipping select {
     font-size: 14px;
@@ -2843,7 +2843,7 @@ textarea:-webkit-autofill {
 }
 
 .order_place {
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
     display: block;
     width: 100%;
     border-radius: 5px;
@@ -3352,7 +3352,7 @@ section.product-inner {
 .product_item {
     margin-bottom: 30px;
     position: relative;
-    border: 1px solid var(--spice-custom-primary, var(--spice-primary));
+    border: 1px solid var(--spice-primary);
     transition: 0.35s all;
     padding: 13px;
     z-index: 999;
@@ -3513,7 +3513,7 @@ section.product-inner {
 }
 
 .pro_btn button {
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
     color: #fff;
     width: 60%;
     padding: 6px 0px;
@@ -3525,7 +3525,7 @@ section.product-inner {
 }
 
 .cart_btn a {
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
     width: 100%;
     display: block;
     height: 100%;
@@ -3582,7 +3582,7 @@ section.product-inner {
 }
 
 .success-title h2 {
-    color: var(--spice-custom-primary, var(--spice-primary));
+    color: var(--spice-primary-ink);
     text-align: center;
     font-weight: 600;
     font-size: 26px;
@@ -3975,7 +3975,7 @@ form.sort-form .form-select:focus {
 
 {{-- .details_slider {
     position: relative;
-    border: 1px solid var(--spice-custom-primary, var(--spice-primary));
+    border: 1px solid var(--spice-primary);
     border-radius: 5px;
 } --}}
 
@@ -4050,7 +4050,7 @@ form.sort-form .form-select:focus {
 a.view_more_btn {
     text-align: right;
     float: right;
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
     text-transform: capitalize;
     font-size: 15px;
     padding: 10px 15px;
@@ -4147,7 +4147,7 @@ ul.social_link {
 }
 
 .contact-form {
-    background: linear-gradient(135deg, var(--spice-custom-primary, var(--spice-primary)), #3b4fb5); /* gradient background */
+    background: linear-gradient(135deg, var(--spice-primary), #3b4fb5); /* gradient background */
     padding: 50px;
     border-radius: 20px;
     margin-top: 12px; /* space from header */
@@ -4274,7 +4274,7 @@ ul.social_link {
 .timer_inner .syotimer-cell {
     width: 38px;
     text-align: center;
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
     color: #fff;
     border-radius: 5px;
     font-size: 15px;
@@ -4354,7 +4354,7 @@ ul.social_link {
     background-color: var(--spice-surface);
     padding: 10px;
     width: 100%;
-    box-shadow: 0px 0px 1px var(--spice-custom-primary, var(--spice-primary));
+    box-shadow: 0px 0px 1px var(--spice-primary);
 }
 
 .desc-nav-ul {
@@ -4383,7 +4383,7 @@ ul.social_link {
     margin-top: 10px;
     background: var(--spice-surface);
     padding: 15px;
-    border: 1px solid var(--spice-custom-primary, var(--spice-primary));
+    border: 1px solid var(--spice-primary);
     border-radius: 5px;    
     box-shadow: 0 2px 6px rgba(0,0,0,0.1); 
 }
@@ -4416,7 +4416,7 @@ a.forget-link {
 }
 
 .cart_btn.order_button a {
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
     color: #fff;
     width: 60%;
     padding: 6px 0px;
@@ -4507,7 +4507,7 @@ ul.child-category {
 }
 
 .cat_item:hover {
-    border-color: var(--spice-custom-primary, var(--spice-primary));
+    border-color: var(--spice-primary);
 }
 
 .footertop_ads_inner {
@@ -4527,7 +4527,7 @@ ul.child-category {
     right: 34px !important;
     bottom: 10px !important;
     width: 40px !important;
-    background: var(--spice-custom-primary, var(--spice-primary)) !important;
+    background: var(--spice-primary) !important;
     height: 40px !important;
     line-height: 40px !important;
     border-radius: 50% !important;
@@ -4559,7 +4559,7 @@ ul.child-category {
     background: var(--spice-surface);
     margin:0;
     border-radius: 5px;
-    border: 1px solid var(--spice-custom-primary, var(--spice-primary));
+    border: 1px solid var(--spice-primary);
     padding: 0px 5px;
 }
 
@@ -4673,7 +4673,7 @@ section.pro_details_area {
 }
 
 .details_right {
-    border: 1px solid var(--spice-custom-primary, var(--spice-primary));
+    border: 1px solid var(--spice-primary);
     padding: 10px 20px;
     height: 100%;
     border-radius: 5px;
@@ -4730,7 +4730,7 @@ td.tfoot_bg {
     line-height: 10px;
 }
 .product-details-discount-badge span.sale-badge-text {
-    background-color: var(--spice-custom-primary, var(--spice-primary));
+    background-color: var(--spice-primary);
     border-radius: 50%;
     width: 45px;
     height: 45px;
@@ -4767,7 +4767,7 @@ td.tfoot_bg {
 
 li.all__category__list {
     padding: 1px 0px 0px 9px;
-    background: var(--spice-custom-secondary, var(--spice-secondary));
+    background: var(--spice-secondary);
     width: 289px;
     font-size: 19px;
     font-weight: 400;
@@ -4783,7 +4783,7 @@ li.all__category__list {
     transition: all 0.3s ease;
     width: 290px;
     border-radius: 0px;
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
 }
 li.all__category__list:hover .side__bar{
     opacity: 1;
@@ -4802,11 +4802,11 @@ li.all__category__list:hover .side__bar{
 .side__barsub{
     width: 290px;
     border-radius: 0px;
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
 }.side__barchild{
     width: 290px;
     border-radius: 0px;
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
 }
 
 li.all__category__list i {

@@ -152,22 +152,26 @@
                     </div>
                     <div class="p-4">
                         <div class="row g-3">
-                            @foreach(\App\Support\StorefrontColors::SETTINGS as $key => [, $label, $default, $previousColors])
+                            @foreach(\App\Support\StorefrontColors::SETTINGS as $key => [, $label, $default])
                             @php
-                                $color = old($key, \App\Support\StorefrontColors::custom($edit_data->$key, $previousColors) ?? $default);
+                                $color = \App\Support\StorefrontColors::normalize(old($key, $edit_data->$key)) ?? $default;
                             @endphp
                             <div class="col-md-6 col-xl-3">
                                 <label class="form-label-pro" for="{{ $key }}_cp">{{ $label }}</label>
                                 <div class="color-box-pro">
-                                    <input type="color" name="{{ $key }}" id="{{ $key }}_cp" 
+                                    <input type="color" id="{{ $key }}_cp" aria-label="Choose {{ $label }}"
                                            value="{{ $color }}"
                                            class="form-control-color border-0 bg-transparent" 
                                            oninput="document.getElementById('{{ $key }}_txt').value=this.value;">
-                                    <input type="text" id="{{ $key }}_txt" value="{{ $color }}" aria-label="{{ $label }} hex value"
+                                    <input type="text" name="{{ $key }}" id="{{ $key }}_txt" value="{{ $color }}" aria-label="{{ $label }} hex value"
+                                           required pattern="#[0-9A-Fa-f]{3}(?:[0-9A-Fa-f]{3})?" maxlength="7"
                                            class="form-control border-0 p-0 small text-uppercase fw-bold" 
                                            style="font-size: 11px;"
-                                           oninput="document.getElementById('{{ $key }}_cp').value=this.value;">
+                                           oninput="if (this.value.length === 7 && this.validity.valid) document.getElementById('{{ $key }}_cp').value = this.value;">
                                 </div>
+                                @error($key)
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                @enderror
                             </div>
                             @endforeach
                         </div>

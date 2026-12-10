@@ -32,7 +32,9 @@ class AppServiceProvider extends ServiceProvider
         }
 
         View::composer('*', function ($view) {
-            $view->with($this->sharedViewData());
+            if (! str_starts_with($view->name(), 'errors.') && ! str_starts_with($view->name(), 'errors::')) {
+                $view->with($this->sharedViewData());
+            }
         });
 
         View::composer('backEnd.layouts.master', function ($view) {
@@ -69,7 +71,7 @@ class AppServiceProvider extends ServiceProvider
     private function sharedViewData(): array
     {
         return [
-            'generalsetting' => $this->safeValue(fn () => GeneralSetting::where('status', 1)->first() ?? GeneralSetting::first()),
+            'generalsetting' => $this->safeValue(fn () => GeneralSetting::current()),
             'contact' => $this->safeValue(fn () => Contact::where('status', 1)->first() ?? Contact::first()),
             'socialicons' => $this->safeValue(fn () => SocialMedia::where('status', 1)->get(), collect()),
             'pages' => $this->safeValue(fn () => CreatePage::where('status', 1)->where('placement', 'top')->get(), collect()),

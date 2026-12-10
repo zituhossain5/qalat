@@ -305,6 +305,7 @@
 
 {!! $generalsetting->header_code !!}
         @include('theme.stylesheet')
+        @include('theme.storefront-colors')
 </head>
 
     <body>

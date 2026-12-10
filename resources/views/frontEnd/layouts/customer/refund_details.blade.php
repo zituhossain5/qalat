@@ -43,6 +43,7 @@ $totalOrderAmount = \App\Models\Order::where('customer_id', $customerId)->sum('a
         #sidebar { transition: transform 0.3s ease-in-out; }
     </style>
     @include('theme.stylesheet')
+    @include('theme.storefront-colors')
 </head>
 <body class="flex min-h-screen relative">
 

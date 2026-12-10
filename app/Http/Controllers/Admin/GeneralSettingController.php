@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\GeneralSetting;
+use App\Support\StorefrontColors;
 use File;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -45,10 +46,7 @@ class GeneralSettingController extends Controller
         $this->validate($request, [
             'name' => 'required',
             'fraud_api_key' => 'required',
-            'copyright_color' => 'required',
-            'primary_color' => 'required',
-            'secodery_color' => 'required',
-            'footer_color' => 'required',
+            ...$this->colorRules(),
             'facebook_page_username' => 'required',
             'white_logo' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
             'dark_logo' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
@@ -91,6 +89,7 @@ class GeneralSettingController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
+            ...$this->colorRules(partial: true),
             'white_logo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'dark_logo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'og_baner' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
@@ -121,20 +120,11 @@ class GeneralSettingController extends Controller
         $update_data->update($input);
 
         // APP_NAME sync: site title পরিবর্তন হলে .env আপডেট করো
-        if (! empty($input['name'])) {
+        if ($update_data->wasChanged('name')) {
             $this->updateEnvAppName($input['name']);
         }
 
         Cache::forget('general_setting');
-        Cache::forget('frontend_homepage_v1');
-        Cache::forget('frontend_homepage_v2');
-        Cache::forget(\App\Models\Banner::HOMEPAGE_CACHE_KEY);
-        Cache::forget('side_categories');
-        Cache::forget('menu_categories');
-        Cache::forget('brands_list');
-        Cache::forget('pages_top');
-        Cache::forget('pages_right');
-        Cache::forget('common_menu');
 
         Toastr::success('Settings updated successfully!', 'Success');
 
@@ -169,6 +159,13 @@ class GeneralSettingController extends Controller
         Toastr::success('Success', 'Data delete successfully');
 
         return redirect()->back();
+    }
+
+    private function colorRules(bool $partial = false): array
+    {
+        $rules = ['required', 'string', StorefrontColors::RULE];
+
+        return array_fill_keys(array_keys(StorefrontColors::SETTINGS), $partial ? ['sometimes', ...$rules] : $rules);
     }
 
     private function storeSettingImage(

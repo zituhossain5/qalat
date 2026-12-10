@@ -24,10 +24,11 @@
                 <form action="{{route('users.update')}}" method="POST" class=row data-parsley-validate=""  enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" value="{{$edit_data->id}}" name="hidden_id">
+                    @php($editingSelf = (int) auth('admin')->id() === (int) $edit_data->id)
                     <div class="col-sm-6">
                         <div class="form-group mb-3">
                             <label for="name" class="form-label">Name *</label>
-                            <input type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ $edit_data->name}}" id="name" required="">
+                            <input type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name', $edit_data->name) }}" id="name" required="">
                             @error('name')
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $message }}</strong>
@@ -39,7 +40,7 @@
                     <div class="col-sm-6">
                         <div class="form-group mb-3">
                             <label for="email" class="form-label">Email *</label>
-                            <input type="text" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ $edit_data->email}}"  id="email" required="">
+                            <input type="text" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email', $edit_data->email) }}"  id="email" required="">
                             @error('email')
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $message }}</strong>
@@ -50,8 +51,9 @@
                     <!-- col-end -->
                     <div class="col-sm-6">
                         <div class="form-group mb-3">
-                            <label for="password" class="form-label">Password *</label>
-                            <input type="password" class="form-control @error('password') is-invalid @enderror" name="password" value="" id="password" >
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control @error('password') is-invalid @enderror" name="password" id="password" autocomplete="new-password" aria-describedby="password-help">
+                            <small id="password-help" class="form-text">Leave blank if you do not want to change the password.</small>
                             @error('password')
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $message }}</strong>
@@ -62,87 +64,44 @@
                     <!-- col end -->
                     <div class="col-sm-6">
                         <div class="form-group mb-3">
-                            <label for="confirm-password" class="form-label">Confirm Password *</label>
-                            <input type="password" class="form-control @error('confirm-password') is-invalid @enderror" name="confirm-password" value=""  id="confirm-password" >
-                            @error('confirm-password')
+                            <label for="password_confirmation" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control @error('password_confirmation') is-invalid @enderror" name="password_confirmation" id="password_confirmation" autocomplete="new-password">
+                            @error('password_confirmation')
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $message }}</strong>
                                 </span>
                             @enderror
                         </div>
                     </div>
-<div class="col-sm-6">
-    <div class="form-group mb-3">
-        <label for="roles" class="form-label">Role *</label>
-
-        @php
-            // এই ইউজারের আগে থেকে থাকা রোলগুলোর নাম নিয়ে নিলাম
-            $userRoleNames = $edit_data->roles->pluck('name')->toArray();
-        @endphp
-
-        {{-- যদি লগইন করা ইউজার নিজেই নিজের প্রোফাইল এডিট করে --}}
-        @if(auth()->id() == $edit_data->id)
-
-            {{-- রোল দেখাবে, কিন্তু চেঞ্জ করা যাবে না (disabled) --}}
-            <select class="form-control select2-multiple" 
-                    data-toggle="select2"
-                    multiple="multiple" 
-                    data-placeholder="Choose ..." 
-                    disabled>
-                <optgroup label="Select Role">
-                    @foreach($roles as $role)
-                        <option value="{{ $role->name }}"
-                            {{ in_array($role->name, $userRoleNames) ? 'selected' : '' }}>
-                            {{ $role->name }}
-                        </option>
-                    @endforeach
-                </optgroup>
-            </select>
-
-            {{-- Hidden input দিয়ে পুরোনো রোলগুলো ফর্মে পাঠিয়ে দিচ্ছি,
-                 যেন update করার সময় রোল নষ্ট না হয় --}}
-            @foreach($userRoleNames as $rName)
-                <input type="hidden" name="roles[]" value="{{ $rName }}">
-            @endforeach
-
-            <small class="text-danger d-block mt-1">
-                আপনি নিজের একাউন্টের Role পরিবর্তন করতে পারবেন না।
-            </small>
-
-        @else
-            {{-- অন্য ইউজার হলে, নরমাল Editable select --}}
-            <select class="form-control select2-multiple" 
-                    name="roles[]" 
-                    data-toggle="select2"
-                    multiple="multiple" 
-                    data-placeholder="Choose ..." 
-                    required>
-                <optgroup label="Select Role">
-                    @foreach($roles as $role)
-                        <option value="{{ $role->name }}"
-                            {{ in_array($role->name, $userRoleNames) ? 'selected' : '' }}>
-                            {{ $role->name }}
-                        </option>
-                    @endforeach
-                </optgroup>
-            </select>
-
-            @error('roles')
-                <span class="invalid-feedback" role="alert">
-                    <strong>{{ $message }}</strong>
-                </span>
-            @enderror
-        @endif
-
-    </div>
-</div>
-
+                    <div class="col-sm-6">
+                        <div class="form-group mb-3">
+                            <label for="roles" class="form-label">Role</label>
+                            <select id="roles" class="form-control select2-multiple" name="roles[]"
+                                    data-toggle="select2" multiple data-placeholder="Choose a role" @disabled($editingSelf)>
+                                @foreach ($roles as $role)
+                                    <option value="{{ $role->name }}" @selected(in_array($role->name, (array) old('roles', $edit_data->roles->pluck('name')->all())))>
+                                        {{ $role->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @if ($editingSelf)
+                                <small class="form-text">Roles and account status are protected on your own account.</small>
+                            @endif
+                            @error('roles')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                            @error('roles.*')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
                     <!-- col end -->
                     <div class="col-sm-6 mb-3">
                         <div class="form-group">
-                            <label for="image" class="form-label">Image *</label>
-                            <input type="file" class="form-control @error('image') is-invalid @enderror" name="image" value="{{ $edit_data->image }}"  id="image" >
-                            <img src="{{asset($edit_data->image)}}" alt="">
+                            <label for="image" class="form-label">Profile image</label>
+                            <input type="file" class="form-control @error('image') is-invalid @enderror" name="image" id="image" accept="image/jpeg,image/png,image/webp" aria-describedby="profile-image-help">
+                            <small id="profile-image-help" class="form-text d-block">JPG, PNG, or WebP, up to 5 MB. Leave blank to keep your current image.</small>
+                            <img src="{{ $edit_data->profileImageUrl() }}" alt="Current profile image" class="rounded mt-2" width="70" height="70" style="object-fit: cover">
                             @error('image')
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $message }}</strong>
@@ -154,9 +113,13 @@
                     <div class="col-sm-6 mb-3">
                         <div class="form-group">
                             <label for="status" class="d-block">Status</label>
-                            <label class="switch">
-                              <input type="checkbox" value="1" name="status" @if($edit_data->status==1)checked @endif>
-                              <span class="slider round"></span>
+                            @unless ($editingSelf)
+                                <input type="hidden" name="status" value="0">
+                            @endunless
+                            <label class="switch user-edit-status">
+                                <input type="checkbox" id="status" role="switch" name="status" value="1"
+                                       @checked(old('status', $edit_data->status)) @disabled($editingSelf)>
+                                <span class="slider round" aria-hidden="true"></span>
                             </label>
                             @error('status')
                                 <span class="invalid-feedback" role="alert">
@@ -167,7 +130,7 @@
                     </div>
                     <!-- col end -->
                     <div>
-                        <input type="submit" class="btn btn-success" value="Submit">
+                        <input type="submit" class="btn btn-primary" value="Save user">
                     </div>
 
                 </form>

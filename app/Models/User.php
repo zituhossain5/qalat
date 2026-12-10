@@ -55,6 +55,11 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    public function profileImageUrl(): string
+    {
+        return asset($this->image ?: 'public/backEnd/assets/images/users/user-1.jpg');
+    }
+
     // Laravel 12: Use casts() method instead of $casts property
     protected function casts(): array
     {

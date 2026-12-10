@@ -29,7 +29,7 @@
         <link rel="stylesheet" href="{{ asset_v('public/backEnd/assets/css/toastr.min.css') }}" />
 
         <link rel="stylesheet" href="{{ asset_v('public/frontEnd/css/wsit-menu.css') }}" />
-<link rel="stylesheet" href="{{ url('/style.css') }}?v=4">
+<link rel="stylesheet" href="{{ url('/style.css') }}?v=5">
 <link rel="stylesheet" href="{{ url('/responsive.css') }}?v=5">
         {{-- BilaiGhor Figma — DM Sans + Mochiy Pop One fonts --}}
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,7 +73,7 @@
 		<style>
 /* ========== Footer V2 — 100% Responsive (colors from General Setting) ========== */
 .footer-v2 {
-    background-color: var(--spice-custom-footer, var(--spice-footer));
+    background-color: var(--spice-footer);
     color: #e8e8e8;
     font-family: 'Poppins', sans-serif;
     position: relative;
@@ -88,7 +88,7 @@
 .footer-v2__wave {
     height: 4px;
     width: 100%;
-    background: linear-gradient(90deg, transparent 0%, var(--spice-custom-primary, var(--spice-primary)) 20%, var(--spice-custom-primary, var(--spice-primary)) 80%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, var(--spice-primary) 20%, var(--spice-primary) 80%, transparent 100%);
     opacity: 0.9;
 }
 
@@ -195,7 +195,7 @@
     bottom: 0;
     width: 28px;
     height: 2px;
-    background-color: var(--spice-custom-primary, var(--spice-primary));
+    background-color: var(--spice-primary);
     border-radius: 2px;
 }
 .footer-v2__links {
@@ -215,7 +215,7 @@
 }
 .footer-v2__links a:hover {
     opacity: 1;
-    color: var(--spice-custom-primary, var(--spice-primary)) !important;
+    color: var(--spice-primary-ink) !important;
     padding-left: 4px;
 }
 
@@ -289,7 +289,7 @@
     padding: 0.65rem 1.25rem;
     border-radius: 10px;
     border: none;
-    background-color: var(--spice-custom-primary, var(--spice-primary));
+    background-color: var(--spice-primary);
     color: #fff !important;
     font-weight: 600;
     font-size: 0.9375rem;
@@ -327,14 +327,14 @@
     transition: background 0.2s, transform 0.2s;
 }
 .footer-v2__social-list a:hover {
-    background-color: var(--spice-custom-primary, var(--spice-primary));
+    background-color: var(--spice-primary);
     transform: translateY(-2px);
 }
 .footer-v2__social-list i { font-size: 1.1rem; }
 
 /* Bottom bar — Copyright Color from setting */
 .footer-v2__bottom {
-    background-color: var(--spice-custom-copyright, var(--spice-footer-deep));
+    background-color: var(--spice-copyright);
     padding: 1.25rem 1rem;
     border-top: 1px solid rgba(255,255,255,0.08);
 }
@@ -575,8 +575,8 @@
             <script>
             fbq('track', 'PageView');
         </script>
-        @include('theme.storefront-colors')
         @include('theme.stylesheet')
+        @include('theme.storefront-colors')
     </head>
     <body class="gotop {{ Route::is('home') ? 'bilai-home' : '' }}">
         @foreach($gtm_code ?? [] as $gtm)
@@ -717,7 +717,7 @@
                     <div class="bilai-main-header__search">
                         <form action="{{route('search')}}">
                             <input type="text" placeholder="Search for cat food, accessories and more..." class="search_keyword search_click" name="keyword" autocomplete="off" />
-                            <button type="submit" aria-label="Search"><img src="{{ asset('public/frontEnd/images/searchIcon.svg') }}" width="24" height="24" alt=""> </button>
+                            <button type="submit" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></button>
                         </form>
                         <div class="search_result"></div>
                     </div>
@@ -1154,7 +1154,7 @@ button.nav_item {
 .home_fab {
     width: 52px;
     height: 52px;
-    background: var(--spice-custom-primary, var(--spice-primary)); /* ব্র্যান্ড কালার */
+    background: var(--spice-primary); /* ব্র্যান্ড কালার */
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -1248,7 +1248,8 @@ button.nav_item {
 /* Floating Container */
 .chat-widget {
   position: fixed;
-  bottom: 60px; /* ⬅ Chat icon এখন 55px উপরে */
+  bottom: 60px;
+  transform: translateY(calc(-1 * var(--chat-footer-offset, 0px)));
   right: 25px;
   z-index: 9999;
   display: flex;
@@ -1368,7 +1369,7 @@ button.nav_item {
     transform: translateY(-50%);
     width: 52px;
     height: 70px;
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
     color: #fff;
     display: flex;
     align-items: center;
@@ -1389,11 +1390,11 @@ button.nav_item {
     min-width: 22px;
     height: 22px;
     background: var(--spice-surface);
-    color: var(--spice-custom-primary, var(--spice-primary));
+    color: var(--spice-primary-ink);
     font-size: 11px;
     font-weight: bold;
     border-radius: 50%;
-    border: 2px solid var(--spice-custom-primary, var(--spice-primary));
+    border: 2px solid var(--spice-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1438,7 +1439,7 @@ button.nav_item {
 .sidebar-cart-drawer.active { transform: translateX(0); }
 #sidebarCartContent { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
 .sidebar-cart-header {
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
     color: #fff;
     padding: 16px 20px;
     display: flex;
@@ -1454,13 +1455,13 @@ button.nav_item {
 .sidebar-cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
 .sidebar-cart-item-details { flex: 1; min-width: 0; position: relative; }
 .sidebar-cart-item-title { font-weight: 600; color: #222; text-decoration: none; display: block; margin-bottom: 4px; font-size: 14px; line-height: 1.3; }
-.sidebar-cart-item-title:hover { color: var(--spice-custom-primary, var(--spice-primary)); }
+.sidebar-cart-item-title:hover { color: var(--spice-primary-ink); }
 .sidebar-cart-item-price { font-size: 13px; color: #444; margin: 0 0 4px 0; }
 .sidebar-cart-item-savings { font-size: 12px; color: #28a745; font-weight: 500; margin: 0 0 8px 0; }
-.sidebar-cart-item-remove { position: absolute; bottom: 0; right: 0; background: none; border: none; color: var(--spice-custom-primary, var(--spice-primary)); cursor: pointer; padding: 4px; font-size: 14px; }
+.sidebar-cart-item-remove { position: absolute; bottom: 0; right: 0; background: none; border: none; color: var(--spice-primary-ink); cursor: pointer; padding: 4px; font-size: 14px; }
 .sidebar-cart-qty { display: flex; align-items: center; margin: 8px 0 6px 0; width: fit-content; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; }
 .sidebar-qty-btn { width: 28px; height: 28px; border: none; background: #f0f0f0; color: #333; font-size: 18px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
-.sidebar-qty-btn:hover { background: var(--spice-custom-primary, var(--spice-primary)); color: #fff; }
+.sidebar-qty-btn:hover { background: var(--spice-primary); color: #fff; }
 .sidebar-qty-num { min-width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; background: var(--spice-surface); }
 .sidebar-cart-empty { text-align: center; padding: 40px 20px; color: #888; }
 .sidebar-cart-empty i { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
@@ -1470,7 +1471,7 @@ button.nav_item {
 .sidebar-cart-total-amount { font-size: 20px; font-weight: 700; color: #222; }
 .sidebar-cart-checkout-btn {
     display: block; width: 100%; padding: 14px 24px;
-    background: var(--spice-custom-primary, var(--spice-primary));
+    background: var(--spice-primary);
     color: #fff !important; text-align: center; font-weight: 600; font-size: 16px;
     border-radius: 6px; text-decoration: none; transition: opacity 0.2s;
 }
@@ -1512,6 +1513,31 @@ document.getElementById("chatToggle").addEventListener("click", function() {
   var open = document.getElementById("chatOptions").classList.toggle("show");
   this.setAttribute("aria-expanded", open ? "true" : "false");
 });
+
+(() => {
+  const footer = document.querySelector('.bilai-footer__bottom');
+  const chat = document.querySelector('.chat-widget');
+  const nav = document.querySelector('.mobile_bottom_nav');
+  let frame = 0;
+
+  const adjust = () => {
+    frame = 0;
+    document.body.style.setProperty('--footer-nav-clearance', `${nav.offsetHeight}px`);
+    const footerTop = footer.getBoundingClientRect().top;
+    const chatBottom = window.innerHeight - parseFloat(getComputedStyle(chat).bottom);
+    chat.style.setProperty('--chat-footer-offset', `${Math.max(0, chatBottom + 8 - footerTop)}px`);
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(adjust);
+  };
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  const observer = new ResizeObserver(schedule);
+  observer.observe(nav);
+  observer.observe(footer);
+  schedule();
+})();
 
 /* Keyboard support for the non-<button> controls marked role="button" (chat toggle, mobile
    menu close): Enter/Space run the same click handler a mouse click does. */

@@ -12,6 +12,7 @@ class GeneralSettingImageUploadTest extends TestCase
 {
     public function test_white_and_dark_logos_are_saved_to_the_public_settings_directory(): void
     {
+        $this->withoutMiddleware();
         $method = new ReflectionMethod(GeneralSettingController::class, 'storeSettingImage');
         $controller = app(GeneralSettingController::class);
         $savedFiles = [];
@@ -31,6 +32,7 @@ class GeneralSettingImageUploadTest extends TestCase
                 $this->assertStringEndsWith('.webp', $path);
                 $this->assertStringContainsString(str_replace(' ', '-', strtolower(pathinfo($name, PATHINFO_FILENAME))), $path);
                 $this->assertFileExists($absolutePath);
+                $this->get('/'.$path)->assertOk()->assertHeader('Content-Type', 'image/webp');
             }
         } finally {
             File::delete($savedFiles);

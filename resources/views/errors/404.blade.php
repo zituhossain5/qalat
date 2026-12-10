@@ -18,7 +18,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            background: linear-gradient(135deg, #fffdf4 0%, #f1f6e9 100%);
             height: 100vh;
             display: flex;
             align-items: center;
@@ -127,27 +127,27 @@
             position: relative;
             z-index: -1;
             /* Text with image clipping effect (Optional style) */
-            -webkit-text-stroke: 2px #e5e7eb;
+            -webkit-text-stroke: 2px #f1f6e9;
             color: transparent; 
-            background: linear-gradient(to bottom, #6366f1, #8b5cf6);
+            background: linear-gradient(to bottom, #0b661c, #084b15);
             -webkit-background-clip: text;
         }
 
         h2 {
             font-size: 2rem;
             margin-bottom: 10px;
-            color: #374151;
+            color: #243024;
         }
 
         p {
-            color: #6b7280;
+            color: #5c6657;
             font-size: 1.1rem;
             margin-bottom: 30px;
         }
 
         /* --- Button --- */
         .btn-home {
-            background: linear-gradient(to right, #6366f1, #8b5cf6);
+            background: linear-gradient(to right, #0b661c, #084b15);
             color: white;
             padding: 15px 40px;
             border-radius: 50px;

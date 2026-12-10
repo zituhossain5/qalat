@@ -75,7 +75,7 @@ class FrontendController extends Controller
     protected function getHomepageData()
     {
         // General setting
-        $generalsetting = GeneralSetting::where('status', 1)->first() ?? GeneralSetting::first();
+        $generalsetting = GeneralSetting::current();
 
         // SEO setting
         $seo = DB::table('seo_settings')->first();

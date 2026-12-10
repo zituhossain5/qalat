@@ -13,8 +13,8 @@
 
         body {
             font-family: 'Nunito', sans-serif;
-            background-color: #fef2f2; /* হালকা লালচে ব্যাকগ্রাউন্ড */
-            color: #333;
+            background-color: #fffdf4; /* হালকা লালচে ব্যাকগ্রাউন্ড */
+            color: #243024;
             height: 100vh;
             display: flex;
             align-items: center;
@@ -30,14 +30,14 @@
             background: #fff;
             border-radius: 15px;
             box-shadow: 0 10px 30px rgba(220, 38, 38, 0.1); /* লাল আভা */
-            border-bottom: 4px solid #ef4444;
+            border-bottom: 4px solid #a12532;
         }
 
         .icon-box svg {
             width: 80px;
             height: 80px;
             margin-bottom: 20px;
-            fill: #ef4444; /* লাল রং */
+            fill: #a12532; /* লাল রং */
             animation: pulse 2s infinite;
         }
 
@@ -50,7 +50,7 @@
         }
 
         .error-code span {
-            color: #ef4444;
+            color: #a12532;
         }
 
         h2 {
@@ -67,7 +67,7 @@
             color: #4b5563;
             margin-bottom: 30px;
             line-height: 1.6;
-            background: #fef2f2;
+            background: #fffdf4;
             padding: 15px;
             border-radius: 8px;
             border: 1px dashed #fca5a5;
@@ -77,7 +77,7 @@
         .btn-home {
             display: inline-block;
             padding: 12px 35px;
-            background-color: #ef4444;
+            background-color: #a12532;
             color: white;
             text-decoration: none;
             border-radius: 50px;
@@ -87,7 +87,7 @@
         }
 
         .btn-home:hover {
-            background-color: #dc2626;
+            background-color: #7a1d26;
             transform: translateY(-2px);
             box-shadow: 0 6px 15px rgba(239, 68, 68, 0.4);
         }

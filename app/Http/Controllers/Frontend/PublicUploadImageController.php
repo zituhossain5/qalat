@@ -4,12 +4,15 @@ namespace App\Http\Controllers\Frontend;
 
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
-class BannerImageController
+class PublicUploadImageController
 {
-    public function __invoke(string $filename): BinaryFileResponse
+    public const FOLDERS = ['banner', 'users', 'settings'];
+
+    public function __invoke(string $filename, string $folder): BinaryFileResponse
     {
         // Some deployments keep Laravel's public directory outside the static web root.
-        $directory = realpath(base_path('public/uploads/banner'));
+        abort_unless(in_array($folder, self::FOLDERS, true), 404);
+        $directory = realpath(public_path('uploads/'.$folder));
         abort_if($directory === false, 404);
 
         $path = realpath($directory.DIRECTORY_SEPARATOR.$filename);

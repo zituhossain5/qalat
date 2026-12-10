@@ -29,11 +29,20 @@
     <link href="{{ asset_v('public/backEnd/assets/css/admin-brand.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{asset('public/backEnd/')}}/assets/css/admin-sidebar.css" rel="stylesheet" type="text/css" />
     <script src="{{asset('public/backEnd/')}}/assets/js/head.js"></script>
+    <script>
+      window.adminAppearanceKey = @json('admin-appearance:' . auth('admin')->id());
+      try {
+        if (localStorage.getItem(window.adminAppearanceKey) === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch {}
+    </script>
     @include('theme.stylesheet')
   </head>
 
   <!-- body start -->
   <body data-layout-mode="default" data-theme="light" data-layout-width="fluid" data-topbar-color="dark" data-menu-position="fixed" data-leftbar-color="light" data-leftbar-size="default" data-sidebar-user="false">
+    <script>document.body.dataset.theme = document.documentElement.dataset.theme || 'light';</script>
     <!-- Begin page -->
     <div id="wrapper">
       <!-- Topbar Start -->
@@ -51,6 +60,12 @@
               </div>
             </li>
 
+            <li>
+              <button type="button" class="nav-link admin-appearance-toggle" id="admin-appearance-toggle" title="Switch to dark mode" aria-label="Switch to dark mode">
+                <i class="fe-moon noti-icon" aria-hidden="true"></i>
+                <i class="fe-sun noti-icon" aria-hidden="true"></i>
+              </button>
+            </li>
             <li class="dropdown d-none d-lg-inline-block">
               <a class="nav-link dropdown-toggle arrow-none waves-effect waves-light" data-toggle="fullscreen" href="#">
                 <i class="fe-maximize noti-icon"></i>
@@ -108,7 +123,7 @@
 
             <li class="dropdown notification-list topbar-dropdown">
               <a class="nav-link dropdown-toggle nav-user me-0 waves-effect waves-light" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
-                <img src="{{asset(Auth::guard('admin')->user()->image)}}" alt="user-image" class="rounded-circle" />
+                <img src="{{ auth('admin')->user()->profileImageUrl() }}" alt="" class="rounded-circle admin-profile-image" />
                 <span class="pro-user-name ms-1"> {{Auth::guard('admin')->user()->name}} <i class="mdi mdi-chevron-down"></i> </span>
               </a>
               <div class="dropdown-menu dropdown-menu-end profile-dropdown">
@@ -150,26 +165,21 @@
             <!--</li>-->
           </ul>
 
-          <!-- LOGO -->
-          <div class="logo-box">
-            <a href="{{url('admin/dashboard')}}" class="logo logo-dark text-center">
-              <span class="logo-sm">
-                <img src="{{asset(isset($generalsetting->white_logo) ? $generalsetting->white_logo : 'public/backEnd/assets/images/logo.png')}}" alt="" height="50" />
-                <!-- <span class="logo-lg-text-light">UBold</span> -->
-              </span>
-              <span class="logo-lg">
-                <img src="{{asset(isset($generalsetting->white_logo) ? $generalsetting->white_logo : 'public/backEnd/assets/images/logo.png')}}" alt="" height="50" />
-                <!-- <span class="logo-lg-text-light">U</span> -->
-              </span>
-            </a>
-
-            <a href="{{url('admin/dashboard')}}" class="logo logo-light text-center">
-              <span class="logo-sm">
-                <img src="{{asset(isset($generalsetting->white_logo) ? $generalsetting->white_logo : 'public/backEnd/assets/images/logo.png')}}" alt="" height="50" />
-              </span>
-              <span class="logo-lg">
-                <img src="{{asset(isset($generalsetting->white_logo) ? $generalsetting->white_logo : 'public/backEnd/assets/images/logo.png')}}" alt="" height="50" />
-              </span>
+          @php
+              $brandName = $generalsetting->name ?? config('app.name');
+              $lightModeLogo = ($generalsetting->dark_logo ?? null) ?: ($generalsetting->white_logo ?? null);
+              $darkModeLogo = ($generalsetting->white_logo ?? null) ?: $lightModeLogo;
+          @endphp
+          <div class="logo-box admin-brand">
+            <a href="{{ url('admin/dashboard') }}" class="admin-brand__link" aria-label="{{ $brandName }} dashboard">
+              <span class="admin-brand__name" aria-hidden="true">{{ $brandName }}</span>
+              @if($lightModeLogo)
+                <img class="admin-brand__light" src="{{ asset($lightModeLogo) }}" alt="" onerror="this.remove()">
+                <img class="admin-brand__dark" src="{{ asset($darkModeLogo) }}" alt="" onerror="this.remove()">
+              @endif
+              @if(!empty($generalsetting->favicon))
+                <img class="admin-brand__compact" src="{{ asset($generalsetting->favicon) }}" alt="" onerror="this.remove()">
+              @endif
             </a>
           </div>
 
@@ -206,7 +216,7 @@
         <div class="h-100" data-simplebar>
           <!-- User box -->
           <div class="user-box text-center">
-            <img src="{{asset('public/backEnd/')}}/assets/images/users/user-1.jpg" alt="user-img" title="Mat Helme" class="rounded-circle avatar-md" />
+            <img src="{{ auth('admin')->user()->profileImageUrl() }}" alt="" class="rounded-circle avatar-md admin-profile-image" />
             <div class="dropdown">
               <a href="javascript: void(0);" class="text-dark dropdown-toggle h5 mt-2 mb-1 d-block" data-bs-toggle="dropdown">{{Auth::guard('admin')->user()->name}}</a>
               <div class="dropdown-menu user-pro-dropdown">
@@ -431,6 +441,35 @@
 
     <!-- App js -->
     <script src="{{asset('public/backEnd/')}}/assets/js/app.min.js"></script>
+    <script>
+      (() => {
+        const button = document.getElementById('admin-appearance-toggle');
+        const selectLayoutOption = id => {
+          const option = document.getElementById(id);
+          option.checked = true;
+          option.dispatchEvent(new Event('change', { bubbles: true }));
+        };
+        const update = () => {
+          const theme = document.body.dataset.theme === 'dark' ? 'dark' : 'light';
+          const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+          document.documentElement.dataset.theme = theme;
+          button.title = label;
+          button.setAttribute('aria-label', label);
+          try { localStorage.setItem(window.adminAppearanceKey, theme); } catch {}
+        };
+        button.addEventListener('click', () => {
+          const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+          selectLayoutOption(`${next}-mode-check`);
+        });
+        new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+        new MutationObserver(() => {
+          if (matchMedia('(max-width: 991.98px)').matches && document.body.classList.contains('sidebar-enable') && document.body.dataset.leftbarSize !== 'default') {
+            selectLayoutOption('default-size-check');
+          }
+        }).observe(document.body, { attributes: true, attributeFilter: ['class', 'data-leftbar-size'] });
+        update();
+      })();
+    </script>
     <script src="{{asset('public/backEnd/')}}/assets/js/admin-sidebar.js"></script>
     <script src="{{asset('public/backEnd/')}}/assets/libs/flatpickr/flatpickr.min.js"></script>
     <script src="{{asset('public/backEnd/')}}/assets/js/admin-date-format.js"></script>
